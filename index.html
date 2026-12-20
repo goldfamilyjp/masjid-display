@@ -150,7 +150,7 @@ body{cursor:none}
  </section>
 </main>
 <div id="emergency"></div>
-<div id="awwal"><h1>Awwal Waqt — Azan Times</h1><div id="awwalClock"></div><div id="awwalDates"></div><table id="awwalTable"><tbody id="awwalRows"></tbody></table><div id="awwalSun"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
+<div id="awwal"><h1>Awwal Waqt — Azan Times</h1><div style="font-size:3vmin;font-weight:800;color:#7dd3fc">NOW — এখনকার সময়</div><div id="awwalClock"></div><div id="awwalDates"></div><table id="awwalTable"><tbody id="awwalRows"></tbody></table><div id="awwalSun"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
 <div id="cameraWrap"></div>
 <footer><span id="badge">EN</span><div id="ticker"></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
@@ -242,8 +242,8 @@ function showAwwal(){
   $("awwalSun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+"  •  Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var el=$("awwal"); el.style.display="flex";
   var bar=$("awwalBar"); bar.style.transition="none"; bar.style.width="100%";
-  requestAnimationFrame(function(){bar.style.transition="width 10s linear";bar.style.width="0%";});
-  clearTimeout(awwalTimer); awwalTimer=setTimeout(function(){el.style.display="none";},10000);
+  requestAnimationFrame(function(){bar.style.transition="width 20s linear";bar.style.width="0%";});
+  clearTimeout(awwalTimer); awwalTimer=setTimeout(function(){el.style.display="none";},20000);
 }
 function rotateNews(){
   if(!cfg||!(cfg.news||[]).length)return;
@@ -288,6 +288,6 @@ document.addEventListener("touchend",goFull);
 loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
-setInterval(rotateSlide,12000);
+setInterval(rotateSlide,20000);
 setInterval(rotateNews,8000);
 </script></body></html>
