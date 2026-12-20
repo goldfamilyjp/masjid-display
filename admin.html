@@ -16,6 +16,7 @@ button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}but
 #status{font-size:22px;font-weight:800;padding:14px;border-radius:12px;display:none}
 .ok{background:#dcfce7}.err{background:#fee2e2}
 .newsItem,.slideItem{border-top:2px dashed #d7e0f2;padding-top:10px;margin-top:10px}
+#saveBar{position:sticky;top:0;z-index:50;background:#14532d;border-radius:0 0 16px 16px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}#saveBar button{background:#fff;color:#14532d;margin:0;font-size:28px}
 </style></head><body>
 <h1>🕌 Masjid Display Admin</h1>
 <div id="status"></div>
@@ -28,51 +29,57 @@ button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}but
 </div>
 
 <div id="admin" style="display:none">
+ <div id="saveBar"><button onclick="savePublish()">💾 SAVE — Send to TV</button></div>
  <div class="card">
-  <h2>🕐 Azan times</h2>
-  <p class="note">Leave a box empty = automatic time. A fixed time you set here shows every day and wins over automatic.</p>
+  <h2>1. Azan Time</h2>
+  <p class="note">Empty box = automatic. Maghrib is always automatic (sunset).</p>
   <div class="grid" id="azanGrid"></div>
   <button class="grey" onclick="clearAzan()">Use automatic for all</button>
+ <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
  <div class="card">
-  <h2>Iqamah times</h2>
-  <p class="note">Minutes after Azan, or set a fixed time.</p>
+  <h2>2. Iqamah — minutes after Azan</h2>
+  <p class="note">Write minutes. Example: 7 = Iqamah 7 minutes after Azan.</p>
   <div id="iqamahList"></div>
+ <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
  <div class="card">
-  <h2>Jumu'ah</h2>
+  <h2>3. Jumu'ah (Friday)</h2>
   <div class="grid">
    <div><label>Khutbah</label><input type="time" id="jKhutbah"></div>
    <div><label>Iqamah 1</label><input type="time" id="jIqamah1"></div>
    <div><label>Iqamah 2 (optional)</label><input type="time" id="jIqamah2"></div>
   </div>
+ <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
  <div class="card">
-  <h2>News (English / 日本語 / Bahasa Indonesia)</h2>
+  <h2>4. News / Announcement</h2>
   <div id="newsList"></div>
   <button class="grey" onclick="addNews()">+ Add news</button>
+ <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
  <div class="card">
-  <h2>Slides</h2>
+  <h2>5. Slides (Hadith / Notice)</h2>
   <div id="slideList"></div>
   <button class="grey" onclick="addSlide()">+ Add slide</button>
   <label><input type="checkbox" id="slidesEnabled" style="width:auto"> Slides ON (includes 10-second Awwal Waqt Azan slide)</label>
+ <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
  <div class="card">
-  <h2>Imam Camera</h2>
+  <h2>6. Imam Camera</h2>
   <label><input type="checkbox" id="camEnabled" style="width:auto"> Camera ON</label>
   <label>Camera stream URL (HLS .m3u8)</label><input id="camUrl" placeholder="https://.../stream.m3u8">
   <label>Camera position on TV</label><select id="camPos"><option value="half">Half screen (timetable + Imam side by side)</option><option value="full">Full screen</option><option value="corner">Small corner window</option></select>
-  <label>Type</label><select id="camType"><option value="hls">HLS (.m3u8)</option><option value="mp4">MP4</option><option value="mjpeg">MJPEG image</option><option value="embed">Embed page</option></select>
+ <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
  <div class="card">
-  <h2>Design / Colour</h2>
+  <h2>7. Design / Colour / Clock</h2>
   <label>Colour theme</label><select id="theme">
    <option value="haramain">Haramain Navy + Gold (glossy 3D)</option>
    <option value="emerald">Emerald Green + Gold</option>
@@ -84,12 +91,14 @@ button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}but
    <option value="both">Analog + Digital (Haramain style)</option>
    <option value="digital">Digital only</option>
    <option value="analog">Analog only</option></select>
+ <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
  <div class="card">
-  <h2>Masjid</h2>
+  <h2>8. Masjid Name</h2>
   <label>Name</label><input id="masjidName">
   <label>Location</label><input id="location">
+ <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
  <div class="card">
@@ -142,7 +151,7 @@ function fill(){
   $("jKhutbah").value=cfg.jumuah.khutbah||"";$("jIqamah1").value=cfg.jumuah.iqamah1||"";$("jIqamah2").value=cfg.jumuah.iqamah2||"";
   renderNews();renderSlides();
   $("slidesEnabled").checked=!!cfg.settings.slidesEnabled;
-  $("camEnabled").checked=!!cfg.camera.enabled;$("camUrl").value=cfg.camera.url||"";$("camType").value=cfg.camera.type||"hls";$("camPos").value=cfg.camera.position||"half";
+  $("camEnabled").checked=!!cfg.camera.enabled;$("camUrl").value=cfg.camera.url||"";$("camPos").value=cfg.camera.position||"half";
   $("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("orientation").value=(cfg.settings&&cfg.settings.orientation)||"auto";$("masjidName").value=cfg.masjidName;$("location").value=cfg.location;
 }
 function clearAzan(){PRAYERS.forEach(function(p){$("azan_"+p[0]).value="";});}
@@ -173,7 +182,7 @@ function collect(){
   cfg.jumuah={khutbah:$("jKhutbah").value,iqamah1:$("jIqamah1").value,iqamah2:$("jIqamah2").value};
   collectNews();collectSlides();
   cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;cfg.settings.orientation=$("orientation").value;
-  cfg.camera={enabled:$("camEnabled").checked,url:$("camUrl").value.trim(),type:$("camType").value,position:$("camPos").value};
+  cfg.camera={enabled:$("camEnabled").checked,url:$("camUrl").value.trim(),type:"hls",position:$("camPos").value};
   cfg.masjidName=$("masjidName").value;cfg.location=$("location").value;
   cfg.updatedAt=new Date().toISOString();
   return cfg;
