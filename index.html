@@ -226,14 +226,14 @@ function todayTimes(){
 function nextIqamah(t){
   var now=new Date(), cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   var order=["fajr","dhuhr","asr","maghrib","isha"];
-  for(var i=0;i<order.length;i++){if(t.iqamah[order[i]]>cur)return{key:order[i],at:t.iqamah[order[i]],tomorrow:false};}
+  for(var i=0;i<order.length;i++){if(t.iqamah[order[i]]>cur)return{key:order[i],at:t.iqamah[order[i]],azanAt:t.azan[order[i]],tomorrow:false};}
   var tm=new Date(now.getTime()+86400000);
   var calc=PrayerCalc.compute(tm,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
   var fixed=cfg.azanFixed&&cfg.azanFixed.fajr;
   var az=fixed?PrayerCalc.parseHM(fixed):calc.fajr;
   var q=cfg.iqamah.fajr||{mode:"offset",offset:15};
   var iq=(q.mode==="fixed"&&q.fixed)?PrayerCalc.parseHM(q.fixed):az+(q.offset||0)/60;
-  return{key:"fajr",at:iq+24,tomorrow:true};
+  return{key:"fajr",at:iq+24,azanAt:az+24,tomorrow:true};
 }
 
 function applyDesign(){var st=cfg.settings||{};document.body.className="theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"");
@@ -258,7 +258,7 @@ function render(){applyDesign();drawAnalog();
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   var diff=Math.max(0,Math.round((nxt.at-cur)*3600));
   var h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
-  var az=t.azan[nxt.key];$("countdown").style.display=(cur>=az)?"block":"none";$("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  var az=(nxt.azanAt!=null?nxt.azanAt:t.azan[nxt.key]);$("countdown").style.display=(cur>=az&&cur<nxt.at)?"block":"none";$("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
   var j=cfg.jumuah||{};
   var jamaats=j.jamaats||[{azan:"",khutbah:j.khutbah,iqamah:j.iqamah1}];
   var ord=["1st","2nd","3rd","4th","5th"];
@@ -311,18 +311,28 @@ function awwalCard(dayOffset,label){
     +parts.map(function(p){return p[0]+' '+PrayerCalc.fmt(p[1]);}).join(' \u2022 ')
     +'</span></span>';
 }
+var _bottomPhase=-1,_bottomLang=0;
 function rotateNews(){
   if(!cfg)return;
-  var _tt=$("ticker");
-  var slot=msgTick%6; msgTick++;
-  if(slot===0){_tt.innerHTML=awwalCard(0,"TODAY");return;}
-  if(slot===3){_tt.innerHTML=awwalCard(1,"TOMORROW");return;}
-  if(!(cfg.news||[]).length)return;
-  var item=cfg.news[newsIdx%cfg.news.length];
-  var lang=LANGS[langIdx%3];
-  var text=/Jumu.ah Khutbah/.test(item.en||"")?jumuahText(lang[0]):(item[lang[0]]||item.en||"");
-  $("badge").textContent=lang[1]; _tt.innerHTML="<span></span>";_tt.firstChild.textContent=text;
-  langIdx++; if(langIdx%3===0)newsIdx++;
+  var phase=Math.floor(Date.now()/30000)%2;
+  if(phase===_bottomPhase)return;
+  _bottomPhase=phase;
+  var hb=$("hadithBar"),tk=$("ticker"); if(!hb||!tk)return;
+  if(phase===0){
+    hb.innerHTML=awwalCard(0,"TODAY");
+    tk.innerHTML=awwalCard(1,"TOMORROW");
+    return;
+  }
+  var list=hadithList(),h=list[hadithIdx%list.length];hadithIdx++;
+  var L=["EN","JP","ID"][_bottomLang%3];
+  hb.innerHTML="<span></span>";hb.firstChild.textContent=((HTRANS[h[0]]&&HTRANS[h[0]][L])?HTRANS[h[0]][L]:h[0])+" \u2014 "+h[1];
+  if((cfg.news||[]).length){
+    var item=cfg.news[newsIdx%cfg.news.length];newsIdx++;
+    var lk=["en","jp","id"][_bottomLang%3];
+    var text=/Jumu.ah Khutbah/.test(item.en||"")?jumuahText(lk):(item[lk]||item.en||"");
+    tk.innerHTML="<span></span>";tk.firstChild.textContent=text;
+  }
+  _bottomLang++;
 }
 function cameraOn(){return cfg&&cfg.camera&&cfg.camera.enabled&&cfg.camera.url;}
 function setupCamera(){
@@ -382,11 +392,8 @@ function hadithList(){
   if(hm.includes("hijjah"))list=list.concat(HADITH.dhulhijjah);}catch(e){}
  return list.concat(HADITH.general);
 }
-function rotateHadith(){
- var list=hadithList(),h=list[hadithIdx%list.length];hadithIdx++;
- var ah=$("awwalHadith");if(ah){var L3=["EN","JP","ID"][(window._awwalCount=(window._awwalCount||0))%3];ah.innerHTML="<span>"+(HTRANS[h[0]]&&HTRANS[h[0]][L3]?HTRANS[h[0]][L3]:h[0])+" — "+h[1]+"</span>";} var hb=$("hadithBar");if(hb){var L2=["EN","JP","ID"][hadithIdx%3];hb.innerHTML="<span>"+(HTRANS[h[0]]&&HTRANS[h[0]][L2]?HTRANS[h[0]][L2]:h[0])+" — "+h[1]+"</span>";} var el=$("slideTitle"),b=$("slideBody");if(el&&b){var L=["EN","JP","ID"][hadithIdx%3];el.textContent="Hadith ("+L+")";b.textContent=(HTRANS[h[0]]&&HTRANS[h[0]][L]?HTRANS[h[0]][L]:h[0])+" — "+h[1];}
-}
-rotateHadith();setInterval(rotateHadith,10000);
+function rotateHadith(){/* bottom boxes owned by rotateNews scheduler */}
+
 
 setTimeout(function(){location.reload();},1800000);
 
@@ -402,15 +409,9 @@ setInterval(function(){var t=todayTimes(),n=new Date(),cur=n.getHours()*60+n.get
  ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){var iq=Math.round(t.iqamah[k]*60);
   if(cur===iq&&window._silentShown!==k+cur){window._silentShown=k+cur;var el=document.getElementById("silent");el.style.display="flex";setTimeout(function(){el.style.display="none";},10000);}});},1000);
 
-setInterval(function(){var hb=document.getElementById("hadithBar"),tk=document.getElementById("ticker");if(!hb||!tk)return;
- var now=new Date(),tmw=new Date(now.getTime()+86400000);
- var a=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
- var b=PrayerCalc.compute(tmw,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
- function L(c){return "Fajr "+PrayerCalc.fmt(c.fajr)+" Dhuhr "+PrayerCalc.fmt(c.dhuhr)+" Asr "+PrayerCalc.fmt(c.asr)+" Maghrib "+PrayerCalc.fmt(c.maghrib)+" Isha "+PrayerCalc.fmt(c.isha);}
- if(Math.floor(Date.now()/60000)%2===0){hb.textContent="Awwal Waqt Today: "+L(a);tk.textContent="Awwal Waqt Tomorrow: "+L(b);}},1000);
 loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
 setInterval(rotateSlide,20000);
-setInterval(rotateNews,15000);
-</script><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">Please Silent Your Mobile</div><div style="font-size:5vmin;color:#ffe9a8">携帯電話をマナーモードにしてください<br>Mohon matikan suara ponsel</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style></body></html>
+setInterval(rotateNews,1000);
+</script><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">Please Silent Your Mobile</div><div style="font-size:5vmin;color:#ffe9a8">携帯電話をマナーモードにしてください<br>Mohon matikan suara ponsel</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style></body></html>
