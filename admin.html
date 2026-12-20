@@ -228,4 +228,4 @@ async function savePublish(){
   }catch(e){status("Publish failed: "+e.message+". Try again, or Download backup.",false);}
 }
 load();
-</script></body></html>
+</script><div style="position:fixed;bottom:16px;right:16px;z-index:99"><button onclick="refreshTV()" style="font-size:22px;padding:16px 24px;border-radius:14px;background:#d4a437;font-weight:800">🔄 Refresh TV</button></div><script>function refreshTV(){if(typeof cfg!=="undefined"&&cfg){cfg.refreshAt=Date.now();}alert("Save press korun, TV refresh hobe");}</script></body></html>

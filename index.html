@@ -321,7 +321,7 @@ function setupCamera(){
 function loadConfig(){
   var m=new URLSearchParams(location.search).get("m")||(location.pathname.replace(/^\//,"").split("/")[0]||null);if(m==="index.html"||m==="admin.html")m=null;var url=((m&&m!=="shinanjo")?"configs/"+m+".json":"config.json")+"?t="+Date.now();
   fetch(url,{cache:"no-store"}).then(function(r){return r.json();}).then(function(c){
-    cfg=c; try{localStorage.setItem("masjidCfg",JSON.stringify(c));}catch(e){}
+    if(cfg&&c.refreshAt&&c.refreshAt!==cfg.refreshAt){location.reload();return;} cfg=c; try{localStorage.setItem("masjidCfg",JSON.stringify(c));}catch(e){}
     render(); rotateSlide(); rotateNews();
   }).catch(function(){
     if(!cfg){try{cfg=JSON.parse(localStorage.getItem("masjidCfg"));}catch(e){}}
