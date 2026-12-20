@@ -12,7 +12,8 @@
   "camera": {
     "enabled": false,
     "type": "hls",
-    "url": ""
+    "url": "",
+    "position": "half"
   },
   "fajrAngle": 18,
   "iqamah": {
@@ -75,7 +76,9 @@
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
-    "tickerSeconds": 8
+    "tickerSeconds": 8,
+    "theme": "haramain",
+    "clockType": "both"
   },
   "slides": [
     {

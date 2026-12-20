@@ -43,6 +43,8 @@ footer{flex:0 0 auto;min-height:9.5vmin;background:#0a2150;border-top:.6vmin sol
 #awwalBarWrap{width:70vw;height:1.6vmin;background:#1d3f7d;border-radius:999px}
 #awwalBar{height:100%;background:#d4a437;border-radius:999px;width:100%}
 #cameraWrap{position:fixed;inset:0;background:#000;z-index:15;display:none}
+#cameraWrap.half{inset:0 0 9.5vmin 50%;border-left:.6vmin solid #d4a437}
+#cameraWrap.corner{inset:auto 1.6vmin 11vmin auto;width:34vw;height:34vh;border:.5vmin solid #d4a437;border-radius:2vmin;overflow:hidden;box-shadow:0 2vmin 4vmin rgba(0,0,0,.6)}
 #cameraWrap video,#cameraWrap iframe,#cameraWrap img{width:100%;height:100%;object-fit:contain;border:0}
 /* ===== Phone portrait: still full-screen, everything big, no scrolling ===== */
 @media (max-aspect-ratio:1/1){
@@ -72,11 +74,45 @@ footer{flex:0 0 auto;min-height:9.5vmin;background:#0a2150;border-top:.6vmin sol
  #awwal h1{font-size:8vw}
  #awwal .row{font-size:8vw}
 }
+
+/* ===== Glossy 3D attractive design (Ali 2026-12-20) ===== */
+body{background:radial-gradient(120vmax 80vmax at 20% -10%,#1d4e9e 0%,#0a2150 45%,#04101f 100%)}
+header{background:linear-gradient(180deg,#1a3f86 0%,#0d2760 55%,#081c47 100%);box-shadow:0 1.2vmin 3vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+header h1{background:linear-gradient(180deg,#fff3c4,#f5c542 45%,#b8860b 80%,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .35vmin .2vmin rgba(0,0,0,.6))}
+#clock{text-shadow:0 .4vmin 0 #0a2150,0 .8vmin 1.6vmin rgba(0,0,0,.7)}
+table{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 18%),linear-gradient(180deg,#14357c,#0a2150 60%,#071a3f);box-shadow:0 2vmin 4vmin rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 2px rgba(212,164,55,.55)}
+th{background:linear-gradient(180deg,#2a55a8,#12306e 60%,#0c2456);text-shadow:0 2px 3px rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+td{border-top:1px solid rgba(255,255,255,.14);text-shadow:0 2px 4px rgba(0,0,0,.55)}
+tbody tr:nth-child(even) td{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
+tr.next td{background:linear-gradient(180deg,#2fbf71,#14532d 60%,#0c3a1f)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 3vmin rgba(47,191,113,.45)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 22%),linear-gradient(180deg,#14357c,#0a2150 65%,#071a3f);border:1px solid rgba(212,164,55,.6);box-shadow:0 1.6vmin 3.2vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.card h2{text-shadow:0 2px 3px rgba(0,0,0,.6)}
+#countdown{background:linear-gradient(180deg,#ffffff,#bfe3ff 55%,#5aa7ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .35vmin .2vmin rgba(0,0,0,.65))}
+footer{background:linear-gradient(180deg,#14357c,#081c47);box-shadow:0 -1.2vmin 3vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+#badge{background:linear-gradient(180deg,#ffe9a8,#d4a437 60%,#a87c1f);box-shadow:0 .5vmin 1.2vmin rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+#awwal{background:radial-gradient(100vmax 70vmax at 50% 0%,#1d4e9e,#04101f 75%)}
+
+/* Themes (admin selectable) */
+body.theme-emerald{background:radial-gradient(120vmax 80vmax at 20% -10%,#0f7a4d,#063d28 55%,#02180f)}
+body.theme-emerald header,body.theme-emerald footer{background:linear-gradient(180deg,#0d6b44,#063d28)}
+body.theme-emerald table,body.theme-emerald .card{background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 22%),linear-gradient(180deg,#0a5c3a,#063d28 65%,#042a1c)}
+body.theme-maroon{background:radial-gradient(120vmax 80vmax at 20% -10%,#8e2434,#4a0f1a 55%,#1c040a)}
+body.theme-maroon header,body.theme-maroon footer{background:linear-gradient(180deg,#7a1c2c,#4a0f1a)}
+body.theme-maroon table,body.theme-maroon .card{background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 22%),linear-gradient(180deg,#6d1828,#4a0f1a 65%,#330a12)}
+body.theme-kaaba{background:radial-gradient(120vmax 80vmax at 50% -10%,#333,#000 70%)}
+body.theme-kaaba header,body.theme-kaaba footer{background:linear-gradient(180deg,#222,#000)}
+body.theme-kaaba table,body.theme-kaaba .card{background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 22%),linear-gradient(180deg,#1c1c1c,#050505 65%)}
+body.theme-marble{background:linear-gradient(180deg,#f7f3e8,#e8dfc9);color:#14213d}
+body.theme-marble header,body.theme-marble footer{background:linear-gradient(180deg,#fffdf5,#efe6cf)}
+body.theme-marble table,body.theme-marble .card{background:linear-gradient(180deg,#ffffff,#f3ecd9);color:#14213d}
+body.theme-marble td{text-shadow:none;border-top:1px solid #d8cba3}
+body.theme-marble #clock{text-shadow:none;color:#14213d}
+body.theme-marble #dates,body.theme-marble #nextName{color:#6b5510}
 </style></head>
 <body>
 <header>
  <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
- <div><div id="clock">--:--:--</div><div id="dates"></div></div>
+ <div style="display:flex;align-items:center;gap:2vmin"><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
 </header>
 <main>
  <section id="left">
@@ -124,7 +160,15 @@ function nextIqamah(t){
   var iq=(q.mode==="fixed"&&q.fixed)?PrayerCalc.parseHM(q.fixed):az+(q.offset||0)/60;
   return{key:"fajr",at:iq+24,tomorrow:true};
 }
-function render(){
+
+function applyDesign(){var st=cfg.settings||{};document.body.className="theme-"+(st.theme||"haramain");
+ var ct=st.clockType||"both";$("analog").style.display=(ct==="digital")?"none":"block";
+ $("clock").style.display=(ct==="analog")?"none":"block";
+ if(!$("ticks").innerHTML){var t="";for(var i=0;i<12;i++){var a=i*Math.PI/6,x1=50+40*Math.sin(a),y1=50-40*Math.cos(a),x2=50+45*Math.sin(a),y2=50-45*Math.cos(a);
+  t+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#8a6d1f" stroke-width="'+(i%3?1.4:3)+'"/>';}$("ticks").innerHTML=t;}}
+function drawAnalog(){var n=new Date(),s=n.getSeconds()+n.getMilliseconds()/1000,m=n.getMinutes()+s/60,h=n.getHours()%12+m/60;
+ $("hh").setAttribute("transform","rotate("+(h*30)+" 50 50)");$("mh").setAttribute("transform","rotate("+(m*6)+" 50 50)");$("sh").setAttribute("transform","rotate("+(s*6)+" 50 50)");}
+function render(){applyDesign();drawAnalog();
   if(!cfg)return;
   var now=new Date(), t=todayTimes(), nxt=nextIqamah(t);
   $("masjidName").textContent=cfg.masjidName; $("location").textContent=cfg.location;
@@ -179,7 +223,7 @@ function setupCamera(){
   if(key===camKey)return; camKey=key;
   var wrap=$("cameraWrap"); wrap.innerHTML="";
   if(!key){wrap.style.display="none";return;}
-  wrap.style.display="block";
+  wrap.className=(cfg.camera.position==="full"?"":(cfg.camera.position||"half"));wrap.style.display="block";
   var url=cfg.camera.url;
   if(cfg.camera.type==="embed"){wrap.innerHTML='<iframe src="'+url+'" allow="autoplay;fullscreen" allowfullscreen></iframe>';}
   else if(cfg.camera.type==="mjpeg"){wrap.innerHTML='<img src="'+url+'" alt="Imam camera">';}
