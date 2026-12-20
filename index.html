@@ -132,6 +132,13 @@ body.orient-vertical #slide{grid-column:1/-1}
 #jumuah .jlabel{color:#ffe9a8}
 #jumuah .jtime{font-variant-numeric:tabular-nums}
 body{cursor:none}
+
+@media (orientation:landscape) and (max-height:500px){
+ header{padding:.6vmin 2vmin}header h1{font-size:5vmin}#clock{font-size:9vmin}#dates{font-size:2.6vmin}
+ td{font-size:4.6vmin;padding:.3vmin 2vmin}th{font-size:3vmin}
+ #countdown{font-size:7vmin}#slide p{font-size:3vmin}
+ footer{min-height:8vmin}#ticker{font-size:3.2vmin}
+}
 </style></head>
 <body>
 <header>
@@ -282,7 +289,7 @@ function loadConfig(){
 
 function goFull(){var el=document.documentElement;
  if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
- if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}
+ if(screen.orientation&&screen.orientation.unlock)try{screen.orientation.unlock();}catch(e){} if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}
 document.addEventListener("click",goFull);
 document.addEventListener("touchend",goFull);
 loadConfig();
