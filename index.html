@@ -366,6 +366,14 @@ function rotateHadith(){
 rotateHadith();setInterval(rotateHadith,10000);
 
 setTimeout(function(){location.reload();},1800000);
+
+function tickAnalog(){var n=new Date(),ms=n.getMilliseconds(),sec=n.getSeconds()+ms/1000,min=n.getMinutes()+sec/60,hr=(n.getHours()%12)+min/60;
+ var sh=document.getElementById("sh"),mh=document.getElementById("mh"),hh=document.getElementById("hh");
+ if(sh)sh.setAttribute("transform","rotate("+(sec*6)+" 50 50)");
+ if(mh)mh.setAttribute("transform","rotate("+(min*6)+" 50 50)");
+ if(hh)hh.setAttribute("transform","rotate("+(hr*30)+" 50 50)");
+ requestAnimationFrame(tickAnalog);}
+tickAnalog();
 loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
