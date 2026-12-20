@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><base href="/"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -297,7 +297,7 @@ function setupCamera(){
     v.play&&v.play().catch(function(){});}
 }
 function loadConfig(){
-  var m=new URLSearchParams(location.search).get("m");var url=((m&&m!=="shin-anjo")?"configs/"+m+".json":"config.json")+"?t="+Date.now();
+  var m=new URLSearchParams(location.search).get("m")||(location.pathname.replace(/^\//,"").split("/")[0]||null);if(m==="index.html"||m==="admin.html")m=null;var url=((m&&m!=="shin-anjo")?"configs/"+m+".json":"config.json")+"?t="+Date.now();
   fetch(url,{cache:"no-store"}).then(function(r){return r.json();}).then(function(c){
     cfg=c; try{localStorage.setItem("masjidCfg",JSON.stringify(c));}catch(e){}
     render(); rotateSlide(); rotateNews();

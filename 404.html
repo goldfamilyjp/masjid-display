@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><base href="/"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Masjid">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Shin-Anjo Masjid — Prayer Display</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%}
+body{background:#06182e;color:#fff;font-family:"Segoe UI",Arial,sans-serif;overflow:hidden;height:100dvh;display:flex;flex-direction:column}
+.gold{color:#d4a437}
+/* ===== Header: masjid name + GIANT clock + big dates ===== */
+header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:2vmin;padding:1.2vmin 2.5vmin;background:linear-gradient(90deg,#0a2150,#12306e);border-bottom:.6vmin solid #d4a437}
+header h1{font-size:6vmin;color:#d4a437;letter-spacing:.02em;line-height:1.05;white-space:nowrap}
+header .loc{font-size:3vmin;color:#cfe0ff;margin-top:.4vmin}
+#clock{font-size:11.5vmin;font-weight:800;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+#dates{text-align:right;font-size:3.2vmin;font-weight:600;color:#ffe9a8;margin-top:.5vmin;white-space:nowrap}
+/* ===== Main fills every remaining pixel ===== */
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;gap:1.6vmin;padding:1.6vmin}
+#left{min-height:0}
+table{width:100%;height:100%;border-collapse:collapse;background:#0a2150;border-radius:2vmin;overflow:hidden}
+th{background:#12306e;color:#d4a437;font-size:3.6vmin;padding:1vmin 2vmin;text-align:left}
+td{font-size:5.6vmin;font-weight:800;padding:.6vmin 2vmin;border-top:2px solid #1d3f7d;line-height:1.1}
+td.time{text-align:right;font-variant-numeric:tabular-nums}
+tr.next td{background:#14532d;color:#fff}
+tr.next td:first-child{box-shadow:inset 1.2vmin 0 0 #d4a437}
+#right{min-height:0;display:flex;flex-direction:column;gap:1.6vmin}
+.card{background:#0a2150;border:2px solid #1d3f7d;border-radius:2vmin;padding:1.6vmin 2vmin}
+.card h2{color:#d4a437;font-size:3.4vmin;margin-bottom:.6vmin}
+#nextName{font-size:3.8vmin;font-weight:700;color:#cfe0ff}
+#countdown{font-size:8.5vmin;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+#jumuah{font-size:3.3vmin;font-weight:700;line-height:1.35}
+#sun{font-size:3.6vmin;font-weight:700;color:#ffe9a8;margin-top:.8vmin}
+#slide{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden}
+#slide h2{font-size:4.2vmin}
+#slide p{font-size:3.7vmin;line-height:1.4}
+/* ===== News ticker footer ===== */
+footer{flex:0 0 auto;min-height:9.5vmin;background:#0a2150;border-top:.6vmin solid #d4a437;display:flex;align-items:center;gap:2vmin;padding:1vmin 2.5vmin}
+#badge{background:#d4a437;color:#06182e;font-weight:800;font-size:3vmin;padding:.7vmin 1.8vmin;border-radius:999px;white-space:nowrap}
+#ticker{font-size:4vmin;font-weight:700;line-height:1.2}
+#emergency{position:fixed;inset:auto 0 9.5vmin 0;background:#b91c1c;color:#fff;font-size:4.2vmin;font-weight:800;text-align:center;padding:2vmin;display:none;z-index:30}
+#awwal{position:fixed;inset:0;background:#06182e;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.5vmin}
+#awwal h1{color:#d4a437;font-size:7vmin;text-align:center}
+#awwal .row{display:flex;gap:5vmin;font-size:6.5vmin;font-weight:800;font-variant-numeric:tabular-nums}
+#awwalBarWrap{width:70vw;height:1.6vmin;background:#1d3f7d;border-radius:999px}
+#awwalBar{height:100%;background:#d4a437;border-radius:999px;width:100%}
+#cameraWrap{position:fixed;inset:0;background:#000;z-index:15;display:none}
+#cameraWrap.half{inset:0 0 9.5vmin 50%;border-left:.6vmin solid #d4a437}
+#cameraWrap.corner{inset:auto 1.6vmin 11vmin auto;width:34vw;height:34vh;border:.5vmin solid #d4a437;border-radius:2vmin;overflow:hidden;box-shadow:0 2vmin 4vmin rgba(0,0,0,.6)}
+#cameraWrap video,#cameraWrap iframe,#cameraWrap img{width:100%;height:100%;object-fit:contain;border:0}
+/* ===== Phone portrait: still full-screen, everything big, no scrolling ===== */
+@media (max-aspect-ratio:1/1){
+ header{padding:2vw 3vw;flex-direction:column;align-items:center;gap:.5vw;text-align:center}
+ header h1{font-size:7vw}
+ header .loc{font-size:4vw}
+ #clock{font-size:14vw;text-align:center}
+ #dates{font-size:4.2vw;white-space:normal;text-align:center}
+ main{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:2vw;padding:2vw}
+ table{height:auto}
+ th{font-size:4.6vw;padding:1.2vw 3vw}
+ td{font-size:7vw;padding:1vw 3vw}
+ #right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:2vw}
+ .card{padding:2vw 3vw;border-radius:3vw}
+ .card h2{font-size:4.2vw}
+ #nextName{font-size:4.4vw}
+ #countdown{font-size:9.5vw}
+ #jumuah{font-size:4.4vw}
+ #sun{font-size:4.2vw}
+ #slide{grid-column:1/-1}
+ #slide h2{font-size:5vw}
+ #slide p{font-size:4.6vw}
+ footer{min-height:11vw;padding:1.5vw 3vw}
+ #badge{font-size:3.8vw}
+ #ticker{font-size:4.8vw}
+ #emergency{inset:auto 0 11vw 0;font-size:5vw}
+ #awwal h1{font-size:8vw}
+ #awwal .row{font-size:8vw}
+}
+
+/* ===== Glossy 3D attractive design (Ali 2026-12-20) ===== */
+body{background:radial-gradient(120vmax 80vmax at 20% -10%,#1d4e9e 0%,#0a2150 45%,#04101f 100%)}
+header{background:linear-gradient(180deg,#1a3f86 0%,#0d2760 55%,#081c47 100%);box-shadow:0 1.2vmin 3vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+header h1{background:linear-gradient(180deg,#fff3c4,#f5c542 45%,#b8860b 80%,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .35vmin .2vmin rgba(0,0,0,.6))}
+#clock{text-shadow:0 .4vmin 0 #0a2150,0 .8vmin 1.6vmin rgba(0,0,0,.7)}
+table{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 18%),linear-gradient(180deg,#14357c,#0a2150 60%,#071a3f);box-shadow:0 2vmin 4vmin rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 2px rgba(212,164,55,.55)}
+th{background:linear-gradient(180deg,#2a55a8,#12306e 60%,#0c2456);text-shadow:0 2px 3px rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+td{border-top:1px solid rgba(255,255,255,.14);text-shadow:0 2px 4px rgba(0,0,0,.55)}
+tbody tr:nth-child(even) td{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
+tr.next td{background:linear-gradient(180deg,#2fbf71,#14532d 60%,#0c3a1f)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 3vmin rgba(47,191,113,.45)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 22%),linear-gradient(180deg,#14357c,#0a2150 65%,#071a3f);border:1px solid rgba(212,164,55,.6);box-shadow:0 1.6vmin 3.2vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.card h2{text-shadow:0 2px 3px rgba(0,0,0,.6)}
+#countdown{background:linear-gradient(180deg,#ffffff,#bfe3ff 55%,#5aa7ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .35vmin .2vmin rgba(0,0,0,.65))}
+footer{background:linear-gradient(180deg,#14357c,#081c47);box-shadow:0 -1.2vmin 3vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+#badge{background:linear-gradient(180deg,#ffe9a8,#d4a437 60%,#a87c1f);box-shadow:0 .5vmin 1.2vmin rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+#awwal{background:radial-gradient(100vmax 70vmax at 50% 0%,#1d4e9e,#04101f 75%)}
+
+/* Themes (admin selectable) */
+body.theme-emerald{background:radial-gradient(120vmax 80vmax at 20% -10%,#0f7a4d,#063d28 55%,#02180f)}
+body.theme-emerald header,body.theme-emerald footer{background:linear-gradient(180deg,#0d6b44,#063d28)}
+body.theme-emerald table,body.theme-emerald .card{background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 22%),linear-gradient(180deg,#0a5c3a,#063d28 65%,#042a1c)}
+body.theme-maroon{background:radial-gradient(120vmax 80vmax at 20% -10%,#8e2434,#4a0f1a 55%,#1c040a)}
+body.theme-maroon header,body.theme-maroon footer{background:linear-gradient(180deg,#7a1c2c,#4a0f1a)}
+body.theme-maroon table,body.theme-maroon .card{background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 22%),linear-gradient(180deg,#6d1828,#4a0f1a 65%,#330a12)}
+body.theme-kaaba{background:radial-gradient(120vmax 80vmax at 50% -10%,#333,#000 70%)}
+body.theme-kaaba header,body.theme-kaaba footer{background:linear-gradient(180deg,#222,#000)}
+body.theme-kaaba table,body.theme-kaaba .card{background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 22%),linear-gradient(180deg,#1c1c1c,#050505 65%)}
+body.theme-marble{background:linear-gradient(180deg,#f7f3e8,#e8dfc9);color:#14213d}
+body.theme-marble header,body.theme-marble footer{background:linear-gradient(180deg,#fffdf5,#efe6cf)}
+body.theme-marble table,body.theme-marble .card{background:linear-gradient(180deg,#ffffff,#f3ecd9);color:#14213d}
+body.theme-marble td{text-shadow:none;border-top:1px solid #d8cba3}
+body.theme-marble #clock{text-shadow:none;color:#14213d}
+body.theme-marble #dates,body.theme-marble #nextName{color:#6b5510}
+
+body.orient-vertical header{flex-direction:column;align-items:center;text-align:center}
+body.orient-vertical main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+body.orient-vertical table{height:auto}
+body.orient-vertical #right{display:grid;grid-template-columns:1fr 1fr}
+body.orient-vertical #slide{grid-column:1/-1}
+
+#awwal{gap:1.4vmin;padding:2vmin;background:radial-gradient(100vmax 70vmax at 50% 0%,#1d4e9e,#04101f 75%)}
+#awwalClock{font-size:7vmin;font-weight:800;line-height:1;text-shadow:0 .4vmin 1vmin rgba(0,0,0,.7)}
+#awwalDates{font-size:3.4vmin;font-weight:700;color:#ffe9a8;text-align:center}
+#awwalTable{width:min(92vw,150vmin);border-collapse:separate;border-spacing:0 1vmin}
+#awwalTable td{font-size:5.4vmin;font-weight:800;padding:1.2vmin 3vmin;border:0;text-shadow:0 2px 4px rgba(0,0,0,.6);
+ background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%),linear-gradient(180deg,#1a4390,#0a2150);
+ box-shadow:0 1vmin 2.4vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45)}
+#awwalTable td:first-child{border-radius:1.6vmin 0 0 1.6vmin;color:#ffe9a8}
+#awwalTable td:last-child{border-radius:0 1.6vmin 1.6vmin 0;text-align:right;font-variant-numeric:tabular-nums}
+#awwalSun{font-size:3.8vmin;font-weight:800;color:#ffe9a8}
+
+#jumuah .jrow{display:flex;justify-content:space-between;gap:2vmin;padding:.45vmin 1.4vmin;margin:.45vmin 0;border-radius:1.2vmin;
+ background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%),linear-gradient(180deg,#8a6d1f,#5c470e);
+ box-shadow:0 .8vmin 1.8vmin rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+#jumuah .jlabel{color:#ffe9a8}
+#jumuah .jtime{font-variant-numeric:tabular-nums}
+body{cursor:none}
+
+@media (orientation:landscape) and (max-height:500px){
+ header{padding:.6vmin 2vmin}header h1{font-size:5vmin}#clock{font-size:9vmin}#dates{font-size:2.6vmin}
+ td{font-size:4.6vmin;padding:.3vmin 2vmin}th{font-size:3vmin}
+ #countdown{font-size:7vmin}#slide p{font-size:3vmin}
+ footer{min-height:8vmin}#ticker{font-size:3.2vmin}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ header{padding:.4vmin 2vmin}header h1{font-size:4.5vmin}header .loc{font-size:2.2vmin}
+ #analog{width:11vmin!important;height:11vmin!important}
+ #clock{font-size:8vmin}#dates{font-size:2.2vmin}
+ main{gap:1vmin;padding:1vmin;grid-template-columns:1.4fr 1fr}
+ th{font-size:2.6vmin;padding:.4vmin 1.6vmin}
+ td{font-size:4.2vmin;padding:.25vmin 1.6vmin;line-height:1.05}
+ #right{gap:1vmin}.card{padding:.8vmin 1.4vmin}.card h2{font-size:2.6vmin}
+ #nextName{font-size:2.8vmin}#countdown{font-size:6vmin}
+ #jumuah{font-size:2.7vmin}#sun{font-size:2.6vmin;margin-top:.3vmin}
+ #slide{display:none}
+ footer{min-height:7vmin;padding:.5vmin 2vmin}#ticker{font-size:2.8vmin}#badge{font-size:2.4vmin}
+}
+</style></head>
+<body>
+<header>
+ <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
+ <div style="display:flex;align-items:center;gap:2vmin"><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
+</header>
+<main>
+ <section id="left">
+  <table><thead><tr><th>Prayer</th><th style="text-align:right">Azan</th><th style="text-align:right">Iqamah</th></tr></thead>
+  <tbody id="rows"></tbody></table>
+ </section>
+ <section id="right">
+  <div class="card"><h2>Next Iqamah</h2><div id="nextName">—</div><div id="countdown">--:--:--</div></div>
+  <div class="card"><h2 style="background:linear-gradient(180deg,#ffe9a8,#d4a437);color:#06182e;border-radius:1.2vmin;padding:.5vmin 1.6vmin;display:inline-block;box-shadow:0 .6vmin 1.4vmin rgba(0,0,0,.5)">🕌 Jumu'ah</h2><div id="jumuah"></div><div id="sun"></div></div>
+  <div class="card" id="slide"><h2 id="slideTitle"></h2><p id="slideBody"></p></div>
+ </section>
+</main>
+<div id="emergency"></div>
+<div id="awwal"><h1>Awwal Waqt — Azan Times</h1><div style="font-size:3vmin;font-weight:800;color:#7dd3fc">NOW — এখনকার সময়</div><div id="awwalClock"></div><div id="awwalDates"></div><table id="awwalTable"><tbody id="awwalRows"></tbody></table><div id="awwalSun"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
+<div id="cameraWrap"></div>
+<footer><span id="badge">EN</span><div id="ticker"></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
+<script src="prayer.js"></script>
+<script>
+var DEFAULTS=null, cfg=null, slideIdx=0, newsIdx=0, langIdx=0, awwalTimer=null, camKey="";
+var PRAYERS=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]];
+var LANGS=[["en","EN"],["jp","日本語"],["id","ID"]];
+function $(id){return document.getElementById(id);}
+function todayTimes(){
+  var now=new Date();
+  var calc=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
+  var azan={},iqamah={};
+  PRAYERS.forEach(function(p){var k=p[0];
+    var fixed=(k==="maghrib")?"":(cfg.azanFixed&&cfg.azanFixed[k]);
+    azan[k]=fixed?PrayerCalc.parseHM(fixed):calc[k];
+    if(k!=="sunrise"){var q=cfg.iqamah[k]||{mode:"offset",offset:15};
+      iqamah[k]=azan[k]+(q.offset||0)/60;}
+  });
+  return {azan:azan,iqamah:iqamah};
+}
+function nextIqamah(t){
+  var now=new Date(), cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  var order=["fajr","dhuhr","asr","maghrib","isha"];
+  for(var i=0;i<order.length;i++){if(t.iqamah[order[i]]>cur)return{key:order[i],at:t.iqamah[order[i]],tomorrow:false};}
+  var tm=new Date(now.getTime()+86400000);
+  var calc=PrayerCalc.compute(tm,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
+  var fixed=cfg.azanFixed&&cfg.azanFixed.fajr;
+  var az=fixed?PrayerCalc.parseHM(fixed):calc.fajr;
+  var q=cfg.iqamah.fajr||{mode:"offset",offset:15};
+  var iq=(q.mode==="fixed"&&q.fixed)?PrayerCalc.parseHM(q.fixed):az+(q.offset||0)/60;
+  return{key:"fajr",at:iq+24,tomorrow:true};
+}
+
+function applyDesign(){var st=cfg.settings||{};document.body.className="theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto");
+ var ct=st.clockType||"both";$("analog").style.display=(ct==="digital")?"none":"block";
+ $("clock").style.display=(ct==="analog")?"none":"block";
+ if(!$("ticks").innerHTML){var t="";for(var i=0;i<12;i++){var a=i*Math.PI/6,x1=50+40*Math.sin(a),y1=50-40*Math.cos(a),x2=50+45*Math.sin(a),y2=50-45*Math.cos(a);
+  t+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#8a6d1f" stroke-width="'+(i%3?1.4:3)+'"/>';}$("ticks").innerHTML=t;}}
+function drawAnalog(){var n=new Date(),s=n.getSeconds()+n.getMilliseconds()/1000,m=n.getMinutes()+s/60,h=n.getHours()%12+m/60;
+ $("hh").setAttribute("transform","rotate("+(h*30)+" 50 50)");$("mh").setAttribute("transform","rotate("+(m*6)+" 50 50)");$("sh").setAttribute("transform","rotate("+(s*6)+" 50 50)");}
+function render(){applyDesign();drawAnalog();
+  if(!cfg)return;
+  var now=new Date(), t=todayTimes(), nxt=nextIqamah(t);
+  $("masjidName").textContent=cfg.masjidName; $("location").textContent=cfg.location;
+  $("clock").textContent=now.toLocaleTimeString("en-GB",{hour12:false});
+  var hijri=""; try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
+  $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
+  $("rows").innerHTML=PRAYERS.map(function(p){var k=p[0];
+    return '<tr class="'+(nxt.key===k&&!nxt.tomorrow?"next":"")+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?"—":PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
+  var name=PRAYERS.filter(function(p){return p[0]===nxt.key;})[0][1];
+  $("nextName").textContent=name+" Iqamah"+(nxt.tomorrow?" (tomorrow)":"")+" — "+PrayerCalc.fmt(nxt.at%24);
+  var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  var diff=Math.max(0,Math.round((nxt.at-cur)*3600));
+  var h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
+  $("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  var j=cfg.jumuah||{};
+  var jamaats=j.jamaats||[{azan:"",khutbah:j.khutbah,iqamah:j.iqamah1}];
+  var ord=["1st","2nd","3rd","4th","5th"];
+  $("jumuah").innerHTML=jamaats.map(function(g,i){
+    var rows="";
+    if(g.azan)rows+='<div class="jrow"><span class="jlabel">Azan</span><span class="jtime">'+g.azan+'</span></div>';
+    if(g.khutbah)rows+='<div class="jrow"><span class="jlabel">Khutbah</span><span class="jtime">'+g.khutbah+'</span></div>';
+    if(g.iqamah)rows+='<div class="jrow"><span class="jlabel">Iqamah</span><span class="jtime">'+g.iqamah+'</span></div>';
+    return '<div style="color:#d4a437;font-size:3vmin;margin-top:.6vmin">'+ord[i]+' Jamaat</div>'+rows;}).join("");
+  $("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
+  var em=(cfg.news||[]).filter(function(n){return n.emergency;});
+  if(em.length){$("emergency").style.display="block";
+    $("emergency").innerHTML=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).join(" / ");}).join("<br>");}
+  else $("emergency").style.display="none";
+  setupCamera();
+}
+function rotateSlide(){
+  if(!cfg||!cfg.settings.slidesEnabled||cameraOn())return;
+  var slides=(cfg.slides||[]).concat([{awwal:true}]);
+  var s=slides[slideIdx%slides.length]; slideIdx++;
+  if(s.awwal){showAwwal();}
+  else{$("slideTitle").textContent=s.title||"";$("slideBody").textContent=s.body||"";}
+}
+function showAwwal(){
+  var t=todayTimes(),now=new Date();
+  $("awwalClock").textContent=now.toLocaleTimeString("en-GB",{hour12:false});
+  var hijri="";try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);
+   hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
+  $("awwalDates").innerHTML=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"<br>"+hijri:"");
+  $("awwalRows").innerHTML=["fajr","dhuhr","asr","maghrib","isha"].map(function(k){
+    var name=PRAYERS.filter(function(p){return p[0]===k;})[0][1];
+    return '<tr><td>'+name+'</td><td>'+PrayerCalc.fmt(t.azan[k])+'</td></tr>';}).join("");
+  $("awwalSun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+"  •  Sunset "+PrayerCalc.fmt(t.azan.maghrib);
+  var el=$("awwal"); el.style.display="flex";
+  var bar=$("awwalBar"); bar.style.transition="none"; bar.style.width="100%";
+  requestAnimationFrame(function(){bar.style.transition="width 20s linear";bar.style.width="0%";});
+  clearTimeout(awwalTimer); awwalTimer=setTimeout(function(){el.style.display="none";},20000);
+}
+function rotateNews(){
+  if(!cfg||!(cfg.news||[]).length)return;
+  var item=cfg.news[newsIdx%cfg.news.length];
+  var lang=LANGS[langIdx%3];
+  var text=item[lang[0]]||item.en||"";
+  $("badge").textContent=lang[1]; $("ticker").textContent=text;
+  langIdx++; if(langIdx%3===0)newsIdx++;
+}
+function cameraOn(){return cfg&&cfg.camera&&cfg.camera.enabled&&cfg.camera.url;}
+function setupCamera(){
+  var key=cameraOn()?cfg.camera.type+"|"+cfg.camera.url:"";
+  if(key===camKey)return; camKey=key;
+  var wrap=$("cameraWrap"); wrap.innerHTML="";
+  if(!key){wrap.style.display="none";return;}
+  wrap.className=(cfg.camera.position==="full"?"":(cfg.camera.position||"half"));wrap.style.display="block";
+  var url=cfg.camera.url;
+  if(cfg.camera.type==="embed"){wrap.innerHTML='<iframe src="'+url+'" allow="autoplay;fullscreen" allowfullscreen></iframe>';}
+  else if(cfg.camera.type==="mjpeg"){wrap.innerHTML='<img src="'+url+'" alt="Imam camera">';}
+  else{var v=document.createElement("video");v.autoplay=true;v.muted=true;v.playsInline=true;wrap.appendChild(v);
+    if(window.Hls&&Hls.isSupported()&&/\.m3u8/.test(url)){var h=new Hls();h.loadSource(url);h.attachMedia(v);
+      h.on(Hls.Events.ERROR,function(e,d){if(d.fatal){setTimeout(function(){h.recoverMediaError();},3000);}});}
+    else{v.src=url;}
+    v.play&&v.play().catch(function(){});}
+}
+function loadConfig(){
+  var m=new URLSearchParams(location.search).get("m")||(location.pathname.replace(/^\//,"").split("/")[0]||null);if(m==="index.html"||m==="admin.html")m=null;var url=((m&&m!=="shin-anjo")?"configs/"+m+".json":"config.json")+"?t="+Date.now();
+  fetch(url,{cache:"no-store"}).then(function(r){return r.json();}).then(function(c){
+    cfg=c; try{localStorage.setItem("masjidCfg",JSON.stringify(c));}catch(e){}
+    render(); rotateSlide(); rotateNews();
+  }).catch(function(){
+    if(!cfg){try{cfg=JSON.parse(localStorage.getItem("masjidCfg"));}catch(e){}}
+    if(cfg)render();
+  });
+}
+
+function goFull(){var el=document.documentElement;
+ if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
+ if(screen.orientation&&screen.orientation.unlock)try{screen.orientation.unlock();}catch(e){} if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}
+document.addEventListener("click",goFull);
+document.addEventListener("touchend",goFull);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+loadConfig();
+setInterval(render,1000);
+setInterval(loadConfig,20000);
+setInterval(rotateSlide,20000);
+setInterval(rotateNews,8000);
+</script></body></html>
