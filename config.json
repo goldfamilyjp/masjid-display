@@ -13,7 +13,7 @@
     "isha": "19:45"
   },
   "camera": {
-    "enabled": false,
+    "enabled": true,
     "url": "",
     "type": "hls",
     "position": "half"
@@ -130,5 +130,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2026-12-20T16:45:37.130Z"
+  "updatedAt": "2026-12-20T16:46:03.875Z"
 }
