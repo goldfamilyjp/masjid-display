@@ -4,43 +4,74 @@
 <title>Shin-Anjo Masjid — Prayer Display</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#06182e;color:#fff;font-family:"Segoe UI",Arial,sans-serif;overflow:hidden;height:100vh}
+html,body{width:100%;height:100%}
+body{background:#06182e;color:#fff;font-family:"Segoe UI",Arial,sans-serif;overflow:hidden;height:100dvh;display:flex;flex-direction:column}
 .gold{color:#d4a437}
-header{display:flex;justify-content:space-between;align-items:center;padding:2vh 3vw;background:linear-gradient(90deg,#0a2150,#12306e);border-bottom:4px solid #d4a437}
-header h1{font-size:4.2vw;color:#d4a437;letter-spacing:.02em}
-header .loc{font-size:1.6vw;color:#cfe0ff}
-#clock{font-size:5vw;font-weight:800;line-height:1;text-align:right}
-#dates{text-align:right;font-size:1.5vw;color:#cfe0ff}
-main{display:flex;gap:2vw;padding:2vh 3vw;height:calc(100vh - 15vh - 8vh)}
-#left{flex:1.5}
-table{width:100%;border-collapse:collapse;background:#0a2150;border-radius:18px;overflow:hidden}
-th{background:#12306e;color:#d4a437;font-size:1.8vw;padding:1.4vh 1vw;text-align:left}
-td{font-size:2.6vw;font-weight:700;padding:1.5vh 1vw;border-top:1px solid #1d3f7d}
+/* ===== Header: masjid name + GIANT clock + big dates ===== */
+header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:2vmin;padding:1.2vmin 2.5vmin;background:linear-gradient(90deg,#0a2150,#12306e);border-bottom:.6vmin solid #d4a437}
+header h1{font-size:6vmin;color:#d4a437;letter-spacing:.02em;line-height:1.05;white-space:nowrap}
+header .loc{font-size:3vmin;color:#cfe0ff;margin-top:.4vmin}
+#clock{font-size:11.5vmin;font-weight:800;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+#dates{text-align:right;font-size:3.2vmin;font-weight:600;color:#ffe9a8;margin-top:.5vmin;white-space:nowrap}
+/* ===== Main fills every remaining pixel ===== */
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;gap:1.6vmin;padding:1.6vmin}
+#left{min-height:0}
+table{width:100%;height:100%;border-collapse:collapse;background:#0a2150;border-radius:2vmin;overflow:hidden}
+th{background:#12306e;color:#d4a437;font-size:3.6vmin;padding:1vmin 2vmin;text-align:left}
+td{font-size:5.6vmin;font-weight:800;padding:.6vmin 2vmin;border-top:2px solid #1d3f7d;line-height:1.1}
 td.time{text-align:right;font-variant-numeric:tabular-nums}
 tr.next td{background:#14532d;color:#fff}
-tr.next td:first-child{box-shadow:inset 8px 0 0 #d4a437}
-#right{flex:1;display:flex;flex-direction:column;gap:2vh}
-.card{background:#0a2150;border:2px solid #1d3f7d;border-radius:18px;padding:2vh 1.5vw}
-.card h2{color:#d4a437;font-size:1.7vw;margin-bottom:1vh}
-#countdown{font-size:3.4vw;font-weight:800}
-#nextName{font-size:2vw;color:#cfe0ff}
-#jumuah{font-size:1.9vw;line-height:1.5}
-#sun{font-size:1.7vw;color:#cfe0ff}
-#slide{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
-#slide h2{font-size:2.4vw}
-#slide p{font-size:2.1vw;line-height:1.45}
-footer{height:8vh;background:#0a2150;border-top:4px solid #d4a437;display:flex;align-items:center;gap:1.5vw;padding:0 3vw}
-#badge{background:#d4a437;color:#06182e;font-weight:800;font-size:1.4vw;padding:.6vh 1vw;border-radius:999px;white-space:nowrap}
-#ticker{font-size:2vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#emergency{position:fixed;inset:auto 0 8vh 0;background:#b91c1c;color:#fff;font-size:2.2vw;font-weight:800;text-align:center;padding:2vh;display:none;z-index:30}
-#awwal{position:fixed;inset:0;background:#06182e;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh}
-#awwal h1{color:#d4a437;font-size:4.5vw}
-#awwal .row{display:flex;gap:3vw;font-size:3vw;font-weight:800}
-#awwalBarWrap{width:60vw;height:1.2vh;background:#1d3f7d;border-radius:999px}
+tr.next td:first-child{box-shadow:inset 1.2vmin 0 0 #d4a437}
+#right{min-height:0;display:flex;flex-direction:column;gap:1.6vmin}
+.card{background:#0a2150;border:2px solid #1d3f7d;border-radius:2vmin;padding:1.6vmin 2vmin}
+.card h2{color:#d4a437;font-size:3.4vmin;margin-bottom:.6vmin}
+#nextName{font-size:3.8vmin;font-weight:700;color:#cfe0ff}
+#countdown{font-size:8.5vmin;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+#jumuah{font-size:3.8vmin;font-weight:700;line-height:1.35}
+#sun{font-size:3.6vmin;font-weight:700;color:#ffe9a8;margin-top:.8vmin}
+#slide{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden}
+#slide h2{font-size:4.2vmin}
+#slide p{font-size:3.7vmin;line-height:1.4}
+/* ===== News ticker footer ===== */
+footer{flex:0 0 auto;min-height:9.5vmin;background:#0a2150;border-top:.6vmin solid #d4a437;display:flex;align-items:center;gap:2vmin;padding:1vmin 2.5vmin}
+#badge{background:#d4a437;color:#06182e;font-weight:800;font-size:3vmin;padding:.7vmin 1.8vmin;border-radius:999px;white-space:nowrap}
+#ticker{font-size:4vmin;font-weight:700;line-height:1.2}
+#emergency{position:fixed;inset:auto 0 9.5vmin 0;background:#b91c1c;color:#fff;font-size:4.2vmin;font-weight:800;text-align:center;padding:2vmin;display:none;z-index:30}
+#awwal{position:fixed;inset:0;background:#06182e;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.5vmin}
+#awwal h1{color:#d4a437;font-size:7vmin;text-align:center}
+#awwal .row{display:flex;gap:5vmin;font-size:6.5vmin;font-weight:800;font-variant-numeric:tabular-nums}
+#awwalBarWrap{width:70vw;height:1.6vmin;background:#1d3f7d;border-radius:999px}
 #awwalBar{height:100%;background:#d4a437;border-radius:999px;width:100%}
 #cameraWrap{position:fixed;inset:0;background:#000;z-index:15;display:none}
 #cameraWrap video,#cameraWrap iframe,#cameraWrap img{width:100%;height:100%;object-fit:contain;border:0}
-@media (max-width:800px){main{flex-direction:column;height:auto;overflow:auto}body{overflow:auto}td{font-size:6vw}th{font-size:4.5vw}header h1{font-size:7vw}#clock{font-size:9vw}#ticker{font-size:4.5vw}}
+/* ===== Phone portrait: still full-screen, everything big, no scrolling ===== */
+@media (max-aspect-ratio:1/1){
+ header{padding:2vw 3vw;flex-direction:column;align-items:center;gap:.5vw;text-align:center}
+ header h1{font-size:7vw}
+ header .loc{font-size:4vw}
+ #clock{font-size:14vw;text-align:center}
+ #dates{font-size:4.2vw;white-space:normal;text-align:center}
+ main{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:2vw;padding:2vw}
+ table{height:auto}
+ th{font-size:4.6vw;padding:1.2vw 3vw}
+ td{font-size:7vw;padding:1vw 3vw}
+ #right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:2vw}
+ .card{padding:2vw 3vw;border-radius:3vw}
+ .card h2{font-size:4.2vw}
+ #nextName{font-size:4.4vw}
+ #countdown{font-size:9.5vw}
+ #jumuah{font-size:4.4vw}
+ #sun{font-size:4.2vw}
+ #slide{grid-column:1/-1}
+ #slide h2{font-size:5vw}
+ #slide p{font-size:4.6vw}
+ footer{min-height:11vw;padding:1.5vw 3vw}
+ #badge{font-size:3.8vw}
+ #ticker{font-size:4.8vw}
+ #emergency{inset:auto 0 11vw 0;font-size:5vw}
+ #awwal h1{font-size:8vw}
+ #awwal .row{font-size:8vw}
+}
 </style></head>
 <body>
 <header>
