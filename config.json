@@ -89,6 +89,12 @@
       "jp": "新安城マスジドへようこそ",
       "id": "Selamat datang di Masjid Shin-Anjo",
       "emergency": false
+    },
+    {
+      "en": "We are happy to see you",
+      "jp": "",
+      "id": "",
+      "emergency": false
     }
   ],
   "refreshAt": 1797761011106,
@@ -124,5 +130,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2026-12-20T16:44:00.772Z"
+  "updatedAt": "2026-12-20T16:45:37.130Z"
 }
