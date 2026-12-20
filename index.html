@@ -139,6 +139,20 @@ body{cursor:none}
  #countdown{font-size:7vmin}#slide p{font-size:3vmin}
  footer{min-height:8vmin}#ticker{font-size:3.2vmin}
 }
+
+@media (orientation:landscape) and (max-height:500px){
+ header{padding:.4vmin 2vmin}header h1{font-size:4.5vmin}header .loc{font-size:2.2vmin}
+ #analog{width:11vmin!important;height:11vmin!important}
+ #clock{font-size:8vmin}#dates{font-size:2.2vmin}
+ main{gap:1vmin;padding:1vmin;grid-template-columns:1.4fr 1fr}
+ th{font-size:2.6vmin;padding:.4vmin 1.6vmin}
+ td{font-size:4.2vmin;padding:.25vmin 1.6vmin;line-height:1.05}
+ #right{gap:1vmin}.card{padding:.8vmin 1.4vmin}.card h2{font-size:2.6vmin}
+ #nextName{font-size:2.8vmin}#countdown{font-size:6vmin}
+ #jumuah{font-size:2.7vmin}#sun{font-size:2.6vmin;margin-top:.3vmin}
+ #slide{display:none}
+ footer{min-height:7vmin;padding:.5vmin 2vmin}#ticker{font-size:2.8vmin}#badge{font-size:2.4vmin}
+}
 </style></head>
 <body>
 <header>
@@ -152,7 +166,7 @@ body{cursor:none}
  </section>
  <section id="right">
   <div class="card"><h2>Next Iqamah</h2><div id="nextName">—</div><div id="countdown">--:--:--</div></div>
-  <div class="card"><h2>Jumu'ah</h2><div id="jumuah"></div><div id="sun"></div></div>
+  <div class="card"><h2 style="background:linear-gradient(180deg,#ffe9a8,#d4a437);color:#06182e;border-radius:1.2vmin;padding:.5vmin 1.6vmin;display:inline-block;box-shadow:0 .6vmin 1.4vmin rgba(0,0,0,.5)">🕌 Jumu'ah</h2><div id="jumuah"></div><div id="sun"></div></div>
   <div class="card" id="slide"><h2 id="slideTitle"></h2><p id="slideBody"></p></div>
  </section>
 </main>
