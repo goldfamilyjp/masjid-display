@@ -1,0 +1,104 @@
+{
+  "adminHash": "",
+  "asrFactor": 1,
+  "azanFixed": {
+    "asr": "",
+    "dhuhr": "",
+    "fajr": "",
+    "isha": "",
+    "maghrib": "",
+    "sunrise": ""
+  },
+  "camera": {
+    "enabled": false,
+    "type": "hls",
+    "url": ""
+  },
+  "fajrAngle": 18,
+  "iqamah": {
+    "fajr": {
+      "mode": "fixed",
+      "offset": 0,
+      "fixed": "06:00"
+    },
+    "dhuhr": {
+      "mode": "fixed",
+      "offset": 0,
+      "fixed": "13:00"
+    },
+    "asr": {
+      "mode": "offset",
+      "offset": 30,
+      "fixed": ""
+    },
+    "maghrib": {
+      "mode": "offset",
+      "offset": 5,
+      "fixed": ""
+    },
+    "isha": {
+      "mode": "offset",
+      "offset": 30,
+      "fixed": ""
+    }
+  },
+  "ishaAngle": 17,
+  "jumuah": {
+    "khutbah": "12:30",
+    "iqamah1": "13:00",
+    "iqamah2": "13:30"
+  },
+  "lat": 34.9595,
+  "lng": 137.096,
+  "location": "Anjo, Aichi, Japan",
+  "masjidName": "Shin-Anjo Masjid",
+  "news": [
+    {
+      "emergency": false,
+      "en": "Please keep mobile phones silent during prayer",
+      "id": "Mohon matikan suara ponsel selama shalat",
+      "jp": "礼拝中は携帯電話をマナーモードにしてください"
+    },
+    {
+      "en": "Jumu'ah Khutbah 12:30, Jumu'ah 1 at 1:00, Jumu'ah 2 at 1:30",
+      "jp": "金曜礼拝の説教は12:30、1回目は13:00、2回目は13:30です",
+      "id": "Khutbah Jumat 12:30, Jumat 1 pukul 13:00, Jumat 2 pukul 13:30",
+      "emergency": false
+    },
+    {
+      "emergency": false,
+      "en": "Welcome to Shin-Anjo Masjid",
+      "id": "Selamat datang di Masjid Shin-Anjo",
+      "jp": "新安城マスジドへようこそ"
+    }
+  ],
+  "settings": {
+    "slideSeconds": 12,
+    "slidesEnabled": true,
+    "tickerSeconds": 8
+  },
+  "slides": [
+    {
+      "title": "Qur'an 94:6",
+      "body": "Indeed, with hardship comes ease."
+    },
+    {
+      "title": "Hadith",
+      "body": "The best among you are those who learn the Qur'an and teach it. (Sahih al-Bukhari)"
+    },
+    {
+      "title": "Awwal Waqt",
+      "body": "Praying Salah at its earliest time is most beloved. The Adhan time is the start of each prayer time."
+    },
+    {
+      "title": "Jumu'ah",
+      "body": "Khutbah 12:30, Jumu'ah 1 at 1:00, Jumu'ah 2 at 1:30. Please arrive early."
+    },
+    {
+      "title": "Masjid Manners",
+      "body": "Please keep phones silent, straighten the rows, and stand close together."
+    }
+  ],
+  "timezone": "Asia/Tokyo",
+  "updatedAt": ""
+}

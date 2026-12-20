@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masjid Display Admin</title>
+<style>
+*{box-sizing:border-box}body{font-family:"Segoe UI",Arial,sans-serif;background:#f4f6fb;color:#122;margin:0;padding:16px;font-size:20px}
+h1{color:#0a2150;font-size:34px}.card{background:#fff;border:2px solid #d7e0f2;border-radius:16px;padding:18px;margin:16px 0}
+.card h2{color:#0a2150;margin:0 0 12px;font-size:28px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,textarea,select{width:100%;font-size:24px;padding:14px;border:2px solid #9db4dd;border-radius:12px}
+input[type=time]{font-size:30px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font-size:24px;font-weight:800;padding:16px 22px;border:0;border-radius:14px;background:#0a2150;color:#fff;width:100%;margin:8px 0}
+button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}button.grey{background:#64748b}
+.note{color:#445;font-size:18px}.big{font-size:26px;font-weight:800}
+#status{font-size:22px;font-weight:800;padding:14px;border-radius:12px;display:none}
+.ok{background:#dcfce7}.err{background:#fee2e2}
+.newsItem,.slideItem{border-top:2px dashed #d7e0f2;padding-top:10px;margin-top:10px}
+</style></head><body>
+<h1>🕌 Masjid Display Admin</h1>
+<div id="status"></div>
+
+<div class="card" id="loginCard">
+ <h2 id="loginTitle">Admin Password</h2>
+ <p class="note" id="loginNote">Enter password to change Azan / Iqamah / News.</p>
+ <label>Password</label><input type="password" id="password" autocomplete="current-password">
+ <button class="gold" onclick="login()">Open Admin</button>
+</div>
+
+<div id="admin" style="display:none">
+ <div class="card">
+  <h2>🕐 Azan times</h2>
+  <p class="note">Leave a box empty = automatic time. A fixed time you set here shows every day and wins over automatic.</p>
+  <div class="grid" id="azanGrid"></div>
+  <button class="grey" onclick="clearAzan()">Use automatic for all</button>
+ </div>
+
+ <div class="card">
+  <h2>Iqamah times</h2>
+  <p class="note">Minutes after Azan, or set a fixed time.</p>
+  <div id="iqamahList"></div>
+ </div>
+
+ <div class="card">
+  <h2>Jumu'ah</h2>
+  <div class="grid">
+   <div><label>Khutbah</label><input type="time" id="jKhutbah"></div>
+   <div><label>Iqamah 1</label><input type="time" id="jIqamah1"></div>
+   <div><label>Iqamah 2 (optional)</label><input type="time" id="jIqamah2"></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>News (English / 日本語 / Bahasa Indonesia)</h2>
+  <div id="newsList"></div>
+  <button class="grey" onclick="addNews()">+ Add news</button>
+ </div>
+
+ <div class="card">
+  <h2>Slides</h2>
+  <div id="slideList"></div>
+  <button class="grey" onclick="addSlide()">+ Add slide</button>
+  <label><input type="checkbox" id="slidesEnabled" style="width:auto"> Slides ON (includes 10-second Awwal Waqt Azan slide)</label>
+ </div>
+
+ <div class="card">
+  <h2>Imam Camera</h2>
+  <label><input type="checkbox" id="camEnabled" style="width:auto"> Camera ON</label>
+  <label>Camera stream URL (HLS .m3u8)</label><input id="camUrl" placeholder="https://.../stream.m3u8">
+  <label>Type</label><select id="camType"><option value="hls">HLS (.m3u8)</option><option value="mp4">MP4</option><option value="mjpeg">MJPEG image</option><option value="embed">Embed page</option></select>
+ </div>
+
+ <div class="card">
+  <h2>Masjid</h2>
+  <label>Name</label><input id="masjidName">
+  <label>Location</label><input id="location">
+ </div>
+
+ <div class="card">
+  <h2>Publish to TV</h2>
+  <p class="note">One-time setup on this phone: paste the GitHub token (given by Manager) once. It stays only on this phone.</p>
+  <label>GitHub token</label><input type="password" id="ghToken" placeholder="github_pat_...">
+  <label>Repository (owner/name)</label><input id="ghRepo" value="goldfamilyjp/masjid-display">
+  <button class="green big" onclick="savePublish()">💾 Save &amp; Publish to TV</button>
+  <button class="grey" onclick="downloadConfig()">Download config.json (backup)</button>
+ </div>
+</div>
+
+<script>
+var cfg=null;
+var PRAYERS=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]];
+function $(id){return document.getElementById(id);}
+function status(msg,ok){var s=$("status");s.textContent=msg;s.className=ok?"ok":"err";s.style.display="block";window.scrollTo(0,0);}
+async function sha256(text){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+ return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");}
+async function load(){
+  try{var r=await fetch("config.json?t="+Date.now(),{cache:"no-store"});cfg=await r.json();}
+  catch(e){status("Could not load config.json",false);return;}
+  if(!cfg.adminHash){$("loginTitle").textContent="Set Admin Password (first time)";
+    $("loginNote").textContent="Choose a password. Remember it — you will type it every time you open admin.";}
+  $("ghToken").value=localStorage.getItem("ghToken")||"";
+  $("ghRepo").value=localStorage.getItem("ghRepo")||"goldfamilyjp/masjid-display";
+}
+async function login(){
+  var pw=$("password").value; if(!pw){status("Type a password",false);return;}
+  var h=await sha256(pw);
+  if(cfg.adminHash&&h!==cfg.adminHash){status("Wrong password",false);return;}
+  if(!cfg.adminHash){cfg.adminHash=h;status("Password set. Press Save & Publish to TV at the bottom to save it.",true);}
+  $("loginCard").style.display="none";$("admin").style.display="block";fill();
+}
+function fill(){
+  $("azanGrid").innerHTML=PRAYERS.map(function(p){
+    return '<div><label>'+p[1]+' Azan</label><input type="time" id="azan_'+p[0]+'" value="'+(cfg.azanFixed[p[0]]||"")+'"></div>';}).join("");
+  $("iqamahList").innerHTML=PRAYERS.filter(function(p){return p[0]!=="sunrise";}).map(function(p){
+    var q=cfg.iqamah[p[0]]||{mode:"offset",offset:15,fixed:""};
+    return '<div class="grid"><div><label>'+p[1]+' — minutes after Azan</label><input type="number" min="0" max="120" id="iqOff_'+p[0]+'" value="'+(q.offset||0)+'"></div>'+
+    '<div><label>'+p[1]+' — OR fixed time</label><input type="time" id="iqFix_'+p[0]+'" value="'+(q.fixed||"")+'"></div></div>';}).join("");
+  $("jKhutbah").value=cfg.jumuah.khutbah||"";$("jIqamah1").value=cfg.jumuah.iqamah1||"";$("jIqamah2").value=cfg.jumuah.iqamah2||"";
+  renderNews();renderSlides();
+  $("slidesEnabled").checked=!!cfg.settings.slidesEnabled;
+  $("camEnabled").checked=!!cfg.camera.enabled;$("camUrl").value=cfg.camera.url||"";$("camType").value=cfg.camera.type||"hls";
+  $("masjidName").value=cfg.masjidName;$("location").value=cfg.location;
+}
+function clearAzan(){PRAYERS.forEach(function(p){$("azan_"+p[0]).value="";});}
+function renderNews(){
+  $("newsList").innerHTML=cfg.news.map(function(n,i){
+    return '<div class="newsItem"><label>English</label><textarea id="newsEn'+i+'" rows="2">'+(n.en||"")+'</textarea>'+
+    '<label>日本語</label><textarea id="newsJp'+i+'" rows="2">'+(n.jp||"")+'</textarea>'+
+    '<label>Bahasa Indonesia</label><textarea id="newsId'+i+'" rows="2">'+(n.id||"")+'</textarea>'+
+    '<label><input type="checkbox" id="newsEm'+i+'" style="width:auto" '+(n.emergency?"checked":"")+'> Emergency banner</label>'+
+    '<button class="grey" onclick="delNews('+i+')">Delete this news</button></div>';}).join("");
+}
+function collectNews(){cfg.news=cfg.news.map(function(n,i){return{en:$("newsEn"+i).value,jp:$("newsJp"+i).value,id:$("newsId"+i).value,emergency:$("newsEm"+i).checked};});}
+function addNews(){collectNews();cfg.news.push({en:"",jp:"",id:"",emergency:false});renderNews();}
+function delNews(i){collectNews();cfg.news.splice(i,1);renderNews();}
+function renderSlides(){
+  $("slideList").innerHTML=cfg.slides.map(function(s,i){
+    return '<div class="slideItem"><label>Title</label><input id="slideT'+i+'" value="'+(s.title||"").replace(/"/g,"&quot;")+'">'+
+    '<label>Text</label><textarea id="slideB'+i+'" rows="3">'+(s.body||"")+'</textarea>'+
+    '<button class="grey" onclick="delSlide('+i+')">Delete this slide</button></div>';}).join("");
+}
+function collectSlides(){cfg.slides=cfg.slides.map(function(s,i){return{title:$("slideT"+i).value,body:$("slideB"+i).value};});}
+function addSlide(){collectSlides();cfg.slides.push({title:"",body:""});renderSlides();}
+function delSlide(i){collectSlides();cfg.slides.splice(i,1);renderSlides();}
+function collect(){
+  PRAYERS.forEach(function(p){cfg.azanFixed[p[0]]=$("azan_"+p[0]).value;});
+  PRAYERS.filter(function(p){return p[0]!=="sunrise";}).forEach(function(p){
+    var fixed=$("iqFix_"+p[0]).value;
+    cfg.iqamah[p[0]]={mode:fixed?"fixed":"offset",offset:+$("iqOff_"+p[0]).value||0,fixed:fixed};});
+  cfg.jumuah={khutbah:$("jKhutbah").value,iqamah1:$("jIqamah1").value,iqamah2:$("jIqamah2").value};
+  collectNews();collectSlides();
+  cfg.settings.slidesEnabled=$("slidesEnabled").checked;
+  cfg.camera={enabled:$("camEnabled").checked,url:$("camUrl").value.trim(),type:$("camType").value};
+  cfg.masjidName=$("masjidName").value;cfg.location=$("location").value;
+  cfg.updatedAt=new Date().toISOString();
+  return cfg;
+}
+function downloadConfig(){
+  var blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="config.json";a.click();
+}
+async function savePublish(){
+  collect();
+  var token=$("ghToken").value.trim(),repo=$("ghRepo").value.trim();
+  localStorage.setItem("ghToken",token);localStorage.setItem("ghRepo",repo);
+  if(!token){status("Paste the GitHub token first (one-time setup), or use Download backup.",false);return;}
+  status("Publishing...",true);
+  try{
+    var api="https://api.github.com/repos/"+repo+"/contents/config.json";
+    var head=await fetch(api,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
+    var sha=head.ok?(await head.json()).sha:undefined;
+    var content=btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2))));
+    var res=await fetch(api,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},
+      body:JSON.stringify({message:"Update masjid display config",content:content,sha:sha})});
+    if(!res.ok)throw new Error("GitHub said "+res.status);
+    status("✅ Published! TV will update within about 1 minute.",true);
+  }catch(e){status("Publish failed: "+e.message+". Check token, or Download backup.",false);}
+}
+load();
+</script></body></html>
