@@ -47,11 +47,7 @@ button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}but
 
  <div class="card">
   <h2>3. Jumu'ah (Friday)</h2>
-  <div class="grid">
-   <div><label>Khutbah</label><input type="time" id="jKhutbah"></div>
-   <div><label>Iqamah 1</label><input type="time" id="jIqamah1"></div>
-   <div><label>Iqamah 2 (optional)</label><input type="time" id="jIqamah2"></div>
-  </div>
+  <div id="jamaatList"></div><button class="grey" onclick="addJamaat()">+ Add Jamaat (3rd / 4th)</button>
  <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
  </div>
 
@@ -149,12 +145,25 @@ function fill(){
   $("iqamahList").innerHTML=PRAYERS.filter(function(p){return p[0]!=="sunrise";}).map(function(p){
     var q=cfg.iqamah[p[0]]||{mode:"offset",offset:15,fixed:""};
     return '<div><label>'+p[1]+' Iqamah — minutes after Azan</label><input type="number" min="0" max="180" id="iqOff_'+p[0]+'" value="'+(q.offset||0)+'"></div>';}).join("");
-  $("jKhutbah").value=cfg.jumuah.khutbah||"";$("jIqamah1").value=cfg.jumuah.iqamah1||"";$("jIqamah2").value=cfg.jumuah.iqamah2||"";
+  renderJamaats();
   renderNews();renderSlides();
   $("slidesEnabled").checked=!!cfg.settings.slidesEnabled;
   $("camEnabled").checked=!!cfg.camera.enabled;$("camUrl").value=cfg.camera.url||"";$("camPos").value=cfg.camera.position||"half";
   $("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("orientation").value=(cfg.settings&&cfg.settings.orientation)||"auto";$("hijriAdjust").value=(cfg.settings&&cfg.settings.hijriAdjust)||0;$("masjidName").value=cfg.masjidName;$("location").value=cfg.location;
 }
+
+function jamaats(){if(!cfg.jumuah.jamaats)cfg.jumuah.jamaats=[{azan:"",khutbah:cfg.jumuah.khutbah||"",iqamah:cfg.jumuah.iqamah1||""}];return cfg.jumuah.jamaats;}
+function renderJamaats(){var ord=["1st","2nd","3rd","4th","5th"];
+ $("jamaatList").innerHTML=jamaats().map(function(g,i){
+  return '<div class="newsItem"><label>'+ord[i]+' Jamaat</label><div class="grid">'
+  +'<div><label>Azan</label><input type="time" id="jAzan'+i+'" value="'+(g.azan||"")+'"></div>'
+  +'<div><label>Khutbah</label><input type="time" id="jKhutbah'+i+'" value="'+(g.khutbah||"")+'"></div>'
+  +'<div><label>Iqamah</label><input type="time" id="jIqamah'+i+'" value="'+(g.iqamah||"")+'"></div></div>'
+  +(i>0?'<button class="grey" onclick="delJamaat('+i+')">Remove this Jamaat</button>':"")+'</div>';}).join("");}
+function collectJamaats(){cfg.jumuah={jamaats:jamaats().map(function(g,i){
+ return{azan:$("jAzan"+i).value,khutbah:$("jKhutbah"+i).value,iqamah:$("jIqamah"+i).value};})};}
+function addJamaat(){collectJamaats();if(cfg.jumuah.jamaats.length>=5)return;cfg.jumuah.jamaats.push({azan:"",khutbah:"",iqamah:""});renderJamaats();}
+function delJamaat(i){collectJamaats();cfg.jumuah.jamaats.splice(i,1);renderJamaats();}
 function clearAzan(){PRAYERS.forEach(function(p){$("azan_"+p[0]).value="";});}
 function renderNews(){
   $("newsList").innerHTML=cfg.news.map(function(n,i){
@@ -180,7 +189,7 @@ function collect(){
   PRAYERS.forEach(function(p){cfg.azanFixed[p[0]]=(p[0]==="maghrib")?"":$("azan_"+p[0]).value;});
   PRAYERS.filter(function(p){return p[0]!=="sunrise";}).forEach(function(p){
     cfg.iqamah[p[0]]={mode:"offset",offset:+$("iqOff_"+p[0]).value||0,fixed:""};});
-  cfg.jumuah={khutbah:$("jKhutbah").value,iqamah1:$("jIqamah1").value,iqamah2:$("jIqamah2").value};
+  collectJamaats();
   collectNews();collectSlides();
   cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;cfg.settings.orientation=$("orientation").value;cfg.settings.hijriAdjust=+$("hijriAdjust").value||0;
   cfg.camera={enabled:$("camEnabled").checked,url:$("camUrl").value.trim(),type:"hls",position:$("camPos").value};

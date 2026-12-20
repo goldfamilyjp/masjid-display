@@ -207,9 +207,14 @@ function render(){applyDesign();drawAnalog();
   var h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
   $("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
   var j=cfg.jumuah||{};
-  $("jumuah").innerHTML='<div class="jrow"><span class="jlabel">Khutbah</span><span class="jtime">'+(j.khutbah||"—")+'</span></div>'
-  +'<div class="jrow"><span class="jlabel">1st Iqamah</span><span class="jtime">'+(j.iqamah1||"—")+'</span></div>'
-  +(j.iqamah2?'<div class="jrow"><span class="jlabel">2nd Iqamah</span><span class="jtime">'+j.iqamah2+'</span></div>':"");
+  var jamaats=j.jamaats||[{azan:"",khutbah:j.khutbah,iqamah:j.iqamah1}];
+  var ord=["1st","2nd","3rd","4th","5th"];
+  $("jumuah").innerHTML=jamaats.map(function(g,i){
+    var rows="";
+    if(g.azan)rows+='<div class="jrow"><span class="jlabel">Azan</span><span class="jtime">'+g.azan+'</span></div>';
+    if(g.khutbah)rows+='<div class="jrow"><span class="jlabel">Khutbah</span><span class="jtime">'+g.khutbah+'</span></div>';
+    if(g.iqamah)rows+='<div class="jrow"><span class="jlabel">Iqamah</span><span class="jtime">'+g.iqamah+'</span></div>';
+    return '<div style="color:#d4a437;font-size:3vmin;margin-top:.6vmin">'+ord[i]+' Jamaat</div>'+rows;}).join("");
   $("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var em=(cfg.news||[]).filter(function(n){return n.emergency;});
   if(em.length){$("emergency").style.display="block";

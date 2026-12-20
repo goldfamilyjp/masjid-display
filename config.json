@@ -45,9 +45,18 @@
   },
   "ishaAngle": 17,
   "jumuah": {
-    "khutbah": "12:30",
-    "iqamah1": "13:00",
-    "iqamah2": "13:30"
+    "jamaats": [
+      {
+        "azan": "12:20",
+        "khutbah": "12:30",
+        "iqamah": "13:00"
+      },
+      {
+        "azan": "",
+        "khutbah": "",
+        "iqamah": "13:30"
+      }
+    ]
   },
   "lat": 34.9595,
   "lng": 137.096,
