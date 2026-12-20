@@ -279,7 +279,7 @@ function rotateSlide(){
   if(s.awwal){showAwwal();}
   else{$("slideTitle").textContent=s.title||"";$("slideBody").textContent=s.body||"";}
 }
-function showAwwal(){
+function showAwwal(){window._awwalCount=(window._awwalCount||0)+1;rotateHadith();
   var t=todayTimes(),now=new Date();
   $("awwalClock").textContent=now.toLocaleTimeString("en-GB",{hour12:false});
   var hijri="";try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);
@@ -361,7 +361,7 @@ function hadithList(){
 }
 function rotateHadith(){
  var list=hadithList(),h=list[hadithIdx%list.length];hadithIdx++;
- var ah=$("awwalHadith");if(ah){var L3=["EN","JP","ID"][hadithIdx%3];ah.textContent="Hadith: "+(HTRANS[h[0]]&&HTRANS[h[0]][L3]?HTRANS[h[0]][L3]:h[0])+" — "+h[1];} var hb=$("hadithBar");if(hb){var L2=["EN","JP","ID"][hadithIdx%3];hb.textContent="Hadith: "+(HTRANS[h[0]]&&HTRANS[h[0]][L2]?HTRANS[h[0]][L2]:h[0])+" — "+h[1];} var el=$("slideTitle"),b=$("slideBody");if(el&&b){var L=["EN","JP","ID"][hadithIdx%3];el.textContent="Hadith ("+L+")";b.textContent=(HTRANS[h[0]]&&HTRANS[h[0]][L]?HTRANS[h[0]][L]:h[0])+" — "+h[1];}
+ var ah=$("awwalHadith");if(ah){var L3=["EN","JP","ID"][(window._awwalCount=(window._awwalCount||0))%3];ah.textContent="Hadith: "+(HTRANS[h[0]]&&HTRANS[h[0]][L3]?HTRANS[h[0]][L3]:h[0])+" — "+h[1];} var hb=$("hadithBar");if(hb){var L2=["EN","JP","ID"][hadithIdx%3];hb.textContent="Hadith: "+(HTRANS[h[0]]&&HTRANS[h[0]][L2]?HTRANS[h[0]][L2]:h[0])+" — "+h[1];} var el=$("slideTitle"),b=$("slideBody");if(el&&b){var L=["EN","JP","ID"][hadithIdx%3];el.textContent="Hadith ("+L+")";b.textContent=(HTRANS[h[0]]&&HTRANS[h[0]][L]?HTRANS[h[0]][L]:h[0])+" — "+h[1];}
 }
 rotateHadith();setInterval(rotateHadith,10000);
 
