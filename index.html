@@ -329,6 +329,37 @@ function goFull(){var el=document.documentElement;
 document.addEventListener("click",goFull);
 document.addEventListener("touchend",goFull);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+
+var HADITH={
+fri:[["Jumu'ah: take a bath, use miswak, wear your best clothes.","Bukhari 883"],["Read Surah Al-Kahf on Friday.","Hakim 3392"],["Send many blessings upon the Prophet on Friday.","Abu Dawud 1047"],["Come early to Jumu'ah; the angels record who arrives first.","Bukhari 929"]],
+thu:[["Tomorrow is Jumu'ah: prepare — cut nails, clean clothes, plan to come early.","Sunnah preparation"],["Read Surah Al-Kahf tomorrow, Friday.","Hakim 3392"]],
+mon:[["Fast Monday & Thursday.","Tirmidhi 747"]],
+thuFast:[["Fast on Monday and Thursday.","Tirmidhi 747"]],
+general:[["The best among you are those who learn the Qur'an and teach it.","Bukhari 5027"],["Purity is half of faith.","Muslim 223"],["Make things easy and do not make them difficult.","Bukhari 69"],["Small consistent deeds are most beloved.","Bukhari 6464"],["When entering the masjid, pray two rak'ahs before sitting.","Bukhari 444"],["Do not eat garlic/onion before coming to the masjid.","Muslim 564"],["Build a masjid, get a house in Paradise.","Bukhari 450"],["Smiling at your brother is charity.","Tirmidhi 1956"]],
+ramadan:[["Whoever fasts Ramadan with faith, his past sins are forgiven.","Bukhari 38"]],
+rajab:[["Rajab is one of the sacred months — increase good deeds.","Bukhari 3197"]],
+muharram:[["The best fasting after Ramadan is in Muharram.","Muslim 1163"]],
+dhulhijjah:[["First 10 days of Dhul-Hijjah: best deeds.","Bukhari 969"]]
+};
+var hadithIdx=0;var HTRANS={"Jumu'ah: take a bath, use miswak, wear your best clothes.": {"JP": "金曜礼拝：沐浴し、ミスワクを使い、良い服を着ましょう。", "ID": "Jumat: mandi, bersiwak, pakai pakaian terbaik."}, "Read Surah Al-Kahf on Friday.": {"JP": "金曜にアル・カフフ章を読む者には、次の金曜まで光が与えられます。", "ID": "Siapa membaca Surah Al-Kahfi hari Jumat, cahaya untuknya sampai Jumat berikutnya."}, "Send many blessings upon the Prophet on Friday.": {"JP": "金曜は預言者へ多く祝福を送りましょう。", "ID": "Perbanyak shalawat kepada Nabi pada hari Jumat."}, "Come early to Jumu'ah; the angels record who arrives first.": {"JP": "金曜礼拝には早く来ましょう。天使が記録しています。", "ID": "Datang awal untuk Jumat; malaikat mencatat yang pertama datang."}, "Fast Monday & Thursday.": {"JP": "行いは月曜と木曜に示されます。預言者はその日に断食を好まれました。", "ID": "Amal diperlihatkan Senin dan Kamis; Nabi suka berpuasa pada hari itu."}, "Purity is half of faith.": {"JP": "清浄は信仰の半分です。", "ID": "Kebersihan adalah separuh iman."}, "Make things easy and do not make them difficult.": {"JP": "容易にし、困難にしないでください。", "ID": "Permudahlah dan jangan mempersulit."}, "When entering the masjid, pray two rak'ahs before sitting.": {"JP": "モスクに入ったら、座る前に2ラカート祈りましょう。", "ID": "Masuk masjid, shalat dua rakaat sebelum duduk."}, "Smiling at your brother is charity.": {"JP": "兄弟への笑顔は施しです。", "ID": "Senyum kepada saudaramu adalah sedekah."}};
+function hadithList(){
+ var d=new Date(),day=d.getDay(),list=[];
+ if(day===5)list=list.concat(HADITH.fri);
+ if(day===4)list=list.concat(HADITH.thu,HADITH.thuFast);
+ if(day===1)list=list.concat(HADITH.mon);
+ try{var hm=new Intl.DateTimeFormat("en-u-ca-islamic",{month:"long"}).format(d).toLowerCase();
+  if(hm.includes("ramadan"))list=list.concat(HADITH.ramadan);
+  if(hm.includes("rajab"))list=list.concat(HADITH.rajab);
+  if(hm.includes("muharram"))list=list.concat(HADITH.muharram);
+  if(hm.includes("hijjah"))list=list.concat(HADITH.dhulhijjah);}catch(e){}
+ return list.concat(HADITH.general);
+}
+function rotateHadith(){
+ var list=hadithList(),h=list[hadithIdx%list.length];hadithIdx++;
+ var el=$("slideTitle"),b=$("slideBody");if(el&&b){var L=["EN","JP","ID"][hadithIdx%3];el.textContent="Hadith ("+L+")";b.textContent=(HTRANS[h[0]]&&HTRANS[h[0]][L]?HTRANS[h[0]][L]:h[0])+" — "+h[1];}
+}
+setInterval(rotateHadith,10000);
+
 loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
