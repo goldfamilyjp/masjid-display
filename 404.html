@@ -181,7 +181,7 @@ tbody tr{box-shadow:0 1.2vmin 2.4vmin rgba(0,0,0,.65),inset 0 .35vmin 0 rgba(255
 tbody td{border-top:.35vmin solid rgba(255,233,168,.75)!important;border-bottom:.35vmin solid rgba(0,0,0,.55)!important;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(29,78,158,.45) 45%,rgba(4,16,31,.65))!important}
 tbody td:first-child{border-left:.35vmin solid rgba(255,233,168,.75)!important;border-radius:2vmin 0 0 2vmin}
 tbody td:last-child{border-right:.35vmin solid rgba(255,233,168,.75)!important;border-radius:0 2vmin 2vmin 0}
-</style></head>
+#awwalTable tr{justify-content:center;min-height:26vmin}</style></head>
 <body>
 <header>
  <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
@@ -201,7 +201,7 @@ tbody td:last-child{border-right:.35vmin solid rgba(255,233,168,.75)!important;b
 <div id="emergency"></div>
 <div id="awwal"><h1>Awwal Waqt</h1><div style="font-size:3vmin;font-weight:800;color:#7dd3fc">NOW</div><div id="awwalClock"></div><div id="awwalDates"></div><table id="awwalTable"><tbody id="awwalRows"></tbody></table><div id="awwalSun"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
 <div id="cameraWrap"></div>
-<footer><span id="badge">EN</span><div id="ticker"></div></footer>
+<div id="hadithBar" style="flex:0 0 auto;background:linear-gradient(180deg,#1d4e9e,#0a2150);border-top:.5vmin solid #d4a437;padding:1.2vmin 3vmin;text-align:center;font-size:3.6vmin;font-weight:800;color:#ffe9a8"></div><footer><span id="badge">EN</span><div id="ticker"></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
 <script src="prayer.js"></script>
 <script>
@@ -362,9 +362,9 @@ function hadithList(){
 }
 function rotateHadith(){
  var list=hadithList(),h=list[hadithIdx%list.length];hadithIdx++;
- var el=$("slideTitle"),b=$("slideBody");if(el&&b){var L=["EN","JP","ID"][hadithIdx%3];el.textContent="Hadith ("+L+")";b.textContent=(HTRANS[h[0]]&&HTRANS[h[0]][L]?HTRANS[h[0]][L]:h[0])+" — "+h[1];}
+ var hb=$("hadithBar");if(hb){var L2=["EN","JP","ID"][hadithIdx%3];hb.textContent="Hadith: "+(HTRANS[h[0]]&&HTRANS[h[0]][L2]?HTRANS[h[0]][L2]:h[0])+" — "+h[1];} var el=$("slideTitle"),b=$("slideBody");if(el&&b){var L=["EN","JP","ID"][hadithIdx%3];el.textContent="Hadith ("+L+")";b.textContent=(HTRANS[h[0]]&&HTRANS[h[0]][L]?HTRANS[h[0]][L]:h[0])+" — "+h[1];}
 }
-setInterval(rotateHadith,10000);
+rotateHadith();setInterval(rotateHadith,10000);
 
 loadConfig();
 setInterval(render,1000);
