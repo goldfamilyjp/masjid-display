@@ -131,6 +131,7 @@ body.orient-vertical #slide{grid-column:1/-1}
  box-shadow:0 .8vmin 1.8vmin rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
 #jumuah .jlabel{color:#ffe9a8}
 #jumuah .jtime{font-variant-numeric:tabular-nums}
+body{cursor:none}
 </style></head>
 <body>
 <header>
@@ -278,6 +279,12 @@ function loadConfig(){
     if(cfg)render();
   });
 }
+
+function goFull(){var el=document.documentElement;
+ if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
+ if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}
+document.addEventListener("click",goFull);
+document.addEventListener("touchend",goFull);
 loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
