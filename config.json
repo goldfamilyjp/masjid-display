@@ -1,18 +1,18 @@
 {
-  "adminHash": "",
+  "adminHash": "pbkdf2$120000$67274bd882dace0771299cd624a9a66b$4ff7feaa0174c464aec224584c3c9a6b751ef46c35cfd7e5ef5d224912f5969d",
   "asrFactor": 1,
   "azanFixed": {
-    "asr": "",
-    "dhuhr": "",
-    "fajr": "",
-    "isha": "",
+    "asr": "15:15",
+    "dhuhr": "12:15",
+    "fajr": "05:45",
+    "isha": "20:15",
     "maghrib": "",
     "sunrise": ""
   },
   "camera": {
     "enabled": false,
-    "type": "hls",
     "url": "",
+    "type": "hls",
     "position": "half"
   },
   "fajrAngle": 18,
@@ -64,10 +64,10 @@
   "masjidName": "Shin-Anjo Masjid",
   "news": [
     {
-      "emergency": false,
       "en": "Please keep mobile phones silent during prayer",
+      "jp": "礼拝中は携帯電話をマナーモードにしてください",
       "id": "Mohon matikan suara ponsel selama shalat",
-      "jp": "礼拝中は携帯電話をマナーモードにしてください"
+      "emergency": false
     },
     {
       "en": "Jumu'ah Khutbah 12:30, Jumu'ah 1 at 1:00, Jumu'ah 2 at 1:30",
@@ -76,10 +76,10 @@
       "emergency": false
     },
     {
-      "emergency": false,
       "en": "Welcome to Shin-Anjo Masjid",
+      "jp": "新安城マスジドへようこそ",
       "id": "Selamat datang di Masjid Shin-Anjo",
-      "jp": "新安城マスジドへようこそ"
+      "emergency": false
     }
   ],
   "settings": {
@@ -114,5 +114,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": ""
+  "updatedAt": "2026-12-20T09:49:24.657Z"
 }
