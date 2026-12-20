@@ -46,7 +46,7 @@
   }
   function fmt(hours){ if(hours==null||isNaN(hours))return "--:--";
     var total=Math.round(hours*60); var h=Math.floor(total/60)%24, m=total%60;
-    return (h<10?"0":"")+h+":"+(m<10?"0":"")+m; }
+    var ap=h<12?" AM":" PM";var h12=h%12||12;return h12+":"+(m<10?"0":"")+m+ap; }
   function parseHM(s){ if(!s)return null; var p=s.split(":"); return (+p[0])+(+p[1])/60; }
   global.PrayerCalc={compute:compute, fmt:fmt, parseHM:parseHM};
 })(typeof window!=="undefined"?window:globalThis);
