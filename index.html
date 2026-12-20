@@ -124,12 +124,12 @@ body.orient-vertical #slide{grid-column:1/-1}
 #awwal{gap:1.4vmin;padding:2vmin;background:radial-gradient(100vmax 70vmax at 50% 0%,#1d4e9e,#04101f 75%)}
 #awwalClock{font-size:7vmin;font-weight:800;line-height:1;text-shadow:0 .4vmin 1vmin rgba(0,0,0,.7)}
 #awwalDates{font-size:3.4vmin;font-weight:700;color:#ffe9a8;text-align:center}
-#awwalTable{width:min(92vw,150vmin);border-collapse:separate;border-spacing:0 1vmin}
-#awwalTable td{font-size:5.4vmin;font-weight:800;padding:1.2vmin 3vmin;border:0;text-shadow:0 2px 4px rgba(0,0,0,.6);
+#awwalTable{display:flex;gap:2vmin;width:96vw;justify-content:center}#awwalRows{display:contents}
+#awwalTable tr{flex:1;display:flex;flex-direction:column;align-items:center;gap:1vmin;padding:3vmin 1vmin;border-radius:2.4vmin;background:linear-gradient(160deg,rgba(255,233,168,.28),rgba(29,78,158,.55));box-shadow:0 1.4vmin 3vmin rgba(0,0,0,.55),inset 0 .3vmin 0 rgba(255,255,255,.35)}#awwalTable td{font-size:4.6vmin;font-weight:800;padding:0;border:0;background:none!important;text-align:center;text-shadow:0 2px 4px rgba(0,0,0,.6);
  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%),linear-gradient(180deg,#1a4390,#0a2150);
  box-shadow:0 1vmin 2.4vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45)}
 #awwalTable td:first-child{border-radius:1.6vmin 0 0 1.6vmin;color:#ffe9a8}
-#awwalTable td:last-child{border-radius:0 1.6vmin 1.6vmin 0;text-align:right;font-variant-numeric:tabular-nums}
+#awwalTable td:last-child{font-size:6.4vmin;font-variant-numeric:tabular-nums}
 #awwalSun{font-size:3.8vmin;font-weight:800;color:#ffe9a8}
 
 #jumuah .jrow{display:flex;justify-content:space-between;gap:2vmin;padding:.45vmin 1.4vmin;margin:.45vmin 0;border-radius:1.2vmin;
@@ -172,12 +172,12 @@ body{cursor:none}
  </section>
  <section id="right">
   <div class="card"><h2>Next Iqamah</h2><div id="nextName">—</div><div id="countdown">--:--:--</div></div>
-  <div class="card"><h2 style="background:linear-gradient(180deg,#ffe9a8,#d4a437);color:#06182e;border-radius:1.2vmin;padding:.5vmin 1.6vmin;display:inline-block;box-shadow:0 .6vmin 1.4vmin rgba(0,0,0,.5)">🕌 Jumu'ah</h2><div id="jumuah"></div><div id="sun"></div></div>
+  <div class="card"><h2 style="background:linear-gradient(180deg,#ffe9a8,#d4a437);color:#06182e;border-radius:1.2vmin;padding:.5vmin 1.6vmin;display:inline-block;box-shadow:0 .6vmin 1.4vmin rgba(0,0,0,.5)">🕌 Jumu'ah</h2><div id="jumuah"></div></div>
   <div class="card" id="slide"><h2 id="slideTitle"></h2><p id="slideBody"></p></div>
  </section>
 </main>
 <div id="emergency"></div>
-<div id="awwal"><h1>Awwal Waqt — Azan Times</h1><div style="font-size:3vmin;font-weight:800;color:#7dd3fc">NOW — এখনকার সময়</div><div id="awwalClock"></div><div id="awwalDates"></div><table id="awwalTable"><tbody id="awwalRows"></tbody></table><div id="awwalSun"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
+<div id="awwal"><h1>Awwal Waqt — Azan Times</h1><div style="font-size:3vmin;font-weight:800;color:#7dd3fc">NOW</div><div id="awwalClock"></div><div id="awwalDates"></div><table id="awwalTable"><tbody id="awwalRows"></tbody></table><div id="awwalSun"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
 <div id="cameraWrap"></div>
 <footer><span id="badge">EN</span><div id="ticker"></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
