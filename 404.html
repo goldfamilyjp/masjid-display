@@ -247,7 +247,7 @@ function render(){applyDesign();drawAnalog();
   if(!cfg)return;
   var now=new Date(), t=todayTimes(), nxt=nextIqamah(t);
   $("masjidName").textContent=cfg.masjidName; $("location").textContent=cfg.location;
-  $("clock").textContent=now.toLocaleTimeString("en-GB",{hour12:false});
+  $("clock").textContent=now.toLocaleTimeString("en-GB",{hour12:true});
   var hijri=""; try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
   $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
   window._jumuahActive=(now.getDay()===5&&(now.getHours()+now.getMinutes()/60)>=t.azan.dhuhr&&(now.getHours()+now.getMinutes()/60)<t.azan.asr); if(window._jumuahActive)document.body.classList.add("jumuah-active"); else document.body.classList.remove("jumuah-active");
@@ -284,7 +284,7 @@ function rotateSlide(){
 }
 function showAwwal(){window._awwalCount=(window._awwalCount||0)+1;rotateHadith();
   var now=new Date();var calc=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);var t={azan:calc};
-  $("awwalClock").textContent=now.toLocaleTimeString("en-GB",{hour12:false});
+  $("awwalClock").textContent=now.toLocaleTimeString("en-GB",{hour12:true});
   var hijri="";try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);
    hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
   $("awwalDates").innerHTML=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"<br>"+hijri:"")+"<br><span style=\"color:#7dd3fc\">TODAY</span>";
