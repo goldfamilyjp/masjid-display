@@ -60,7 +60,7 @@ async function github(path, options) {
   });
 }
 function configPath(slug){
-  if(!slug || slug==="shin-anjo") return "config.json";
+  if(!slug || slug==="shinanjo") return "config.json";
   if(!/^[a-z0-9][a-z0-9-]{1,40}$/.test(slug)) throw new Error("Bad masjid name");
   return "configs/"+slug+".json";
 }
