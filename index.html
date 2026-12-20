@@ -407,7 +407,7 @@ setInterval(function(){var hb=document.getElementById("hadithBar"),tk=document.g
  var a=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
  var b=PrayerCalc.compute(tmw,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
  function L(c){return "Fajr "+PrayerCalc.fmt(c.fajr)+" Dhuhr "+PrayerCalc.fmt(c.dhuhr)+" Asr "+PrayerCalc.fmt(c.asr)+" Maghrib "+PrayerCalc.fmt(c.maghrib)+" Isha "+PrayerCalc.fmt(c.isha);}
- if(Math.floor(Date.now()/30000)%2===0){hb.textContent="Awwal Today: "+L(a);tk.textContent="Awwal Tomorrow: "+L(b);}},1000);
+ if(Math.floor(Date.now()/60000)%2===0){hb.textContent="Awwal Today: "+L(a);tk.textContent="Awwal Tomorrow: "+L(b);}},1000);
 loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
