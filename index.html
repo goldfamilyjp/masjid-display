@@ -125,6 +125,12 @@ body.orient-vertical #slide{grid-column:1/-1}
 #awwalTable td:first-child{border-radius:1.6vmin 0 0 1.6vmin;color:#ffe9a8}
 #awwalTable td:last-child{border-radius:0 1.6vmin 1.6vmin 0;text-align:right;font-variant-numeric:tabular-nums}
 #awwalSun{font-size:3.8vmin;font-weight:800;color:#ffe9a8}
+
+#jumuah .jrow{display:flex;justify-content:space-between;gap:2vmin;padding:.7vmin 1.4vmin;margin:.6vmin 0;border-radius:1.2vmin;
+ background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%),linear-gradient(180deg,#8a6d1f,#5c470e);
+ box-shadow:0 .8vmin 1.8vmin rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+#jumuah .jlabel{color:#ffe9a8}
+#jumuah .jtime{font-variant-numeric:tabular-nums}
 </style></head>
 <body>
 <header>
@@ -201,7 +207,9 @@ function render(){applyDesign();drawAnalog();
   var h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
   $("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
   var j=cfg.jumuah||{};
-  $("jumuah").innerHTML="Khutbah "+(j.khutbah||"—")+"<br>Iqamah "+(j.iqamah1||"—")+(j.iqamah2?" / "+j.iqamah2:"");
+  $("jumuah").innerHTML='<div class="jrow"><span class="jlabel">Khutbah</span><span class="jtime">'+(j.khutbah||"—")+'</span></div>'
+  +'<div class="jrow"><span class="jlabel">1st Iqamah</span><span class="jtime">'+(j.iqamah1||"—")+'</span></div>'
+  +(j.iqamah2?'<div class="jrow"><span class="jlabel">2nd Iqamah</span><span class="jtime">'+j.iqamah2+'</span></div>':"");
   $("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var em=(cfg.news||[]).filter(function(n){return n.emergency;});
   if(em.length){$("emergency").style.display="block";
