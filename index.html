@@ -108,6 +108,12 @@ body.theme-marble table,body.theme-marble .card{background:linear-gradient(180de
 body.theme-marble td{text-shadow:none;border-top:1px solid #d8cba3}
 body.theme-marble #clock{text-shadow:none;color:#14213d}
 body.theme-marble #dates,body.theme-marble #nextName{color:#6b5510}
+
+body.orient-vertical header{flex-direction:column;align-items:center;text-align:center}
+body.orient-vertical main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+body.orient-vertical table{height:auto}
+body.orient-vertical #right{display:grid;grid-template-columns:1fr 1fr}
+body.orient-vertical #slide{grid-column:1/-1}
 </style></head>
 <body>
 <header>
@@ -141,10 +147,10 @@ function todayTimes(){
   var calc=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
   var azan={},iqamah={};
   PRAYERS.forEach(function(p){var k=p[0];
-    var fixed=cfg.azanFixed&&cfg.azanFixed[k];
+    var fixed=(k==="maghrib")?"":(cfg.azanFixed&&cfg.azanFixed[k]);
     azan[k]=fixed?PrayerCalc.parseHM(fixed):calc[k];
     if(k!=="sunrise"){var q=cfg.iqamah[k]||{mode:"offset",offset:15};
-      iqamah[k]=(q.mode==="fixed"&&q.fixed)?PrayerCalc.parseHM(q.fixed):azan[k]+(q.offset||0)/60;}
+      iqamah[k]=azan[k]+(q.offset||0)/60;}
   });
   return {azan:azan,iqamah:iqamah};
 }
@@ -161,7 +167,7 @@ function nextIqamah(t){
   return{key:"fajr",at:iq+24,tomorrow:true};
 }
 
-function applyDesign(){var st=cfg.settings||{};document.body.className="theme-"+(st.theme||"haramain");
+function applyDesign(){var st=cfg.settings||{};document.body.className="theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto");
  var ct=st.clockType||"both";$("analog").style.display=(ct==="digital")?"none":"block";
  $("clock").style.display=(ct==="analog")?"none":"block";
  if(!$("ticks").innerHTML){var t="";for(var i=0;i<12;i++){var a=i*Math.PI/6,x1=50+40*Math.sin(a),y1=50-40*Math.cos(a),x2=50+45*Math.sin(a),y2=50-45*Math.cos(a);

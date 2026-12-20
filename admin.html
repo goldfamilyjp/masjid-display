@@ -79,6 +79,7 @@ button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}but
    <option value="maroon">Maroon + Gold</option>
    <option value="kaaba">Kaaba Black + Gold</option>
    <option value="marble">White Marble + Gold (Haramain pillar style)</option></select>
+  <label>Display orientation</label><select id="orientation"><option value="auto">Auto (TV horizontal / phone vertical)</option><option value="horizontal">Horizontal (landscape TV)</option><option value="vertical">Vertical (portrait TV)</option></select>
   <label>Clock type</label><select id="clockType">
    <option value="both">Analog + Digital (Haramain style)</option>
    <option value="digital">Digital only</option>
@@ -101,7 +102,7 @@ button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}but
 
 <script>
 // Password-only backend (Netlify Function). No token on this phone.
-var PUBLISH_URL="https://masjid-display-admin.WORKERS_SUBDOMAIN.workers.dev/";
+var PUBLISH_URL="https://masjid-display-admin.vercel.app/api/publish";
 var cfg=null, adminPassword="";
 var PRAYERS=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]];
 function $(id){return document.getElementById(id);}
@@ -133,16 +134,16 @@ async function login(){
 }
 function fill(){
   $("azanGrid").innerHTML=PRAYERS.map(function(p){
+    if(p[0]==="maghrib")return '<div><label>Maghrib Azan</label><input type="text" id="azan_maghrib" value="Auto — Awwal Waqt (sunset)" disabled></div>';
     return '<div><label>'+p[1]+' Azan</label><input type="time" id="azan_'+p[0]+'" value="'+(cfg.azanFixed[p[0]]||"")+'"></div>';}).join("");
   $("iqamahList").innerHTML=PRAYERS.filter(function(p){return p[0]!=="sunrise";}).map(function(p){
     var q=cfg.iqamah[p[0]]||{mode:"offset",offset:15,fixed:""};
-    return '<div class="grid"><div><label>'+p[1]+' — minutes after Azan</label><input type="number" min="0" max="120" id="iqOff_'+p[0]+'" value="'+(q.offset||0)+'"></div>'+
-    '<div><label>'+p[1]+' — OR fixed time</label><input type="time" id="iqFix_'+p[0]+'" value="'+(q.fixed||"")+'"></div></div>';}).join("");
+    return '<div><label>'+p[1]+' Iqamah — minutes after Azan</label><input type="number" min="0" max="180" id="iqOff_'+p[0]+'" value="'+(q.offset||0)+'"></div>';}).join("");
   $("jKhutbah").value=cfg.jumuah.khutbah||"";$("jIqamah1").value=cfg.jumuah.iqamah1||"";$("jIqamah2").value=cfg.jumuah.iqamah2||"";
   renderNews();renderSlides();
   $("slidesEnabled").checked=!!cfg.settings.slidesEnabled;
   $("camEnabled").checked=!!cfg.camera.enabled;$("camUrl").value=cfg.camera.url||"";$("camType").value=cfg.camera.type||"hls";$("camPos").value=cfg.camera.position||"half";
-  $("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("masjidName").value=cfg.masjidName;$("location").value=cfg.location;
+  $("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("orientation").value=(cfg.settings&&cfg.settings.orientation)||"auto";$("masjidName").value=cfg.masjidName;$("location").value=cfg.location;
 }
 function clearAzan(){PRAYERS.forEach(function(p){$("azan_"+p[0]).value="";});}
 function renderNews(){
@@ -166,13 +167,12 @@ function collectSlides(){cfg.slides=cfg.slides.map(function(s,i){return{title:$(
 function addSlide(){collectSlides();cfg.slides.push({title:"",body:""});renderSlides();}
 function delSlide(i){collectSlides();cfg.slides.splice(i,1);renderSlides();}
 function collect(){
-  PRAYERS.forEach(function(p){cfg.azanFixed[p[0]]=$("azan_"+p[0]).value;});
+  PRAYERS.forEach(function(p){cfg.azanFixed[p[0]]=(p[0]==="maghrib")?"":$("azan_"+p[0]).value;});
   PRAYERS.filter(function(p){return p[0]!=="sunrise";}).forEach(function(p){
-    var fixed=$("iqFix_"+p[0]).value;
-    cfg.iqamah[p[0]]={mode:fixed?"fixed":"offset",offset:+$("iqOff_"+p[0]).value||0,fixed:fixed};});
+    cfg.iqamah[p[0]]={mode:"offset",offset:+$("iqOff_"+p[0]).value||0,fixed:""};});
   cfg.jumuah={khutbah:$("jKhutbah").value,iqamah1:$("jIqamah1").value,iqamah2:$("jIqamah2").value};
   collectNews();collectSlides();
-  cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;
+  cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;cfg.settings.orientation=$("orientation").value;
   cfg.camera={enabled:$("camEnabled").checked,url:$("camUrl").value.trim(),type:$("camType").value,position:$("camPos").value};
   cfg.masjidName=$("masjidName").value;cfg.location=$("location").value;
   cfg.updatedAt=new Date().toISOString();

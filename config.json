@@ -18,14 +18,14 @@
   "fajrAngle": 18,
   "iqamah": {
     "fajr": {
-      "mode": "fixed",
-      "offset": 0,
-      "fixed": "06:00"
+      "mode": "offset",
+      "offset": 36,
+      "fixed": ""
     },
     "dhuhr": {
-      "mode": "fixed",
-      "offset": 0,
-      "fixed": "13:00"
+      "mode": "offset",
+      "offset": 71,
+      "fixed": ""
     },
     "asr": {
       "mode": "offset",
@@ -34,7 +34,7 @@
     },
     "maghrib": {
       "mode": "offset",
-      "offset": 5,
+      "offset": 7,
       "fixed": ""
     },
     "isha": {
@@ -78,7 +78,8 @@
     "slidesEnabled": true,
     "tickerSeconds": 8,
     "theme": "haramain",
-    "clockType": "both"
+    "clockType": "both",
+    "orientation": "auto"
   },
   "slides": [
     {
