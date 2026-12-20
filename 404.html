@@ -298,7 +298,7 @@ function rotateNews(){
   var item=cfg.news[newsIdx%cfg.news.length];
   var lang=LANGS[langIdx%3];
   var text=item[lang[0]]||item.en||"";
-  $("badge").textContent=lang[1]; var _tt=$("ticker");_tt.innerHTML="<span></span>";_tt.firstChild.textContent=text;
+  $("badge").textContent=lang[1]; var _tt=$("ticker");_tt.innerHTML="<span></span>";_tt.firstChild.textContent=text+"   •   "+text+"   •   ";
   langIdx++; if(langIdx%3===0)newsIdx++;
 }
 function cameraOn(){return cfg&&cfg.camera&&cfg.camera.enabled&&cfg.camera.url;}
@@ -378,5 +378,5 @@ loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
 setInterval(rotateSlide,20000);
-setInterval(rotateNews,32000);
+setInterval(rotateNews,65000);
 </script></body></html>
