@@ -181,7 +181,7 @@ tbody tr{box-shadow:0 1.2vmin 2.4vmin rgba(0,0,0,.65),inset 0 .35vmin 0 rgba(255
 tbody td{border-top:.35vmin solid rgba(255,233,168,.75)!important;border-bottom:.35vmin solid rgba(0,0,0,.55)!important;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(29,78,158,.45) 45%,rgba(4,16,31,.65))!important}
 tbody td:first-child{border-left:.35vmin solid rgba(255,233,168,.75)!important;border-radius:2vmin 0 0 2vmin}
 tbody td:last-child{border-right:.35vmin solid rgba(255,233,168,.75)!important;border-radius:0 2vmin 2vmin 0}
-#awwalTable tr{justify-content:center;min-height:26vmin}tr.sunrise-red td{color:#fca5a5!important;text-shadow:0 0 2vmin rgba(239,68,68,.9)}#awwalHadith{white-space:nowrap;overflow:hidden}#awwalHadith span{display:inline-block;padding-left:100%;animation:mq 25s linear infinite}@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}footer{height:auto!important;min-height:9.5vmin;max-height:18vmin;overflow:hidden}#ticker{white-space:normal!important;line-height:1.35!important;font-size:3.4vmin!important}tbody td{font-size:4.6vmin!important;padding:.7vmin 1.5vmin!important}tr.next td{font-size:5.8vmin!important}#jumuah{font-size:3.6vmin!important}#countdown{font-size:5vmin!important;padding:.8vmin!important}#clock{font-size:7vmin!important}#analog{width:11vmin!important;height:11vmin!important}#ticker{white-space:nowrap!important;overflow:hidden}#ticker span{display:inline-block;padding-left:100%;animation:mq 30s linear infinite}footer{max-height:11vmin!important}#awwalTable tr{min-height:18vmin!important}#awwalHadith{font-size:3.8vmin!important;margin-top:2vmin}#awwalBar{display:none!important}#slide h2{display:none!important}#ticker span,#awwalHadith span{padding-left:0!important;animation:mq2 40s linear infinite!important}@keyframes mq2{from{transform:translateX(60vw)}to{transform:translateX(-100%)}}#hadithBar span{display:inline-block;animation:mq2 40s linear infinite}#hadithBar,footer{position:relative;z-index:60}#awwal{padding-bottom:14vmin!important;justify-content:flex-start!important;padding-top:3vmin!important}#hadithBar{display:none!important}#ticker span{animation-duration:30s!important}#ticker span{will-change:transform;transform:translateZ(0)}#ticker span{animation:none!important;transform:none!important}#ticker{white-space:normal!important;text-align:center}body.friday #jumuah{box-shadow:0 0 3vmin rgba(74,222,128,.9);border:.5vmin solid #4ade80}#awwalHadith{display:none!important}</style></head>
+#awwalTable tr{justify-content:center;min-height:26vmin}tr.sunrise-red td{color:#fca5a5!important;text-shadow:0 0 2vmin rgba(239,68,68,.9)}#awwalHadith{white-space:nowrap;overflow:hidden}#awwalHadith span{display:inline-block;padding-left:100%;animation:mq 25s linear infinite}@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}footer{height:auto!important;min-height:9.5vmin;max-height:18vmin;overflow:hidden}#ticker{white-space:normal!important;line-height:1.35!important;font-size:3.4vmin!important}tbody td{font-size:4.6vmin!important;padding:.7vmin 1.5vmin!important}tr.next td{font-size:5.8vmin!important}#jumuah{font-size:3.6vmin!important}#countdown{font-size:5vmin!important;padding:.8vmin!important}#clock{font-size:7vmin!important}#analog{width:11vmin!important;height:11vmin!important}#ticker{white-space:nowrap!important;overflow:hidden}#ticker span{display:inline-block;padding-left:100%;animation:mq 30s linear infinite}footer{max-height:11vmin!important}#awwalTable tr{min-height:18vmin!important}#awwalHadith{font-size:3.8vmin!important;margin-top:2vmin}#awwalBar{display:none!important}#slide h2{display:none!important}#ticker span,#awwalHadith span{padding-left:0!important;animation:mq2 40s linear infinite!important}@keyframes mq2{from{transform:translateX(60vw)}to{transform:translateX(-100%)}}#hadithBar span{display:inline-block;animation:mq2 40s linear infinite}#hadithBar,footer{position:relative;z-index:60}#awwal{padding-bottom:14vmin!important;justify-content:flex-start!important;padding-top:3vmin!important}#hadithBar{display:none!important}#ticker span{animation-duration:30s!important}#ticker span{will-change:transform;transform:translateZ(0)}#ticker span{animation:none!important;transform:none!important}#ticker{white-space:normal!important;text-align:center}body.friday #jumuah{box-shadow:0 0 3vmin rgba(74,222,128,.9);border:.5vmin solid #4ade80}#awwalHadith{display:none!important}#awwalBarWrap{display:none!important}body.jumuah-active #jumuah{box-shadow:0 0 4vmin rgba(74,222,128,1);border:.6vmin solid #4ade80;border-radius:2vmin;padding:1vmin;background:linear-gradient(180deg,#14532d,#0c3a1f)}</style></head>
 <body>
 <header>
  <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
@@ -234,7 +234,7 @@ function nextIqamah(t){
   return{key:"fajr",at:iq+24,tomorrow:true};
 }
 
-function applyDesign(){var st=cfg.settings||{};document.body.className="theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto");
+function applyDesign(){var st=cfg.settings||{};document.body.className="theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"");
  var ct=st.clockType||"both";$("analog").style.display=(ct==="digital")?"none":"block";
  $("clock").style.display=(ct==="analog")?"none":"block";
  if(!$("ticks").innerHTML){var t="";for(var i=0;i<12;i++){var a=i*Math.PI/6,x1=50+40*Math.sin(a),y1=50-40*Math.cos(a),x2=50+45*Math.sin(a),y2=50-45*Math.cos(a);
@@ -248,14 +248,15 @@ function render(){applyDesign();drawAnalog();
   $("clock").textContent=now.toLocaleTimeString("en-GB",{hour12:false});
   var hijri=""; try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
   $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
+  window._jumuahActive=(now.getDay()===5&&(now.getHours()+now.getMinutes()/60)>=t.azan.dhuhr&&(now.getHours()+now.getMinutes()/60)<t.azan.asr); if(window._jumuahActive)document.body.classList.add("jumuah-active"); else document.body.classList.remove("jumuah-active");
   $("rows").innerHTML=PRAYERS.map(function(p){var k=p[0];
-    var curH=now.getHours()+now.getMinutes()/60;var keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];var idx=keys.indexOf(k);var start=t.azan[k];var end=idx<5?t.azan[keys[idx+1]]:24;var cls=(curH>=start&&curH<end)?"next":"";if(k==="sunrise")cls=(curH>=t.azan.sunrise&&curH<t.azan.sunrise+0.25)?"sunrise-red":((curH>=t.azan.sunrise+0.25&&curH<t.azan.dhuhr)?"next":"");return '<tr class="'+cls+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
+    var curH=now.getHours()+now.getMinutes()/60;var keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];var idx=keys.indexOf(k);var start=t.azan[k];var end=idx<5?t.azan[keys[idx+1]]:24;var cls=(curH>=start&&curH<end)?"next":"";if(window._jumuahActive&&k==="dhuhr")cls=""; if(k==="sunrise")cls=(curH>=t.azan.sunrise&&curH<t.azan.sunrise+0.25)?"sunrise-red":((curH>=t.azan.sunrise+0.25&&curH<t.azan.dhuhr)?"next":"");return '<tr class="'+cls+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
   var name=PRAYERS.filter(function(p){return p[0]===nxt.key;})[0][1];
   $("nextName").textContent=name+" Iqamah"+(nxt.tomorrow?" (tomorrow)":"")+" — "+PrayerCalc.fmt(nxt.at%24);
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   var diff=Math.max(0,Math.round((nxt.at-cur)*3600));
   var h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
-  var az=t.azan[nxt.key];$("countdown").style.display=(cur>=az)?"block":"none";$("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  $("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
   var j=cfg.jumuah||{};
   var jamaats=j.jamaats||[{azan:"",khutbah:j.khutbah,iqamah:j.iqamah1}];
   var ord=["1st","2nd","3rd","4th","5th"];
@@ -277,7 +278,7 @@ function rotateSlide(){
   var slides=(cfg.slides||[]).concat([{awwal:true}]);
   var s=slides[slideIdx%slides.length]; slideIdx++;
   if(s.awwal){showAwwal();}
-  else{$("slideTitle").textContent=s.title||"";$("slideBody").textContent=s.body||"";}
+  else{$("slideTitle").textContent=s.title||"";$("slideBody").textContent=(s.title==="Jumu'ah"?jumuahText("en"):(s.body||""));}
 }
 function showAwwal(){window._awwalCount=(window._awwalCount||0)+1;rotateHadith();
   var t=todayTimes(),now=new Date();
@@ -293,11 +294,15 @@ function showAwwal(){window._awwalCount=(window._awwalCount||0)+1;rotateHadith()
   requestAnimationFrame(function(){bar.style.transition="width 30s linear";bar.style.width="0%";});
   clearTimeout(awwalTimer); awwalTimer=setTimeout(function(){el.style.display="none";},30000);
 }
+function jumuahText(lang){var js=(cfg.jumuah&&cfg.jumuah.jamaats)||[];var g=js[0]||{},g2=js[1]||{};
+ if(lang==="jp")return "金曜礼拝：フトバ "+(g.khutbah||"")+"、1回目イカーマ "+(g.iqamah||"")+(g2.iqamah?"、2回目 "+g2.iqamah:"");
+ if(lang==="id")return "Jumat: Khutbah "+(g.khutbah||"")+", Iqamah 1 "+(g.iqamah||"")+(g2.iqamah?", Iqamah 2 "+g2.iqamah:"");
+ return "Jumu'ah Khutbah "+(g.khutbah||"")+", Jumu'ah 1 at "+(g.iqamah||"")+(g2.iqamah?", Jumu'ah 2 at "+g2.iqamah:"");}
 function rotateNews(){
   if(!cfg||!(cfg.news||[]).length)return;
   var item=cfg.news[newsIdx%cfg.news.length];
   var lang=LANGS[langIdx%3];
-  var text=item[lang[0]]||item.en||"";
+  var text=/Jumu.ah Khutbah/.test(item.en||"")?jumuahText(lang[0]):(item[lang[0]]||item.en||"");
   $("badge").textContent=lang[1]; var _tt=$("ticker");_tt.innerHTML="<span></span>";_tt.firstChild.textContent=text;
   langIdx++; if(langIdx%3===0)newsIdx++;
 }
