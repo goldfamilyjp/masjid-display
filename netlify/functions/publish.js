@@ -76,7 +76,7 @@ async function readCurrentConfig(path) {
 const ALLOWED_KEYS = [
   "adminHash", "asrFactor", "azanFixed", "camera", "fajrAngle", "iqamah",
   "ishaAngle", "jumuah", "lat", "lng", "location", "masjidName", "news",
-  "settings", "slides", "timezone", "updatedAt",
+  "refreshAt", "settings", "slides", "timezone", "updatedAt",
 ];
 function cleanConfig(cfg) {
   const out = {};
