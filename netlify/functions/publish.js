@@ -59,8 +59,14 @@ async function github(path, options) {
     },
   });
 }
-async function readCurrentConfig() {
-  const res = await github("/repos/" + REPO + "/contents/config.json", { method: "GET" });
+function configPath(slug){
+  if(!slug || slug==="shin-anjo") return "config.json";
+  if(!/^[a-z0-9][a-z0-9-]{1,40}$/.test(slug)) throw new Error("Bad masjid name");
+  return "configs/"+slug+".json";
+}
+async function readCurrentConfig(path) {
+  const res = await github("/repos/" + REPO + "/contents/"+path, { method: "GET" });
+  if(res.status===404) return {config:{}, sha:null};
   if (!res.ok) throw new Error("GitHub read failed " + res.status);
   const data = await res.json();
   const text = Buffer.from(data.content, "base64").toString("utf8");
@@ -87,7 +93,8 @@ exports.handler = async (event) => {
   if (!password) return reply(400, { error: "Password required" });
 
   try {
-    const current = await readCurrentConfig();
+    const path=configPath(String(body.slug||"").toLowerCase());
+    const current = await readCurrentConfig(path);
     const stored = current.config.adminHash || "";
     const verdict = checkPassword(password, stored);
 
@@ -108,12 +115,12 @@ exports.handler = async (event) => {
       cfg.updatedAt = new Date().toISOString();
       const text = JSON.stringify(cfg, null, 2);
       if (text.length > 200000) return reply(400, { error: "Config too large" });
-      const res = await github("/repos/" + REPO + "/contents/config.json", {
+      const res = await github("/repos/" + REPO + "/contents/"+path, {
         method: "PUT",
         body: JSON.stringify({
           message: "Update masjid display config (password admin)",
           content: Buffer.from(text, "utf8").toString("base64"),
-          sha: current.sha,
+          ...(current.sha?{sha:current.sha}:{}),
         }),
       });
       if (!res.ok) throw new Error("GitHub write failed " + res.status);
