@@ -74,7 +74,7 @@ async function readCurrentConfig(path) {
 }
 
 const ALLOWED_KEYS = [
-  "adminHash", "asrFactor", "azanFixed", "camera", "fajrAngle", "iqamah",
+  "adminHash", "asrFactor", "azanFixed", "azanWeekend", "camera", "fajrAngle", "iqamah",
   "ishaAngle", "jumuah", "lat", "lng", "location", "masjidName", "news",
   "refreshAt", "settings", "slides", "timezone", "updatedAt",
 ];
