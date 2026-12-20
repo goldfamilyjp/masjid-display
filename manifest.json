@@ -1,0 +1,16 @@
+{
+  "name": "Shin-Anjo Masjid",
+  "short_name": "Masjid",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#06182e",
+  "theme_color": "#06182e",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
