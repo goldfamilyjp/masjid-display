@@ -114,6 +114,17 @@ body.orient-vertical main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
 body.orient-vertical table{height:auto}
 body.orient-vertical #right{display:grid;grid-template-columns:1fr 1fr}
 body.orient-vertical #slide{grid-column:1/-1}
+
+#awwal{gap:1.4vmin;padding:2vmin;background:radial-gradient(100vmax 70vmax at 50% 0%,#1d4e9e,#04101f 75%)}
+#awwalClock{font-size:7vmin;font-weight:800;line-height:1;text-shadow:0 .4vmin 1vmin rgba(0,0,0,.7)}
+#awwalDates{font-size:3.4vmin;font-weight:700;color:#ffe9a8;text-align:center}
+#awwalTable{width:min(92vw,150vmin);border-collapse:separate;border-spacing:0 1vmin}
+#awwalTable td{font-size:5.4vmin;font-weight:800;padding:1.2vmin 3vmin;border:0;text-shadow:0 2px 4px rgba(0,0,0,.6);
+ background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%),linear-gradient(180deg,#1a4390,#0a2150);
+ box-shadow:0 1vmin 2.4vmin rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45)}
+#awwalTable td:first-child{border-radius:1.6vmin 0 0 1.6vmin;color:#ffe9a8}
+#awwalTable td:last-child{border-radius:0 1.6vmin 1.6vmin 0;text-align:right;font-variant-numeric:tabular-nums}
+#awwalSun{font-size:3.8vmin;font-weight:800;color:#ffe9a8}
 </style></head>
 <body>
 <header>
@@ -132,7 +143,7 @@ body.orient-vertical #slide{grid-column:1/-1}
  </section>
 </main>
 <div id="emergency"></div>
-<div id="awwal"><h1>Awwal Waqt — Azan Times</h1><div id="awwalRows"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
+<div id="awwal"><h1>Awwal Waqt — Azan Times</h1><div id="awwalClock"></div><div id="awwalDates"></div><table id="awwalTable"><tbody id="awwalRows"></tbody></table><div id="awwalSun"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
 <div id="cameraWrap"></div>
 <footer><span id="badge">EN</span><div id="ticker"></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
@@ -179,7 +190,7 @@ function render(){applyDesign();drawAnalog();
   var now=new Date(), t=todayTimes(), nxt=nextIqamah(t);
   $("masjidName").textContent=cfg.masjidName; $("location").textContent=cfg.location;
   $("clock").textContent=now.toLocaleTimeString("en-GB",{hour12:false});
-  var hijri=""; try{hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now);}catch(e){}
+  var hijri=""; try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
   $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
   $("rows").innerHTML=PRAYERS.map(function(p){var k=p[0];
     return '<tr class="'+(nxt.key===k&&!nxt.tomorrow?"next":"")+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?"—":PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
@@ -206,10 +217,15 @@ function rotateSlide(){
   else{$("slideTitle").textContent=s.title||"";$("slideBody").textContent=s.body||"";}
 }
 function showAwwal(){
-  var t=todayTimes();
+  var t=todayTimes(),now=new Date();
+  $("awwalClock").textContent=now.toLocaleTimeString("en-GB",{hour12:false});
+  var hijri="";try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);
+   hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
+  $("awwalDates").innerHTML=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"<br>"+hijri:"");
   $("awwalRows").innerHTML=["fajr","dhuhr","asr","maghrib","isha"].map(function(k){
     var name=PRAYERS.filter(function(p){return p[0]===k;})[0][1];
-    return '<div class="row"><span>'+name+'</span><span class="gold">'+PrayerCalc.fmt(t.azan[k])+'</span></div>';}).join("");
+    return '<tr><td>'+name+'</td><td>'+PrayerCalc.fmt(t.azan[k])+'</td></tr>';}).join("");
+  $("awwalSun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+"  •  Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var el=$("awwal"); el.style.display="flex";
   var bar=$("awwalBar"); bar.style.transition="none"; bar.style.width="100%";
   requestAnimationFrame(function(){bar.style.transition="width 10s linear";bar.style.width="0%";});

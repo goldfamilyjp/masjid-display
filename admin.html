@@ -87,6 +87,7 @@ button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}but
    <option value="kaaba">Kaaba Black + Gold</option>
    <option value="marble">White Marble + Gold (Haramain pillar style)</option></select>
   <label>Display orientation</label><select id="orientation"><option value="auto">Auto (TV horizontal / phone vertical)</option><option value="horizontal">Horizontal (landscape TV)</option><option value="vertical">Vertical (portrait TV)</option></select>
+  <label>Hijri date adjust (days: -2 to +2, if date is 1 day off)</label><input type="number" id="hijriAdjust" min="-2" max="2" step="1">
   <label>Clock type</label><select id="clockType">
    <option value="both">Analog + Digital (Haramain style)</option>
    <option value="digital">Digital only</option>
@@ -152,7 +153,7 @@ function fill(){
   renderNews();renderSlides();
   $("slidesEnabled").checked=!!cfg.settings.slidesEnabled;
   $("camEnabled").checked=!!cfg.camera.enabled;$("camUrl").value=cfg.camera.url||"";$("camPos").value=cfg.camera.position||"half";
-  $("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("orientation").value=(cfg.settings&&cfg.settings.orientation)||"auto";$("masjidName").value=cfg.masjidName;$("location").value=cfg.location;
+  $("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("orientation").value=(cfg.settings&&cfg.settings.orientation)||"auto";$("hijriAdjust").value=(cfg.settings&&cfg.settings.hijriAdjust)||0;$("masjidName").value=cfg.masjidName;$("location").value=cfg.location;
 }
 function clearAzan(){PRAYERS.forEach(function(p){$("azan_"+p[0]).value="";});}
 function renderNews(){
@@ -181,7 +182,7 @@ function collect(){
     cfg.iqamah[p[0]]={mode:"offset",offset:+$("iqOff_"+p[0]).value||0,fixed:""};});
   cfg.jumuah={khutbah:$("jKhutbah").value,iqamah1:$("jIqamah1").value,iqamah2:$("jIqamah2").value};
   collectNews();collectSlides();
-  cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;cfg.settings.orientation=$("orientation").value;
+  cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;cfg.settings.orientation=$("orientation").value;cfg.settings.hijriAdjust=+$("hijriAdjust").value||0;
   cfg.camera={enabled:$("camEnabled").checked,url:$("camUrl").value.trim(),type:"hls",position:$("camPos").value};
   cfg.masjidName=$("masjidName").value;cfg.location=$("location").value;
   cfg.updatedAt=new Date().toISOString();
