@@ -44,7 +44,7 @@ footer{flex:0 0 auto;min-height:9.5vmin;background:#0a2150;border-top:.6vmin sol
 #ticker{font-size:4vmin;font-weight:700;line-height:1.2}
 #emergency{position:fixed;inset:auto 0 9.5vmin 0;background:#b91c1c;color:#fff;font-size:4.2vmin;font-weight:800;text-align:center;padding:2vmin;display:none;z-index:30}
 #awwal{position:fixed;inset:0;background:#06182e;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.5vmin}
-#awwal h1{color:#d4a437;font-size:7vmin;text-align:center}
+#awwal h1{font-size:8vmin;text-align:center;background:linear-gradient(180deg,#fff3c4,#d4a437 55%,#8a6414);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .5vmin 0 #5c430c) drop-shadow(0 1.2vmin 2vmin rgba(0,0,0,.7));letter-spacing:.2vmin}
 #awwal .row{display:flex;gap:5vmin;font-size:6.5vmin;font-weight:800;font-variant-numeric:tabular-nums}
 #awwalBarWrap{width:70vw;height:1.6vmin;background:#1d3f7d;border-radius:999px}
 #awwalBar{height:100%;background:#d4a437;border-radius:999px;width:100%}
@@ -227,7 +227,7 @@ function render(){applyDesign();drawAnalog();
   var hijri=""; try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
   $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
   $("rows").innerHTML=PRAYERS.map(function(p){var k=p[0];
-    return '<tr class="'+(nxt.key===k&&!nxt.tomorrow?"next":"")+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?"—":PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
+    return '<tr class="'+(nxt.key===k&&!nxt.tomorrow?"next":"")+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(new Date(t.azan.sunrise.getTime()+15*60000))):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
   var name=PRAYERS.filter(function(p){return p[0]===nxt.key;})[0][1];
   $("nextName").textContent=name+" Iqamah"+(nxt.tomorrow?" (tomorrow)":"")+" — "+PrayerCalc.fmt(nxt.at%24);
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
@@ -263,10 +263,10 @@ function showAwwal(){
   var hijri="";try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);
    hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
   $("awwalDates").innerHTML=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"<br>"+hijri:"");
-  $("awwalRows").innerHTML=["fajr","dhuhr","asr","maghrib","isha"].map(function(k){
+  $("awwalRows").innerHTML=["fajr","sunrise","dhuhr","asr","maghrib","isha"].map(function(k){
     var name=PRAYERS.filter(function(p){return p[0]===k;})[0][1];
     return '<tr><td>'+name+'</td><td>'+PrayerCalc.fmt(t.azan[k])+'</td></tr>';}).join("");
-  $("awwalSun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+"  •  Sunset "+PrayerCalc.fmt(t.azan.maghrib);
+  $("awwalSun").textContent="Sunset "+PrayerCalc.fmt(t.azan.maghrib)+"  •  Ishraq "+PrayerCalc.fmt(new Date(t.azan.sunrise.getTime()+15*60000));
   var el=$("awwal"); el.style.display="flex";
   var bar=$("awwalBar"); bar.style.transition="none"; bar.style.width="100%";
   requestAnimationFrame(function(){bar.style.transition="width 20s linear";bar.style.width="0%";});
