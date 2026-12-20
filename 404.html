@@ -374,9 +374,13 @@ function tickAnalog(){var n=new Date(),ms=n.getMilliseconds(),sec=n.getSeconds()
  if(hh)hh.setAttribute("transform","rotate("+(hr*30)+" 50 50)");
  requestAnimationFrame(tickAnalog);}
 tickAnalog();
-if(new Date().getDay()===5)document.body.classList.add("friday");loadConfig();
+if(new Date().getDay()===5)document.body.classList.add("friday");
+setInterval(function(){var t=todayTimes(),n=new Date(),cur=n.getHours()*60+n.getMinutes();
+ ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){var iq=Math.round(t.iqamah[k]*60);
+  if(cur===iq&&window._silentShown!==k+cur){window._silentShown=k+cur;var el=document.getElementById("silent");el.style.display="flex";setTimeout(function(){el.style.display="none";},10000);}});},1000);
+loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
 setInterval(rotateSlide,20000);
 setInterval(rotateNews,15000);
-</script></body></html>
+</script><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">Please Silent Your Mobile</div><div style="font-size:5vmin;color:#ffe9a8">携帯電話をマナーモードにしてください<br>Mohon matikan suara ponsel</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style></body></html>
