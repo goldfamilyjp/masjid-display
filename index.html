@@ -312,6 +312,7 @@ function goFull(){var el=document.documentElement;
  if(screen.orientation&&screen.orientation.unlock)try{screen.orientation.unlock();}catch(e){} if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}
 document.addEventListener("click",goFull);
 document.addEventListener("touchend",goFull);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
