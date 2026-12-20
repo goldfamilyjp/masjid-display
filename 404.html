@@ -181,7 +181,7 @@ tbody tr{box-shadow:0 1.2vmin 2.4vmin rgba(0,0,0,.65),inset 0 .35vmin 0 rgba(255
 tbody td{border-top:.35vmin solid rgba(255,233,168,.75)!important;border-bottom:.35vmin solid rgba(0,0,0,.55)!important;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(29,78,158,.45) 45%,rgba(4,16,31,.65))!important}
 tbody td:first-child{border-left:.35vmin solid rgba(255,233,168,.75)!important;border-radius:2vmin 0 0 2vmin}
 tbody td:last-child{border-right:.35vmin solid rgba(255,233,168,.75)!important;border-radius:0 2vmin 2vmin 0}
-#awwalTable tr{justify-content:center;min-height:26vmin}</style></head>
+#awwalTable tr{justify-content:center;min-height:26vmin}tr.sunrise-red td{color:#fca5a5!important;text-shadow:0 0 2vmin rgba(239,68,68,.9)}</style></head>
 <body>
 <header>
  <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
@@ -249,7 +249,7 @@ function render(){applyDesign();drawAnalog();
   var hijri=""; try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
   $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
   $("rows").innerHTML=PRAYERS.map(function(p){var k=p[0];
-    return '<tr class="'+(nxt.key===k&&!nxt.tomorrow?"next":"")+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
+    var curH=now.getHours()+now.getMinutes()/60;var cls=(nxt.key===k&&!nxt.tomorrow)?"next":"";if(k==="sunrise")cls=(curH>=t.azan.sunrise&&curH<t.azan.sunrise+0.25)?"sunrise-red":((curH>=t.azan.sunrise+0.25&&curH<t.azan.dhuhr)?"next":"");return '<tr class="'+cls+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
   var name=PRAYERS.filter(function(p){return p[0]===nxt.key;})[0][1];
   $("nextName").textContent=name+" Iqamah"+(nxt.tomorrow?" (tomorrow)":"")+" — "+PrayerCalc.fmt(nxt.at%24);
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
