@@ -255,7 +255,7 @@ function render(){applyDesign();drawAnalog();
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   var diff=Math.max(0,Math.round((nxt.at-cur)*3600));
   var h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
-  $("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  var az=t.azan[nxt.key];$("countdown").style.display=(cur>=az)?"block":"none";$("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
   var j=cfg.jumuah||{};
   var jamaats=j.jamaats||[{azan:"",khutbah:j.khutbah,iqamah:j.iqamah1}];
   var ord=["1st","2nd","3rd","4th","5th"];
