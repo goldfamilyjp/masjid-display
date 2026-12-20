@@ -2,10 +2,10 @@
   "adminHash": "pbkdf2$120000$99c7405731c042834d274eff30183c1c$12f786a4694bb73fcbda98190b0796a96a44afe6aa5e09fbc3a04744c95031d5",
   "asrFactor": 1,
   "azanFixed": {
-    "asr": "",
-    "dhuhr": "",
-    "fajr": "",
-    "isha": "",
+    "asr": "15:15",
+    "dhuhr": "12:15",
+    "fajr": "05:45",
+    "isha": "20:00",
     "maghrib": "",
     "sunrise": ""
   },
@@ -121,5 +121,8 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2026-12-20T10:05:30.441Z"
+  "updatedAt": "2026-12-20T10:05:30.441Z",
+  "azanWeekend": {
+    "isha": "19:45"
+  }
 }
