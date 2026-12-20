@@ -129,7 +129,7 @@ async function login(){
   var pw=$("password").value; if(!pw){status("Type a password",false);return;}
   status("Checking password...",true);
   try{
-    var res=await backend({action:"verify",password:pw,slug:new URLSearchParams(location.search).get("m")||"shin-anjo"});
+    var res=await backend({action:"verify",password:pw,slug:(new URLSearchParams(location.search).get("m")||"shinanjo")});
     if(res.status===401){status("Wrong password",false);return;}
     if(!res.ok){status("Could not check password ("+res.status+"). Try again.",false);return;}
     adminPassword=pw;
@@ -206,7 +206,7 @@ async function savePublish(){
   if(!adminPassword){status("Type your password first.",false);return;}
   status("Publishing...",true);
   try{
-    var res=await backend({action:"publish",password:adminPassword,config:cfg,slug:new URLSearchParams(location.search).get("m")||"shin-anjo"});
+    var res=await backend({action:"publish",password:adminPassword,config:cfg,slug:(new URLSearchParams(location.search).get("m")||"shinanjo")});
     if(res.status===401){status("Wrong password",false);return;}
     if(!res.ok)throw new Error((res.data&&res.data.error)||("Server said "+res.status));
     status("✅ Published! TV will update within about 1 minute.",true);

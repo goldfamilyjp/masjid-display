@@ -297,7 +297,7 @@ function setupCamera(){
     v.play&&v.play().catch(function(){});}
 }
 function loadConfig(){
-  var m=new URLSearchParams(location.search).get("m")||(location.pathname.replace(/^\//,"").split("/")[0]||null);if(m==="index.html"||m==="admin.html")m=null;var url=((m&&m!=="shin-anjo")?"configs/"+m+".json":"config.json")+"?t="+Date.now();
+  var m=new URLSearchParams(location.search).get("m")||(location.pathname.replace(/^\//,"").split("/")[0]||null);if(m==="index.html"||m==="admin.html")m=null;var url=((m&&m!=="shinanjo")?"configs/"+m+".json":"config.json")+"?t="+Date.now();
   fetch(url,{cache:"no-store"}).then(function(r){return r.json();}).then(function(c){
     cfg=c; try{localStorage.setItem("masjidCfg",JSON.stringify(c));}catch(e){}
     render(); rotateSlide(); rotateNews();
