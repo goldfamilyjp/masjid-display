@@ -507,7 +507,7 @@ body.style-modern #right>.card:nth-child(2),body.style-premium #right>.card:nth-
 body.style-luxury #right>.card:nth-child(2),body.style-modern #right>.card:nth-child(2),body.style-premium #right>.card:nth-child(2){transform:none!important}
 body.style-luxury #jumuah,body.style-modern #jumuah,body.style-premium #jumuah,body.style-luxury #jumuah *,body.style-modern #jumuah *,body.style-premium #jumuah *{border:none!important}
 }
-</style></head>
+</style><style id="iqamah-focus">body.iqamah-focus #hadithBar,body.iqamah-focus footer,body.iqamah-focus #slide,body.iqamah-focus #emergency,body.iqamah-focus #awwal{display:none!important}</style></head>
 <body>
 <header>
  <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
@@ -560,7 +560,7 @@ function nextIqamah(t){
   return{key:"fajr",at:iq+24,azanAt:az+24,tomorrow:true};
 }
 
-function applyDesign(){var st=cfg.settings||{};document.body.className="style-"+(st.layoutStyle||"current")+" theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"");
+function applyDesign(){var st=cfg.settings||{};document.body.className="style-"+(st.layoutStyle||"current")+" theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"")+(window._iqamahFocus?" iqamah-focus":"");
  var ct=st.clockType||"both";$("analog").style.display=(ct==="digital")?"none":"block";
  $("clock").style.display=(ct==="analog")?"none":"block";
  if(!$("ticks").innerHTML){var t="";for(var i=0;i<12;i++){var a=i*Math.PI/6,x1=50+40*Math.sin(a),y1=50-40*Math.cos(a),x2=50+45*Math.sin(a),y2=50-45*Math.cos(a);
@@ -570,6 +570,11 @@ function drawAnalog(){var n=new Date(),s=n.getSeconds()+n.getMilliseconds()/1000
 function render(){applyDesign();drawAnalog();
   if(!cfg)return;
   var now=new Date(), t=todayTimes(), nxt=nextIqamah(t);
+  var _curH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  var _focusTimes=["fajr","dhuhr","asr","maghrib","isha"].map(function(k){return t.iqamah[k];});
+  if(now.getDay()===5&&cfg.jumuah&&cfg.jumuah.jamaats)cfg.jumuah.jamaats.forEach(function(g){if(g.iqamah)_focusTimes.push(PrayerCalc.parseHM(g.iqamah));});
+  window._iqamahFocus=_focusTimes.some(function(at){return _curH>=at-10/60&&_curH<at;});
+  document.body.classList.toggle("iqamah-focus",!!window._iqamahFocus);
   $("masjidName").textContent=cfg.masjidName; $("location").textContent=cfg.location;
   $("clock").textContent=now.toLocaleTimeString("en-GB",{hour12:true});
   var hijri=""; try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
@@ -582,7 +587,7 @@ function render(){applyDesign();drawAnalog();
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   var diff=Math.max(0,Math.round((nxt.at-cur)*3600));
   var h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
-  var az=(nxt.azanAt!=null?nxt.azanAt:t.azan[nxt.key]);$("countdown").style.display=(cur>=az&&cur<nxt.at)?"block":"none";$("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  var az=(nxt.azanAt!=null?nxt.azanAt:t.azan[nxt.key]);$("countdown").style.display=((cur>=az&&cur<nxt.at)||window._iqamahFocus)?"block":"none";$("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
   var j=cfg.jumuah||{};
   var jamaats=j.jamaats||[{azan:"",khutbah:j.khutbah,iqamah:j.iqamah1}];
   var ord=["1st","2nd","3rd","4th","5th"];
@@ -600,6 +605,7 @@ function render(){applyDesign();drawAnalog();
   setupCamera();
 }
 function rotateSlide(){
+  if(window._iqamahFocus)return;
   if(!cfg||!cfg.settings.slidesEnabled||cameraOn())return;
   var slides=(cfg.slides||[]).concat([{awwal:true}]);
   var s=slides[slideIdx%slides.length]; slideIdx++;
@@ -637,6 +643,7 @@ function awwalCard(dayOffset,label){
 }
 var _bottomPhase=-1,_bottomLang=0;
 function rotateNews(){
+  if(window._iqamahFocus)return;
   if(!cfg)return;
   var phase=Math.floor(Date.now()/30000)%2;
   if(phase===_bottomPhase)return;
