@@ -910,12 +910,96 @@ body.iqamah-focus #weather{display:none!important}
  body.style-modern #right>.card:nth-child(2){top:67.5vh!important;min-height:12.3vh!important}
 }
 </style>
+
+<style id="weather-3d-icons">
+/* ===== 3D glossy animated weather icons (SVG, replaces emoji) ===== */
+#weather .wicon svg{width:1.35em;height:1.35em;vertical-align:-.32em;overflow:visible;display:inline-block}
+#weather .fdi svg{width:1.25em;height:1.25em;vertical-align:-.28em;overflow:visible;display:inline-block}
+#weather .wicon{filter:drop-shadow(0 .35vmin .7vmin rgba(0,0,0,.5))}
+#weather .fdi{filter:drop-shadow(0 .25vmin .5vmin rgba(0,0,0,.45))}
+#weather .wpin svg{width:1.05em;height:1.05em;vertical-align:-.18em;overflow:visible}
+.wxrays{transform-box:fill-box;transform-origin:center;animation:wxSpin 16s linear infinite}
+.wxbob{animation:wxBob 3.6s ease-in-out infinite}
+.wxdrift{animation:wxDrift 5s ease-in-out infinite}
+.wxsun{transform-box:fill-box;transform-origin:center;animation:wxPulse 3s ease-in-out infinite}
+.wxstar{transform-box:fill-box;transform-origin:center;animation:wxTwinkle 2.4s ease-in-out infinite}
+.wxdrop{animation:wxDrop 1.25s ease-in infinite}
+.wxdrop.d2{animation-delay:.42s}.wxdrop.d3{animation-delay:.84s}
+.wxflake{animation:wxFlake 2.8s ease-in infinite}
+.wxflake.f2{animation-delay:.9s}.wxflake.f3{animation-delay:1.8s}
+.wxbolt{transform-box:fill-box;transform-origin:center;animation:wxBolt 2.6s ease-in-out infinite}
+.wxfog{animation:wxFog 4s ease-in-out infinite}
+.wxfog.g2{animation-delay:1.3s}.wxfog.g3{animation-delay:2.6s}
+@keyframes wxSpin{to{transform:rotate(360deg)}}
+@keyframes wxBob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
+@keyframes wxDrift{0%,100%{transform:translateX(-1.6px)}50%{transform:translateX(1.6px)}}
+@keyframes wxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes wxTwinkle{0%,100%{transform:scale(.72);opacity:.6}50%{transform:scale(1.2);opacity:1}}
+@keyframes wxDrop{0%{transform:translateY(-3px);opacity:0}35%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes wxFlake{0%{transform:translate(0,-3px);opacity:0}35%{opacity:1}100%{transform:translate(-3px,7px);opacity:0}}
+@keyframes wxBolt{0%,55%,100%{opacity:.55;transform:scale(.94)}62%,78%{opacity:1;transform:scale(1.1)}70%{opacity:.7}}
+@keyframes wxFog{0%,100%{transform:translateX(-2.5px);opacity:.55}50%{transform:translateX(2.5px);opacity:.95}}
+@media (prefers-reduced-motion:reduce){.wxrays,.wxbob,.wxdrift,.wxsun,.wxstar,.wxdrop,.wxflake,.wxbolt,.wxfog{animation:none!important}}
+</style>
+
+<style id="muted-secondary">
+/* ===== Jumu'ah + message box: muted secondary colour, prayer cards stay hero ===== */
+/* Modern: deep muted slate-teal, desaturated */
+body.style-modern:not(.friday):not(.jumuah-active) #jumuah .jcard{
+ background:linear-gradient(160deg,rgba(16,52,48,.62),rgba(10,38,36,.55) 55%,rgba(6,26,26,.62))!important;
+ border:1px solid rgba(160,210,190,.22)!important;
+ box-shadow:0 .8vh 1.8vh rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)!important;
+ backdrop-filter:blur(10px) saturate(.75)}
+body.style-modern #jumuah .jtitle{color:#8fc7ab!important}
+body.style-modern #jumuah .jlabel{color:#7fae97!important}
+body.style-modern #jumuah .jtime{color:#d7e8de!important}
+body.style-modern #jumuah .jrow:last-child .jtime{color:#a8dcc0!important}
+body.style-modern #hadithBar,body.style-modern footer{
+ background:linear-gradient(160deg,rgba(16,52,48,.60),rgba(10,38,36,.54) 55%,rgba(6,26,26,.60))!important;
+ border-color:rgba(160,210,190,.20)!important;
+ box-shadow:0 .8vh 1.8vh rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)!important;
+ color:#cfe0d6!important;backdrop-filter:blur(10px) saturate(.75)}
+/* Luxury / Premium: muted bronze-brown */
+body.style-luxury:not(.friday):not(.jumuah-active) #jumuah .jcard,
+body.style-premium:not(.friday):not(.jumuah-active) #jumuah .jcard{
+ background:linear-gradient(160deg,rgba(52,42,24,.60),rgba(38,30,17,.55) 55%,rgba(24,19,10,.62))!important;
+ border:1px solid rgba(212,175,55,.26)!important;
+ box-shadow:0 .8vh 1.8vh rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10)!important;
+ backdrop-filter:blur(10px) saturate(.8)}
+body.style-luxury #jumuah .jtitle,body.style-premium #jumuah .jtitle{color:#c3a96e!important}
+body.style-luxury #jumuah .jlabel,body.style-premium #jumuah .jlabel{color:#a89468!important}
+body.style-luxury #jumuah .jtime,body.style-premium #jumuah .jtime{color:#e2d8c0!important}
+body.style-luxury #jumuah .jrow:last-child .jtime,body.style-premium #jumuah .jrow:last-child .jtime{color:#d3ba7d!important}
+body.style-luxury #hadithBar,body.style-luxury footer,
+body.style-premium #hadithBar,body.style-premium footer{
+ background:linear-gradient(160deg,rgba(52,42,24,.58),rgba(38,30,17,.53) 55%,rgba(24,19,10,.60))!important;
+ border-color:rgba(212,175,55,.24)!important;
+ box-shadow:0 .8vh 1.8vh rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.09)!important;
+ color:#ddd2b8!important;backdrop-filter:blur(10px) saturate(.8)}
+/* Current: muted slate-navy */
+body.style-current:not(.friday):not(.jumuah-active) #jumuah .jcard{
+ background:linear-gradient(160deg,rgba(30,48,72,.62),rgba(20,34,54,.56) 55%,rgba(12,22,38,.62))!important;
+ border:1px solid rgba(160,185,215,.22)!important;
+ box-shadow:0 .8vh 1.8vh rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)!important}
+body.style-current #jumuah .jtitle{color:#9db8d4!important}
+body.style-current #jumuah .jlabel{color:#86a2bf!important}
+body.style-current #jumuah .jtime{color:#d9e4f0!important}
+body.style-current #jumuah .jrow:last-child .jtime{color:#b3cbe6!important}
+body.style-current #hadithBar,body.style-current footer{
+ background:linear-gradient(160deg,rgba(30,48,72,.60),rgba(20,34,54,.54) 55%,rgba(12,22,38,.60))!important;
+ border-color:rgba(160,185,215,.20)!important;
+ box-shadow:0 .8vh 1.8vh rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10)!important;
+ color:#ccd9e8!important}
+/* Prayer cards hero: brighter edge + deeper lift so they pop above muted areas */
+body.style-modern tbody tr{border-color:rgba(190,255,225,.55)!important;box-shadow:0 2vh 4vh rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 2.2vh rgba(111,242,182,.18)!important}
+body.style-luxury tbody tr,body.style-premium tbody tr{box-shadow:0 2vh 4vh rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.4),0 0 2.2vh rgba(212,175,55,.22)!important}
+</style>
 </head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
 <header>
  <div><h1 id="masjidName">ShinAnjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
- <div style="display:flex;align-items:center;gap:2vmin"><div id="weather" title="Weather"><div class="wrow"><span class="wloc">📍 Anjo</span><span class="wicon">🌙</span><span class="wtemp">--°C</span><span class="wlabel">Weather</span></div><div class="wfc" id="wfc"></div></div><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
+ <div style="display:flex;align-items:center;gap:2vmin"><div id="weather" title="Weather"><div class="wrow"><span class="wloc">Anjo</span><span class="wicon"></span><span class="wtemp">--°C</span><span class="wlabel">Weather</span></div><div class="wfc" id="wfc"></div></div><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
 </header>
 <main>
  <section id="left">
@@ -941,27 +1025,64 @@ var LANGS=[["en","EN"],["jp","日本語"],["id","ID"]];
 function $(id){return document.getElementById(id);}
 function displayName(n){return String(n||"ShinAnjo Masjid").replace(/Shin[-\s]?Anjo/gi,"ShinAnjo");}
 var _wxNext=0,_wxKey="";
+
+var _wxUid=0;
+function wxSvg(kind){
+  var u="w"+(++_wxUid);
+  var defs='<defs>'
+    +'<radialGradient id="'+u+'sun" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe259"/><stop offset=".8" stop-color="#ffb703"/><stop offset="1" stop-color="#fb8500"/></radialGradient>'
+    +'<radialGradient id="'+u+'set" cx=".4" cy=".25" r="1"><stop offset="0" stop-color="#ffe8b3"/><stop offset=".5" stop-color="#ff9e4f"/><stop offset="1" stop-color="#e53888"/></radialGradient>'
+    +'<radialGradient id="'+u+'moon" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#fffdf0"/><stop offset=".55" stop-color="#f9e08a"/><stop offset="1" stop-color="#e0a32e"/></radialGradient>'
+    +'<linearGradient id="'+u+'cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e8f1fb"/><stop offset="1" stop-color="#a9c3de"/></linearGradient>'
+    +'<linearGradient id="'+u+'cld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fb"/><stop offset=".55" stop-color="#b9cadd"/><stop offset="1" stop-color="#7d97b5"/></linearGradient>'
+    +'<linearGradient id="'+u+'rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#2f9df4"/></linearGradient>'
+    +'<linearGradient id="'+u+'bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7ae"/><stop offset="1" stop-color="#ffb703"/></linearGradient>'
+    +'<mask id="'+u+'mm"><rect width="64" height="64" fill="#fff"/><circle cx="44" cy="22" r="20" fill="#000"/></mask></defs>';
+  function rays(cx,cy,r1,r2,color,w,n){var s='<g class="wxrays">';for(var i=0;i<n;i++){var a=i*2*Math.PI/n;s+='<line x1="'+(cx+r1*Math.cos(a)).toFixed(1)+'" y1="'+(cy+r1*Math.sin(a)).toFixed(1)+'" x2="'+(cx+r2*Math.cos(a)).toFixed(1)+'" y2="'+(cy+r2*Math.sin(a)).toFixed(1)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"/>';}return s+'</g>';}
+  function sun(cx,cy,r){return rays(cx,cy,r+4,r+10,"#ffb703",4,8)+'<circle class="wxsun" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#'+u+'sun)"/><ellipse cx="'+(cx-r*.38)+'" cy="'+(cy-r*.42)+'" rx="'+(r*.42)+'" ry="'+(r*.3)+'" fill="#ffffff" opacity=".65"/>';}
+  function cloud(cx,cy,s,dark){var g=dark?u+"cld":u+"cl";return '<g class="wxdrift"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(19*s)+'" ry="'+(12*s)+'" fill="url(#'+g+')"/><ellipse cx="'+(cx-13*s)+'" cy="'+(cy+4*s)+'" rx="'+(13*s)+'" ry="'+(9*s)+'" fill="url(#'+g+')"/><ellipse cx="'+(cx+14*s)+'" cy="'+(cy+4*s)+'" rx="'+(13*s)+'" ry="'+(9*s)+'" fill="url(#'+g+')"/><rect x="'+(cx-24*s)+'" y="'+cy+'" width="'+(48*s)+'" height="'+(11*s)+'" rx="'+(5.5*s)+'" fill="url(#'+g+')"/><ellipse cx="'+(cx-6*s)+'" cy="'+(cy-6*s)+'" rx="'+(10*s)+'" ry="'+(5*s)+'" fill="#ffffff" opacity=".8"/></g>';}
+  function drops(xs,y,len){return xs.map(function(x,i){return '<line class="wxdrop'+(i?" d"+(i+1):"")+'" x1="'+x+'" y1="'+y+'" x2="'+(x-3)+'" y2="'+(y+len)+'" stroke="url(#'+u+'rain)" stroke-width="4" stroke-linecap="round"/>';}).join("");}
+  function flakes(xs,y){return xs.map(function(x,i){return '<g class="wxflake'+(i?" f"+(i+1):"")+'" stroke="#eaf6ff" stroke-width="2.6" stroke-linecap="round"><line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+4)+'" y2="'+y+'"/><line x1="'+x+'" y1="'+(y-4)+'" x2="'+x+'" y2="'+(y+4)+'"/><line x1="'+(x-3)+'" y1="'+(y-3)+'" x2="'+(x+3)+'" y2="'+(y+3)+'"/><line x1="'+(x+3)+'" y1="'+(y-3)+'" x2="'+(x-3)+'" y2="'+(y+3)+'"/></g>';}).join("");}
+  function star(x,y,s){return '<path class="wxstar" d="M'+x+' '+(y-s)+' L'+(x+s*.28)+' '+(y-s*.28)+' L'+(x+s)+' '+y+' L'+(x+s*.28)+' '+(y+s*.28)+' L'+x+' '+(y+s)+' L'+(x-s*.28)+' '+(y+s*.28)+' L'+(x-s)+' '+y+' L'+(x-s*.28)+' '+(y-s*.28)+' Z" fill="#ffeeb0"/>';}
+  var body="";
+  if(kind==="sun")body=sun(32,32,15);
+  else if(kind==="sunset")body='<g class="wxbob"><path d="M15 42 A17 17 0 0 1 49 42 Z" fill="url(#'+u+'set)"/><ellipse cx="26" cy="32" rx="7" ry="4.5" fill="#ffffff" opacity=".55"/></g><line x1="6" y1="42" x2="58" y2="42" stroke="#ff9e5e" stroke-width="4" stroke-linecap="round"/><line x1="15" y1="51" x2="49" y2="51" stroke="#e53888" stroke-width="3.5" stroke-linecap="round" opacity=".7"/><line x1="23" y1="59" x2="41" y2="59" stroke="#9d4edd" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>';
+  else if(kind==="moon")body='<circle class="wxbob" cx="28" cy="34" r="24" fill="url(#'+u+'moon)" mask="url(#'+u+'mm)"/>'+star(48,15,8)+star(55,38,4.5);
+  else if(kind==="partly")body=sun(24,23,11)+cloud(37,42,.92,false);
+  else if(kind==="partlyNight")body='<circle class="wxbob" cx="22" cy="24" r="16" fill="url(#'+u+'moon)" mask="url(#'+u+'mm)"/>'+star(45,12,5.5)+cloud(37,44,.92,false);
+  else if(kind==="cloud")body=cloud(32,30,1.05,true);
+  else if(kind==="fog")body=cloud(32,24,.95,true)+'<line class="wxfog" x1="14" y1="44" x2="50" y2="44" stroke="#cfe3f5" stroke-width="4.5" stroke-linecap="round"/><line class="wxfog g2" x1="19" y1="52" x2="45" y2="52" stroke="#a9c3de" stroke-width="4.5" stroke-linecap="round"/><line class="wxfog g3" x1="24" y1="60" x2="40" y2="60" stroke="#8fb0cf" stroke-width="4.5" stroke-linecap="round"/>';
+  else if(kind==="drizzle")body=cloud(32,26,1,true)+drops([22,32,42],46,7);
+  else if(kind==="rain")body=cloud(32,24,1.02,true)+drops([20,32,44],44,11);
+  else if(kind==="showers")body=sun(22,21,10)+cloud(38,38,.9,true)+drops([28,40,50],52,9);
+  else if(kind==="snow")body=cloud(32,24,1.02,true)+flakes([20,32,44],50);
+  else if(kind==="thunder")body=cloud(32,23,1.02,true)+'<path class="wxbolt" d="M36 38 L24 56 L32 56 L28 66 L44 47 L35 47 Z" fill="url(#'+u+'bolt)" stroke="#e08a00" stroke-width="1.4" stroke-linejoin="round"/>';
+  else body=sun(24,23,11)+cloud(37,42,.92,false);
+  return '<svg viewBox="0 0 64 64" aria-hidden="true">'+defs+body+'</svg>';
+}
+function wxPin(){var u="p"+(++_wxUid);return '<span class="wpin"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="'+u+'pin" cx=".35" cy=".28" r="1"><stop offset="0" stop-color="#ffb3ab"/><stop offset=".55" stop-color="#f43f4e"/><stop offset="1" stop-color="#c81e3a"/></radialGradient></defs><path class="wxbob" d="M32 60 C32 60 12 40 12 25 A20 20 0 1 1 52 25 C52 40 32 60 32 60 Z" fill="url(#'+u+'pin)"/><circle cx="32" cy="25" r="8.5" fill="#ffffff"/><ellipse cx="24" cy="15" rx="6" ry="4" fill="#ffffff" opacity=".65"/></svg></span>';}
+
 function wxInfo(code,isDay){
   var h=new Date().getHours()+new Date().getMinutes()/60;
   var evening=isDay&&h>=15.5;
-  if(code===0)return{icon:isDay?(evening?"🌇":"☀️"):"🌙",label:"Clear",fx:isDay?(evening?"wx-evening":"wx-day"):"wx-night"};
-  if(code===1)return{icon:isDay?(evening?"🌇":"🌤️"):"🌙",label:"Mostly clear",fx:isDay?(evening?"wx-evening":"wx-day"):"wx-night"};
-  if(code===2)return{icon:isDay?"⛅":"☁️",label:"Partly cloudy",fx:evening?"wx-evening":(isDay?"wx-day":"wx-night")};
-  if(code===3)return{icon:"☁️",label:"Cloudy",fx:evening?"wx-evening":"wx-cloud"};
-  if(code===45||code===48)return{icon:"🌫️",label:"Fog",fx:"wx-cloud"};
-  if(code>=51&&code<=57)return{icon:"🌦️",label:"Drizzle",fx:"wx-rain"};
-  if(code>=61&&code<=67)return{icon:"🌧️",label:"Rain",fx:"wx-rain"};
-  if(code>=71&&code<=77)return{icon:"❄️",label:"Snow",fx:"wx-snow"};
-  if(code>=80&&code<=82)return{icon:"🌦️",label:"Showers",fx:"wx-rain"};
-  if(code===85||code===86)return{icon:"🌨️",label:"Snow",fx:"wx-snow"};
-  if(code>=95)return{icon:"⛈️",label:"Thunder",fx:"wx-rain"};
-  return{icon:isDay?"🌤️":"🌙",label:"Weather",fx:isDay?"wx-day":"wx-night"};
+  if(code===0)return{icon:wxSvg(isDay?(evening?"sunset":"sun"):"moon"),label:"Clear",fx:isDay?(evening?"wx-evening":"wx-day"):"wx-night"};
+  if(code===1)return{icon:wxSvg(isDay?(evening?"sunset":"partly"):"moon"),label:"Mostly clear",fx:isDay?(evening?"wx-evening":"wx-day"):"wx-night"};
+  if(code===2)return{icon:wxSvg(isDay?"partly":"partlyNight"),label:"Partly cloudy",fx:evening?"wx-evening":(isDay?"wx-day":"wx-night")};
+  if(code===3)return{icon:wxSvg("cloud"),label:"Cloudy",fx:evening?"wx-evening":"wx-cloud"};
+  if(code===45||code===48)return{icon:wxSvg("fog"),label:"Fog",fx:"wx-cloud"};
+  if(code>=51&&code<=57)return{icon:wxSvg("drizzle"),label:"Drizzle",fx:"wx-rain"};
+  if(code>=61&&code<=67)return{icon:wxSvg("rain"),label:"Rain",fx:"wx-rain"};
+  if(code>=71&&code<=77)return{icon:wxSvg("snow"),label:"Snow",fx:"wx-snow"};
+  if(code>=80&&code<=82)return{icon:wxSvg("showers"),label:"Showers",fx:"wx-rain"};
+  if(code===85||code===86)return{icon:wxSvg("snow"),label:"Snow",fx:"wx-snow"};
+  if(code>=95)return{icon:wxSvg("thunder"),label:"Thunder",fx:"wx-rain"};
+  return{icon:wxSvg(isDay?"partly":"moon"),label:"Weather",fx:isDay?"wx-day":"wx-night"};
 }
 function wxDayIcon(code){
-  if(code===0)return"☀️";if(code===1)return"🌤️";if(code===2)return"⛅";if(code===3)return"☁️";
-  if(code===45||code===48)return"🌫️";if(code>=51&&code<=57)return"🌦️";if(code>=61&&code<=67)return"🌧️";
-  if(code>=71&&code<=77)return"❄️";if(code>=80&&code<=82)return"🌦️";if(code===85||code===86)return"🌨️";
-  if(code>=95)return"⛈️";return"🌤️";
+  if(code===0)return wxSvg("sun");if(code===1)return wxSvg("partly");if(code===2)return wxSvg("partly");if(code===3)return wxSvg("cloud");
+  if(code===45||code===48)return wxSvg("fog");if(code>=51&&code<=57)return wxSvg("drizzle");if(code>=61&&code<=67)return wxSvg("rain");
+  if(code>=71&&code<=77)return wxSvg("snow");if(code>=80&&code<=82)return wxSvg("showers");if(code===85||code===86)return wxSvg("snow");
+  if(code>=95)return wxSvg("thunder");return wxSvg("partly");
 }
 function renderForecast(daily){
   var fc=$("wfc");if(!fc)return;
@@ -976,7 +1097,7 @@ function applyWeather(w){
   var el=$("weather");if(!el)return;
   var info=wxInfo(w&&w.code!=null?w.code:-1,w?w.isDay:(new Date().getHours()>=6&&new Date().getHours()<18));
   var row=el.querySelector(".wrow");
-  var _loc=(cfg&&cfg.location?String(cfg.location).split(',')[0].trim():"Anjo")||"Anjo";if(row)row.innerHTML='<span class="wloc">📍 '+_loc+'</span><span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>';
+  var _loc=(cfg&&cfg.location?String(cfg.location).split(',')[0].trim():"Anjo")||"Anjo";if(row)row.innerHTML='<span class="wloc">'+wxPin()+' '+_loc+'</span><span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>';
   if(w&&w.daily)renderForecast(w.daily);
   document.body.classList.remove("wx-day","wx-evening","wx-night","wx-cloud","wx-rain","wx-snow");
   document.body.classList.add(info.fx);
