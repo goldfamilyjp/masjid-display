@@ -631,7 +631,122 @@ body.style-modern{background:linear-gradient(rgba(2,35,26,.80),rgba(2,35,26,.90)
  body.style-luxury footer,body.style-modern footer,body.style-premium footer{top:89.9vh!important;height:9.7vh!important}
  body.style-luxury #ticker,body.style-modern #ticker,body.style-premium #ticker{font-size:3.3vw!important;line-height:1.22!important}
 }
-</style></head>
+</style>
+<style id="jumuah-cards">
+/* ===== Jumu'ah: two small clear glass cards side by side ===== */
+body[class] #jumuah{display:flex!important;gap:1.4vw!important;width:100%!important;box-sizing:border-box!important}
+body[class] #jumuah .jcard{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
+ background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 55%,rgba(0,0,0,.20))!important;
+ border:1.5px solid rgba(255,255,255,.45)!important;border-radius:2.2vmin!important;
+ box-shadow:0 1.6vh 3.2vh rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -1.2vh 2.2vh rgba(0,0,0,.28)!important;
+ backdrop-filter:blur(14px) saturate(1.3);padding:1vh 1.4vw!important;box-sizing:border-box!important;overflow:hidden!important}
+body.style-luxury[class] #jumuah .jcard,body.style-premium[class] #jumuah .jcard{
+ background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(0,0,0,.30))!important;
+ border:1.5px solid rgba(212,175,55,.65)!important;
+ box-shadow:0 1.6vh 3.2vh rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -1.2vh 2.2vh rgba(0,0,0,.32)!important}
+body[class] #jumuah .jtitle{display:block!important;text-align:center!important;font-weight:900!important;color:#6ff2b6!important;letter-spacing:.04em!important;white-space:nowrap!important;line-height:1.2!important;margin:0 0 .6vh!important}
+body.style-luxury[class] #jumuah .jtitle,body.style-premium[class] #jumuah .jtitle{color:#f3d27a!important}
+body[class] #jumuah .jtimes{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:.6vw!important;width:100%!important}
+body[class] #jumuah .jrow{display:flex!important;flex-direction:column!important;align-items:center!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;line-height:1.2!important;min-width:0!important}
+body[class] #jumuah .jlabel{display:block!important;text-transform:uppercase!important;letter-spacing:.14em!important;font-weight:700!important;color:#a9e8cd!important;opacity:1!important;margin:0!important;white-space:nowrap!important}
+body.style-luxury[class] #jumuah .jlabel,body.style-premium[class] #jumuah .jlabel{color:#d8c690!important}
+body[class] #jumuah .jtime{display:block!important;font-weight:900!important;color:#fff!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+body[class] #jumuah .jrow:last-child .jtime{color:#6ff2b6!important}
+body.style-luxury[class] #jumuah .jrow:last-child .jtime,body.style-premium[class] #jumuah .jrow:last-child .jtime{color:#f3d27a!important}
+/* styled designs: card titles carry Jumu'ah, hide redundant strip heading */
+body.style-luxury #right>.card:nth-child(2)>h2,body.style-modern #right>.card:nth-child(2)>h2,body.style-premium #right>.card:nth-child(2)>h2{display:none!important}
+body.style-luxury #right>.card:nth-child(2),body.style-modern #right>.card:nth-child(2),body.style-premium #right>.card:nth-child(2){
+ background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;white-space:normal!important}
+body.friday[class] #jumuah .jcard,body.jumuah-active[class] #jumuah .jcard{border:2.5px solid #4ade80!important;box-shadow:0 0 3vh rgba(74,222,128,.55),0 1.6vh 3.2vh rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.55)!important}
+@media (orientation:landscape){
+ body.style-modern #left{left:4.5vw!important;width:91vw!important;box-sizing:border-box!important}
+ body.style-modern tbody{box-sizing:border-box!important}
+ body.style-modern tbody tr{box-sizing:border-box!important;min-width:0!important}
+ body.style-modern tr.next{transform:none!important}
+ body.style-modern[class] #jumuah .jtitle{font-size:1.65vw!important}
+ body.style-modern[class] #jumuah .jlabel{font-size:1.05vw!important}
+ body.style-modern[class] #jumuah .jtime{font-size:1.95vw!important}
+ body.style-premium #right>.card:nth-child(2){top:79.6vh!important}
+ body.style-premium[class] #jumuah .jcard{padding:.7vh 1.4vw!important}
+ body.style-premium[class] #jumuah .jtitle{font-size:1.45vw!important;margin-bottom:.3vh!important}
+ body.style-premium[class] #jumuah .jlabel{font-size:.95vw!important}
+ body.style-premium[class] #jumuah .jtime{font-size:1.7vw!important}
+ body.style-luxury #right>.card:nth-child(2){top:70.6vh!important;padding:0!important}
+ body.style-luxury[class] #jumuah{gap:1vw!important}
+ body.style-luxury[class] #jumuah .jcard{padding:.9vh .9vw!important}
+ body.style-luxury[class] #jumuah .jtitle{font-size:1.3vw!important}
+ body.style-luxury[class] #jumuah .jlabel{font-size:.9vw!important}
+ body.style-luxury[class] #jumuah .jtime{font-size:1.45vw!important}
+}
+@media (orientation:portrait){
+ body.style-luxury #right>.card:nth-child(2),body.style-modern #right>.card:nth-child(2),body.style-premium #right>.card:nth-child(2){
+  top:68.2vh!important;height:auto!important;min-height:0!important;padding:0!important}
+ body[class] #jumuah{gap:3vw!important}
+ body[class] #jumuah .jcard{padding:1vh 3.5vw!important;border-radius:3.5vw!important}
+ body[class] #jumuah .jtitle{font-size:3.7vw!important;margin-bottom:.5vh!important}
+ body[class] #jumuah .jtimes{display:flex!important;flex-direction:column!important;gap:.35vh!important}
+ body[class] #jumuah .jrow{flex-direction:row!important;justify-content:space-between!important;align-items:baseline!important;width:100%!important}
+ body[class] #jumuah .jlabel{font-size:2.9vw!important;letter-spacing:.08em!important}
+ body[class] #jumuah .jtime{font-size:3.9vw!important}
+}
+
+/* compact jumuah cards + aligned prayer-card text levels */
+body[class] #jumuah .jcard{font-size:1.4vw!important;line-height:1.15!important}
+body[class] #jumuah .jrow{line-height:1.15!important;gap:.15vh!important}
+@media (orientation:landscape){
+ body.style-modern #right>.card:nth-child(2){top:76.9vh!important;padding:0!important}
+ body.style-modern #jumuah .jcard{padding:.7vh 1.4vw!important}
+ body.style-modern #jumuah .jtitle{font-size:1.45vw!important;margin-bottom:.35vh!important}
+ body.style-modern #jumuah .jlabel{font-size:.95vw!important}
+ body.style-modern #jumuah .jtime{font-size:1.7vw!important}
+ body.style-modern tbody tr{justify-content:flex-start!important;padding-top:2.4vh!important;gap:.5vh!important}
+ body.style-modern tbody td{line-height:1.15!important}
+ body.style-modern tbody td:first-child{line-height:1.1!important;margin-bottom:.6vh!important}
+ body.style-modern tbody tr:nth-child(2) td:nth-child(3){font-size:3.5vmin!important;white-space:nowrap!important}
+}
+@media (orientation:portrait){
+ body[class] #jumuah .jtitle{font-size:3.05vw!important}
+ body.style-modern tbody tr{justify-content:flex-start!important;padding-top:1.4vh!important;gap:.35vh!important}
+ body.style-modern tbody td{line-height:1.18!important}
+ body.style-modern tbody tr:nth-child(2) td:nth-child(3){font-size:4.1vw!important;white-space:nowrap!important}
+}
+
+/* prayer icons + fit luxury/premium table above jumuah cards */
+.picon{font-size:.82em!important;margin-right:.15em!important;vertical-align:-.08em!important}
+@media (orientation:landscape){
+ body.style-modern #right>.card:nth-child(2){top:76.3vh!important}
+ body.style-luxury tbody td,body.style-premium tbody td{font-size:4.25vmin!important;padding:1.05vh 1.5vw!important;line-height:1.15!important}
+ body.style-luxury th,body.style-premium th{padding:.7vh 1.5vw!important}
+ body.style-luxury #left{top:5vh!important;height:64vh!important}
+ body.style-luxury #right>.card:nth-child(2){top:71.8vh!important}
+ body.style-premium #left{top:5vh!important;height:64vh!important}
+ body.style-premium #right>.card:nth-child(2){top:80.4vh!important}
+ body.style-premium tbody tr:nth-child(2) td:nth-child(3){white-space:nowrap!important;font-size:3.9vmin!important}
+ body.style-luxury tbody tr:nth-child(2) td:nth-child(3){white-space:nowrap!important}
+}
+
+/* final fit: same-level names, jumuah card height, portrait next size */
+@media (orientation:landscape){
+ body.style-modern tbody tr{padding-top:3.1vh!important}
+ body.style-modern tbody td:first-child{font-size:3.35vmin!important;letter-spacing:.05em!important;white-space:nowrap!important}
+ body.style-modern tr.next td:first-child{font-size:3.35vmin!important}
+ body.style-modern tr.next::before{top:.45vh!important;font-size:1.55vmin!important;padding:.15vh 1vw!important}
+ body.style-modern #right>.card:nth-child(2){top:76.1vh!important}
+ body.style-modern body[class] #jumuah .jcard,body.style-modern[class] #jumuah .jcard{height:11.9vh!important}
+ body.style-premium #right>.card:nth-child(1){height:26.5vh!important}
+ body.style-premium #right>.card:nth-child(2){top:78.1vh!important}
+ body.style-premium[class] #jumuah .jcard{height:9.9vh!important}
+ body.style-luxury[class] #jumuah .jcard{height:11vh!important}
+}
+@media (orientation:portrait){
+ body.style-modern tr.next td{font-size:4.3vw!important}
+ body.style-modern tr.next td:first-child{font-size:4vw!important;margin-top:0!important}
+ body[class] #jumuah .jtitle{font-size:2.8vw!important}
+ body[class] #jumuah .jcard{padding:1vh 2.6vw!important}
+}
+body[class] #jumuah .jlabel,body[class] #jumuah .jtime,body[class] #jumuah .jtitle{line-height:1.12!important}
+</style>
+</head>
 <body>
 <header>
  <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
@@ -706,7 +821,7 @@ function render(){applyDesign();drawAnalog();
   $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
   window._jumuahActive=(now.getDay()===5&&(now.getHours()+now.getMinutes()/60)>=t.azan.dhuhr&&(now.getHours()+now.getMinutes()/60)<t.azan.asr); if(window._jumuahActive)document.body.classList.add("jumuah-active"); else document.body.classList.remove("jumuah-active");
   $("rows").innerHTML=PRAYERS.map(function(p){var k=p[0];
-    var curH=now.getHours()+now.getMinutes()/60;var keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];var idx=keys.indexOf(k);var aw=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);var start=aw[k];var end=idx<5?aw[keys[idx+1]]:24;var cls=(curH>=start&&curH<end)?"next":"";if(k==="isha"&&curH<aw.fajr)cls="next";if(window._jumuahActive&&k==="dhuhr")cls=""; if(k==="sunrise")cls=(curH>=aw.sunrise&&curH<aw.sunrise+0.25)?"sunrise-red":((curH>=aw.sunrise+0.25&&curH<aw.dhuhr)?"next":"");return '<tr class="'+cls+'"><td>'+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
+    var curH=now.getHours()+now.getMinutes()/60;var keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];var idx=keys.indexOf(k);var aw=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);var start=aw[k];var end=idx<5?aw[keys[idx+1]]:24;var cls=(curH>=start&&curH<end)?"next":"";if(k==="isha"&&curH<aw.fajr)cls="next";if(window._jumuahActive&&k==="dhuhr")cls=""; if(k==="sunrise")cls=(curH>=aw.sunrise&&curH<aw.sunrise+0.25)?"sunrise-red":((curH>=aw.sunrise+0.25&&curH<aw.dhuhr)?"next":"");var _ic={fajr:"\uD83C\uDF04",sunrise:"\uD83C\uDF05",dhuhr:"\u2600\uFE0F",asr:"\uD83C\uDF24\uFE0F",maghrib:"\uD83C\uDF07",isha:"\uD83C\uDF19"};return '<tr class="'+cls+'"><td><span class="picon">'+(_ic[k]||"")+'</span> '+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
   var name=PRAYERS.filter(function(p){return p[0]===nxt.key;})[0][1];
   $("nextName").textContent=name+" Iqamah"+(nxt.tomorrow?" (tomorrow)":"")+" — "+PrayerCalc.fmt(nxt.at%24);
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
@@ -721,7 +836,7 @@ function render(){applyDesign();drawAnalog();
     if(g.azan)rows+='<div class="jrow"><span class="jlabel">Azan</span><span class="jtime">'+PrayerCalc.fmt(PrayerCalc.parseHM(g.azan))+'</span></div>';
     if(g.khutbah)rows+='<div class="jrow"><span class="jlabel">Khutbah</span><span class="jtime">'+PrayerCalc.fmt(PrayerCalc.parseHM(g.khutbah))+'</span></div>';
     if(g.iqamah)rows+='<div class="jrow"><span class="jlabel">Iqamah</span><span class="jtime">'+PrayerCalc.fmt(PrayerCalc.parseHM(g.iqamah))+'</span></div>';
-    return '<div style="color:#d4a437;font-size:3vmin;margin-top:.6vmin">'+ord[i]+' Jamaat</div>'+rows;}).join("");
+    return '<div class="jcard"><div class="jtitle">\uD83D\uDD4C Jumu\'ah \u2014 '+ord[i]+' Jamaat</div><div class="jtimes">'+rows+'</div></div>';}).join("");
   if($("sun"))$("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var em=(cfg.news||[]).filter(function(n){return n.emergency;});
   if(em.length){$("emergency").style.display="block";
