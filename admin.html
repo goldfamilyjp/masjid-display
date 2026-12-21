@@ -76,7 +76,7 @@ button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}but
 
  <div class="card">
   <h2>7. Design / Colour / Clock</h2>
-  <label>Colour theme</label><select id="theme">
+  <label>Layout style (4 options)</label><select id="layoutStyle"><option value="current">Current Style</option><option value="luxury">1. Luxury Haramain</option><option value="modern">2. Ultra Modern</option><option value="premium">3. Premium Black & Gold</option></select><label>Colour theme</label><select id="theme">
    <option value="haramain">Haramain Navy + Gold (glossy 3D)</option>
    <option value="emerald">Emerald Green + Gold</option>
    <option value="maroon">Maroon + Gold</option>
@@ -164,7 +164,7 @@ function fill(){
   renderNews();renderSlides();
   $("slidesEnabled").checked=!!cfg.settings.slidesEnabled;
   $("camEnabled").checked=!!cfg.camera.enabled;$("camUrl").value=cfg.camera.url||"";$("camPos").value=cfg.camera.position||"half";
-  $("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("orientation").value=(cfg.settings&&cfg.settings.orientation)||"auto";$("hijriAdjust").value=(cfg.settings&&cfg.settings.hijriAdjust)||0;$("masjidName").value=cfg.masjidName||"";$("location").value=cfg.location||"";$("lat").value=cfg.lat;$("lng").value=cfg.lng;
+  $("layoutStyle").value=(cfg.settings&&cfg.settings.layoutStyle)||"current";$("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("orientation").value=(cfg.settings&&cfg.settings.orientation)||"auto";$("hijriAdjust").value=(cfg.settings&&cfg.settings.hijriAdjust)||0;$("masjidName").value=cfg.masjidName||"";$("location").value=cfg.location||"";$("lat").value=cfg.lat;$("lng").value=cfg.lng;
 }
 
 function jamaats(){if(!cfg.jumuah.jamaats)cfg.jumuah.jamaats=[{azan:"",khutbah:cfg.jumuah.khutbah||"",iqamah:cfg.jumuah.iqamah1||""}];return cfg.jumuah.jamaats;}
@@ -206,7 +206,7 @@ function collect(){
     cfg.iqamah[p[0]]={mode:"offset",offset:+$("iqOff_"+p[0]).value||0,fixed:""};});
   collectJamaats();
   collectNews();collectSlides();
-  cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;cfg.settings.orientation=$("orientation").value;cfg.settings.hijriAdjust=+$("hijriAdjust").value||0;
+  cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.layoutStyle=$("layoutStyle").value;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;cfg.settings.orientation=$("orientation").value;cfg.settings.hijriAdjust=+$("hijriAdjust").value||0;
   cfg.camera={enabled:$("camEnabled").checked,url:$("camUrl").value.trim(),type:"hls",position:$("camPos").value};
   cfg.masjidName=$("masjidName").value;cfg.location=$("location").value;cfg.lat=parseFloat($("lat").value)||cfg.lat;cfg.lng=parseFloat($("lng").value)||cfg.lng;
   cfg.updatedAt=new Date().toISOString();
