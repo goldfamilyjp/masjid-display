@@ -994,6 +994,223 @@ body.style-current #hadithBar,body.style-current footer{
 body.style-modern tbody tr{border-color:rgba(190,255,225,.55)!important;box-shadow:0 2vh 4vh rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.6),0 0 2.2vh rgba(111,242,182,.18)!important}
 body.style-luxury tbody tr,body.style-premium tbody tr{box-shadow:0 2vh 4vh rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.4),0 0 2.2vh rgba(212,175,55,.22)!important}
 </style>
+<style id="critical-rows-forecast-fix">
+/* ===== Critical rows-visible + bigger 4-day forecast (2026-12-22) ===== */
+/* Forecast: bigger day/icon/temps everywhere */
+#weather .fd{gap:.1vmin!important}
+#weather .fdn{font-size:2.15vmin!important;line-height:1.05!important}
+#weather .fdi{font-size:4.2vmin!important;line-height:1!important}
+#weather .fdi svg{width:1.05em!important;height:1.05em!important}
+#weather .fmax{font-size:3.2vmin!important;line-height:1.05!important}
+#weather .fmin{font-size:2.5vmin!important;line-height:1.05!important}
+#weather .wfc{padding-top:.5vmin!important}
+/* Wide forecast columns: max/min on one line so bigger type adds no height */
+body.style-luxury #weather .fd,body.style-premium #weather .fd,
+body.style-current #weather .fd{display:grid!important;grid-template-columns:auto auto;justify-content:center;align-items:baseline;column-gap:.35em}
+body.style-luxury #weather .fdn,body.style-premium #weather .fdn,body.style-current #weather .fdn,
+body.style-luxury #weather .fdi,body.style-premium #weather .fdi,body.style-current #weather .fdi{grid-column:1/-1;justify-self:center}
+body.style-luxury #weather .fmin::before,body.style-premium #weather .fmin::before,body.style-current #weather .fmin::before{content:"/ "}
+@media (orientation:portrait){
+ #weather .fdn{font-size:3.4vw!important}
+ #weather .fdi{font-size:6.2vw!important}
+ #weather .fmax{font-size:5.2vw!important}
+ #weather .fmin{font-size:4vw!important}
+ /* Luxury/Premium portrait: rows fit above Next card */
+ body.style-luxury table,body.style-premium table{border-spacing:0 .6vh!important}
+ body.style-luxury th,body.style-premium th{font-size:3vw!important;padding:.5vh 3vw!important}
+ body.style-luxury tbody td,body.style-premium tbody td{font-size:4.1vw!important;padding:.45vh 3vw!important;line-height:1.12!important}
+ body.style-luxury tr.next td,body.style-premium tr.next td{font-size:4.5vw!important}
+ body.style-luxury tr.next,body.style-premium tr.next{transform:none!important}
+ /* Next card: countdown fits inside */
+ body.style-luxury #right>.card:nth-child(1),body.style-modern #right>.card:nth-child(1),body.style-premium #right>.card:nth-child(1){height:9.8vh!important;padding:.7vh 4vw!important}
+ body.style-luxury #right>.card:nth-child(1) h2,body.style-modern #right>.card:nth-child(1) h2,body.style-premium #right>.card:nth-child(1) h2{font-size:2.9vw!important;margin:0 0 .2vh!important}
+ body.style-luxury #nextName,body.style-modern #nextName,body.style-premium #nextName{font-size:5.4vw!important;line-height:1.1!important}
+ body.style-luxury #countdown,body.style-modern #countdown,body.style-premium #countdown{font-size:5.4vw!important;line-height:1.05!important}
+ /* Premium portrait zones */
+ body.style-premium #masjidName{font-size:6.2vw!important}
+ body.style-premium #clock{width:52vw!important;font-size:10.5vw!important}
+ body.style-premium #dates{width:52vw!important;top:18.5vh!important}
+ body.style-premium #weather{left:55vw!important;top:7.4vh!important;width:41vw!important}
+ body.style-premium #weather .fd{display:flex!important}
+ body.style-premium #weather .fmin::before{content:none!important}
+ body.style-premium #right>.card:nth-child(2){top:68.6vh!important}
+ /* Luxury portrait zones: tighter header, table above Next, bottom stack compressed */
+ body.style-luxury #masjidName{font-size:6.8vw!important}
+ body.style-luxury #analog{top:8.2vh!important;width:26vw!important;height:26vw!important}
+ body.style-luxury #clock{top:9vh!important;font-size:9.2vw!important}
+ body.style-luxury #dates{top:16vh!important;font-size:3.2vw!important}
+ body.style-luxury #weather{top:20.2vh!important}
+ body.style-luxury #left{top:34vh!important;height:auto!important}
+ body.style-luxury #right>.card:nth-child(1){top:61.5vh!important}
+ body.style-luxury #right>.card:nth-child(2){top:71.5vh!important}
+ body.style-luxury[class] #jumuah .jcard{padding:.8vh 2.6vw!important}
+ body.style-luxury #hadithBar{top:83.5vh!important;height:7vh!important;font-size:3vw!important;line-height:1.15!important}
+ body.style-luxury footer{top:91vh!important;height:7.5vh!important}
+ body.style-luxury #ticker{font-size:3vw!important;line-height:1.15!important}
+ /* Modern portrait: wider weather, dates wrap clear of it, table below dates */
+ body.style-modern #masjidName{font-size:5.8vw!important;width:54vw!important}
+ body.style-modern #clock{width:54vw!important;font-size:10vw!important}
+ body.style-modern #dates{width:54vw!important;top:14.5vh!important;font-size:2.9vw!important;line-height:1.25!important;white-space:normal!important}
+ body.style-modern #weather{left:56vw!important;top:2.2vh!important;width:40vw!important}
+ body.style-modern #left{top:19.7vh!important;height:35vh!important}
+ /* Current portrait: Iqamah column on-screen, stack below rows clear of bottom boxes */
+ body.style-current #weather{left:4vw!important;right:auto!important;top:15.6vh!important;width:92vw!important}
+ body.style-current main{margin-top:16vh!important}
+ body.style-current table{table-layout:fixed!important;width:100%!important;border-spacing:0 .6vh!important}
+ body.style-current th{font-size:4vw!important;padding:.6vh 2vw!important}
+ body.style-current th:nth-child(1){width:34%}body.style-current th:nth-child(2){width:28%}body.style-current th:nth-child(3){width:38%}
+ body.style-current tbody td{font-size:4.6vw!important;padding:.5vh 2vw!important;line-height:1.12!important;white-space:nowrap!important}
+ body.style-current tr.next td{font-size:5vw!important}
+ body.style-current tr.next{transform:none!important}
+ body.style-current #right{display:flex!important;flex-direction:column!important;gap:1vh!important}
+ body.style-current #hadithBar{top:83vh!important;bottom:auto!important;height:7.8vh!important;overflow:hidden!important}
+ body.style-current footer{top:91.5vh!important;bottom:auto!important;height:6.8vh!important;overflow:hidden!important}
+}
+@media (orientation:landscape){
+ /* Current landscape: rows end above Awwal/hadith boxes; weather in empty right column */
+ body.style-current table{border-spacing:0 .8vmin!important}
+ body.style-current th{font-size:3.2vmin!important;padding:.6vmin 2vmin!important}
+ body.style-current tbody td{font-size:4.3vmin!important;padding:.55vmin 2vmin!important;line-height:1.12!important}
+ body.style-current tr.next td{font-size:5vmin!important}
+ body.style-current #weather{left:52vw!important;top:51vh!important;width:46vw!important}
+ /* Modern landscape: bigger forecast clear of dates/table */
+ body.style-modern #weather{top:11vh!important}
+ body.style-modern #dates{width:58vw!important}
+}
+</style>
+<style id="critical-rows-forecast-fix-2">
+@media (orientation:portrait){
+ body.style-luxury tbody td,body.style-premium tbody td{font-size:4vw!important;padding:.3vh 3vw!important}
+ body.style-luxury tr.next td,body.style-premium tr.next td{font-size:4.4vw!important}
+ body.style-luxury .picon svg,body.style-premium .picon svg{width:1.05em!important;height:1.05em!important}
+ body.style-luxury table,body.style-premium table{border-spacing:0 .5vh!important}
+ body.style-luxury th,body.style-premium th{padding:.4vh 3vw!important}
+ body.style-luxury #dates{top:15.4vh!important;font-size:3vw!important;line-height:1.2!important}
+ body.style-luxury #weather{top:20vh!important}
+ body.style-luxury #right>.card:nth-child(1){height:9.5vh!important;padding:.6vh 4vw!important}
+ body.style-luxury #right>.card:nth-child(2){top:71.2vh!important}
+ body.style-premium #clock,body.style-premium #dates{width:50vw!important}
+ body.style-modern #masjidName{font-size:5.5vw!important;width:52vw!important}
+ body.style-current .picon svg{width:1.15em!important;height:1.15em!important}
+ body.style-current #right>.card{padding:.8vh 3vw!important}
+ body.style-current .card h2{font-size:3.6vw!important;margin-bottom:.3vh!important}
+ body.style-current[class] #jumuah .jcard{padding:.7vh 2.6vw!important}
+ body.style-current[class] #jumuah .jtitle{font-size:2.7vw!important}
+ body.style-current[class] #jumuah .jlabel{font-size:2.6vw!important}
+ body.style-current[class] #jumuah .jtime{font-size:3.5vw!important}
+ body.style-current #hadithBar{top:84.5vh!important;height:7.2vh!important}
+ body.style-current footer{top:92vh!important;height:6.5vh!important}
+}
+@media (orientation:landscape){
+ body.style-current .picon svg{width:1.15em!important;height:1.15em!important}
+ body.style-current tr.next{transform:none!important}
+ body.style-luxury #weather,body.style-premium #weather{padding:.8vh 1vw!important}
+ body.style-luxury #weather{top:38vh!important}
+ body.style-luxury #dates{top:30vh!important}
+ body.style-premium #weather{top:34.5vh!important}
+ body.style-modern #dates{width:44vw!important}
+}
+</style>
+<style id="critical-rows-forecast-fix-3">
+@media (orientation:portrait){
+ body.style-luxury table,body.style-premium table,body.style-current table{height:auto!important}
+ body.style-luxury #weather{top:19.7vh!important}
+ body.style-current #right>.card:nth-child(2)>h2{display:none!important}
+ body.style-current #hadithBar{top:87.5vh!important;height:6.5vh!important;font-size:3.2vw!important;line-height:1.15!important}
+ body.style-current footer{top:94.3vh!important;height:5.2vh!important}
+ body.style-current #ticker{font-size:3.2vw!important;line-height:1.15!important}
+}
+@media (orientation:landscape){
+ body.style-current table{height:auto!important}
+ body.style-luxury #weather,body.style-premium #weather{padding:.6vh 1vw!important}
+ body.style-luxury #analog{top:57.5vh!important;width:21vh!important;height:21vh!important}
+ body.style-premium #weather{top:34.2vh!important}
+}
+</style>
+<style id="critical-rows-forecast-fix-4">
+/* Forecast: temperature numbers only big; day/icon back to original size */
+#weather .fdn{font-size:1.55vmin!important}
+#weather .fdi{font-size:2.9vmin!important}
+@media (orientation:portrait){
+ #weather .fdn{font-size:2.35vw!important}
+ #weather .fdi{font-size:4.2vw!important}
+ body.style-modern #weather .fdi{font-size:3.8vw!important}
+ body.style-luxury tbody td,body.style-premium tbody td{line-height:1!important;padding:.2vh 3vw!important}
+ body.style-current .picon svg{vertical-align:middle!important}
+ body.style-current tbody td{font-size:4.4vw!important;padding:.4vh 2vw!important}
+ body.style-current[class] #jumuah .jcard{padding:.6vh 2.6vw!important}
+ body.style-current[class] #jumuah .jtitle{font-size:2.6vw!important}
+ body.style-current[class] #jumuah .jlabel{font-size:2.5vw!important}
+ body.style-current[class] #jumuah .jtime{font-size:3.3vw!important}
+ body.style-current #hadithBar{top:88.5vh!important;height:6vh!important}
+ body.style-current footer{top:94.8vh!important;height:5vh!important}
+}
+@media (orientation:landscape){
+ body.style-current .picon svg{vertical-align:middle!important}
+ body.style-current table{border-spacing:0 .7vmin!important}
+ body.style-current th{padding:.5vmin 2vmin!important}
+ body.style-current tbody td{font-size:4vmin!important;padding:.4vmin 2vmin!important}
+ body.style-current tr.next td{font-size:4.6vmin!important}
+}
+</style>
+<style id="critical-rows-forecast-fix-5">
+@media (orientation:portrait){
+ body.style-premium tbody td{line-height:1.12!important;padding:.5vh 3vw!important}
+}
+</style>
+<style id="critical-rows-forecast-fix-6">
+@media (orientation:portrait){
+ body.style-premium #clock{font-size:9.5vw!important}
+ body.style-modern #dates{width:52vw!important;font-size:2.7vw!important}
+ body.style-current main{margin-top:14.5vh!important}
+ body.style-current #hadithBar{top:88vh!important;height:6.4vh!important;font-size:2.7vw!important}
+ body.style-current footer{top:94.6vh!important;height:5.4vh!important}
+ body.style-current #ticker{font-size:2.7vw!important}
+}
+@media (orientation:landscape){
+ body.style-current #hadithBar,body.style-current footer{font-size:3.4vmin!important;line-height:1.2!important}
+ body.style-current #ticker{font-size:3.4vmin!important;line-height:1.2!important}
+ body.style-premium #right>.card:nth-child(1){height:23.5vh!important}
+ body.style-premium[class] #jumuah .jcard{height:8.7vh!important}
+}
+</style>
+<style id="critical-countdown-fit">
+@media (orientation:landscape){
+ body.style-luxury #right>.card:nth-child(1){top:83.2vh!important}
+ body.style-luxury #countdown{font-size:5vmin!important;line-height:1!important;padding:0!important}
+ body.style-modern #nextName{font-size:4.2vmin!important;line-height:1.12!important}
+ body.style-modern #countdown{font-size:6.5vmin!important;line-height:1.05!important}
+ body.style-premium #nextName{font-size:4.4vmin!important;line-height:1.12!important}
+ body.style-premium #countdown{font-size:6.5vmin!important;line-height:1.05!important}
+ body.style-current #countdown{font-size:5vmin!important;line-height:1.05!important}
+ body.style-current #nextName{font-size:3.4vmin!important}
+ body.style-current #weather{top:52vh!important}
+}
+@media (orientation:portrait){
+ body.style-current #countdown{font-size:5vw!important;line-height:1.05!important}
+ body.style-current #nextName{font-size:4.6vw!important}
+ body.style-current main{margin-top:13.8vh!important}
+}
+</style>
+<style id="critical-countdown-fit-2">
+@media (orientation:landscape){
+ body.style-current #countdown{font-size:4.6vmin!important}
+ body.style-current #nextName{font-size:3.2vmin!important}
+ body.style-current #weather{top:56.5vh!important}
+}
+@media (orientation:portrait){
+ body.style-current main{margin-top:13vh!important}
+ body.style-current tbody td{font-size:4.2vw!important}
+ body.style-current tr.next td{font-size:4.6vw!important}
+ body.style-current #right>.card{padding:.6vh 3vw!important}
+ body.style-current[class] #jumuah .jtime{font-size:3.1vw!important}
+}
+</style>
+<style id="critical-countdown-fit-3">
+@media (orientation:landscape){
+ body.style-luxury td.time,body.style-premium td.time{white-space:nowrap!important}
+}
+</style>
 </head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1122,28 +1339,41 @@ function maybeLoadWeather(){
   }).catch(function(){/* offline: keep cached weather/effect */});
 }
 function todayTimes(){
+  if(!cfg)return null;
   var now=new Date();
   var calc=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
   var azan={},iqamah={};
   PRAYERS.forEach(function(p){var k=p[0];
     var fixed=(k==="maghrib")?"":(cfg.azanFixed&&cfg.azanFixed[k]);var dow=new Date().getDay();if((dow===0||dow===6)&&cfg.azanWeekend&&cfg.azanWeekend[k])fixed=cfg.azanWeekend[k];
     azan[k]=fixed?PrayerCalc.parseHM(fixed):calc[k];
-    if(k!=="sunrise"){var q=cfg.iqamah[k]||{mode:"offset",offset:15};
-      iqamah[k]=azan[k]+(q.offset||0)/60;}
+    if(k!=="sunrise"){var q=(cfg.iqamah&&cfg.iqamah[k])||{mode:"offset",offset:15};
+      iqamah[k]=(q.mode==="fixed"&&q.fixed)?PrayerCalc.parseHM(q.fixed):azan[k]+(q.offset||0)/60;}
   });
   return {azan:azan,iqamah:iqamah};
 }
 function nextIqamah(t){
   var now=new Date(), cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
-  var order=["fajr","dhuhr","asr","maghrib","isha"];
-  for(var i=0;i<order.length;i++){if(t.iqamah[order[i]]>cur)return{key:order[i],at:t.iqamah[order[i]],azanAt:t.azan[order[i]],tomorrow:false};}
+  var friday=now.getDay()===5;
+  var names={fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"};
+  var cands=["fajr","dhuhr","asr","maghrib","isha"].filter(function(k){return !(friday&&k==="dhuhr");})
+    .map(function(k){return{key:k,name:names[k],at:t.iqamah[k],azanAt:t.azan[k],tomorrow:false};});
+  if(friday){
+    var js=(cfg.jumuah&&cfg.jumuah.jamaats)||[];
+    if(!js.length&&cfg.jumuah&&cfg.jumuah.iqamah1)js=[{azan:"",khutbah:cfg.jumuah.khutbah,iqamah:cfg.jumuah.iqamah1}];
+    var ord=["1st","2nd","3rd","4th","5th"];
+    js.forEach(function(g,i){if(!g.iqamah)return;var iq=PrayerCalc.parseHM(g.iqamah);
+      var az=g.azan?PrayerCalc.parseHM(g.azan):(g.khutbah?PrayerCalc.parseHM(g.khutbah):iq-10/60);
+      cands.push({key:"jumuah"+i,name:"Jumu'ah "+(ord[i]||(i+1)),at:iq,azanAt:az,tomorrow:false});});
+  }
+  cands=cands.filter(function(c){return c.at>cur;}).sort(function(a,b){return a.at-b.at;});
+  if(cands.length)return cands[0];
   var tm=new Date(now.getTime()+86400000);
   var calc=PrayerCalc.compute(tm,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
   var fixed=cfg.azanFixed&&cfg.azanFixed.fajr;
   var az=fixed?PrayerCalc.parseHM(fixed):calc.fajr;
-  var q=cfg.iqamah.fajr||{mode:"offset",offset:15};
+  var q=(cfg.iqamah&&cfg.iqamah.fajr)||{mode:"offset",offset:15};
   var iq=(q.mode==="fixed"&&q.fixed)?PrayerCalc.parseHM(q.fixed):az+(q.offset||0)/60;
-  return{key:"fajr",at:iq+24,azanAt:az+24,tomorrow:true};
+  return{key:"fajr",name:"Fajr",at:iq+24,azanAt:az+24,tomorrow:true};
 }
 
 function applyDesign(){if(!cfg)return;var st=cfg.settings||{};document.documentElement.classList.add("design-ready");try{localStorage.setItem("masjidDesign",JSON.stringify({layoutStyle:st.layoutStyle||"current",theme:st.theme||"haramain",orientation:st.orientation||"auto"}));}catch(e){}var _wx=(document.body.className.match(/wx-[a-z]+/)||[""])[0];document.body.className="style-"+(st.layoutStyle||"current")+" theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"")+(window._iqamahFocus?" iqamah-focus":"")+(_wx?" "+_wx:"");
@@ -1169,12 +1399,12 @@ function render(){applyDesign();drawAnalog();
   window._jumuahActive=(now.getDay()===5&&(now.getHours()+now.getMinutes()/60)>=t.azan.dhuhr&&(now.getHours()+now.getMinutes()/60)<t.azan.asr); if(window._jumuahActive)document.body.classList.add("jumuah-active"); else document.body.classList.remove("jumuah-active");
   $("rows").innerHTML=PRAYERS.map(function(p){var k=p[0];
     var curH=now.getHours()+now.getMinutes()/60;var keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];var idx=keys.indexOf(k);var aw=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);var start=aw[k];var end=idx<5?aw[keys[idx+1]]:24;var cls=(curH>=start&&curH<end)?"next":"";if(k==="isha"&&curH<aw.fajr)cls="next";if(window._jumuahActive&&k==="dhuhr")cls=""; if(k==="sunrise")cls=(curH>=aw.sunrise&&curH<aw.sunrise+0.25)?"sunrise-red":((curH>=aw.sunrise+0.25&&curH<aw.dhuhr)?"next":"");var _ic={"fajr": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gFajr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffd1a9\"/><stop offset=\"0.55\" stop-color=\"#ff8fa3\"/><stop offset=\"1\" stop-color=\"#c86dd7\"/></linearGradient></defs><g class=\"bob\"><g class=\"rays\"><line x1=\"16.0\" y1=\"42.0\" x2=\"11.0\" y2=\"42.0\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"20.7\" y1=\"30.7\" x2=\"17.2\" y2=\"27.2\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"26.0\" x2=\"32.0\" y2=\"21.0\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"43.3\" y1=\"30.7\" x2=\"46.8\" y2=\"27.2\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"48.0\" y1=\"42.0\" x2=\"53.0\" y2=\"42.0\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><path d=\"M18 42 A14 14 0 0 1 46 42 Z\" fill=\"url(#gFajr)\"/></g><circle class=\"star\" cx=\"12\" cy=\"14\" r=\"1.8\" fill=\"#ffe9a8\"/><circle class=\"star\" cx=\"52\" cy=\"10\" r=\"1.4\" fill=\"#ffe9a8\"/><line x1=\"7\" y1=\"42\" x2=\"57\" y2=\"42\" stroke=\"#ffd1a9\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"50\" x2=\"48\" y2=\"50\" stroke=\"#ff8fa3\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".75\"/><line x1=\"24\" y1=\"57\" x2=\"40\" y2=\"57\" stroke=\"#c86dd7\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".6\"/></svg>", "sunrise": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gRise\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3b0\"/><stop offset=\"0.6\" stop-color=\"#ffd93d\"/><stop offset=\"1\" stop-color=\"#ff8c42\"/></linearGradient></defs><g class=\"bob\"><g class=\"rays\"><line x1=\"15.0\" y1=\"40.0\" x2=\"8.0\" y2=\"40.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"19.0\" y1=\"29.1\" x2=\"13.6\" y2=\"24.6\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"29.0\" y1=\"23.3\" x2=\"27.8\" y2=\"16.4\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"40.5\" y1=\"25.3\" x2=\"44.0\" y2=\"19.2\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"48.0\" y1=\"34.2\" x2=\"54.6\" y2=\"31.8\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"49.0\" y1=\"40.0\" x2=\"56.0\" y2=\"40.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><path d=\"M17 40 A15 15 0 0 1 47 40 Z\" fill=\"url(#gRise)\"/></g><path d=\"M26 52 L32 46 L38 52\" fill=\"none\" stroke=\"#ffd93d\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"7\" y1=\"40\" x2=\"57\" y2=\"40\" stroke=\"#ffd93d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>", "dhuhr": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gNoon\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff8cc\"/><stop offset=\"0.55\" stop-color=\"#ffd93d\"/><stop offset=\"1\" stop-color=\"#ff9f1c\"/></linearGradient></defs><g class=\"rays\"><line x1=\"50.0\" y1=\"32.0\" x2=\"57.0\" y2=\"32.0\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"44.7\" y1=\"44.7\" x2=\"49.7\" y2=\"49.7\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"50.0\" x2=\"32.0\" y2=\"57.0\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"19.3\" y1=\"44.7\" x2=\"14.3\" y2=\"49.7\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"32.0\" x2=\"7.0\" y2=\"32.0\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"19.3\" y1=\"19.3\" x2=\"14.3\" y2=\"14.3\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"14.0\" x2=\"32.0\" y2=\"7.0\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"44.7\" y1=\"19.3\" x2=\"49.7\" y2=\"14.3\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/></g><circle class=\"sunCore\" cx=\"32\" cy=\"32\" r=\"14\" fill=\"url(#gNoon)\"/><circle cx=\"27\" cy=\"27\" r=\"4.5\" fill=\"#ffffff\" opacity=\".55\"/></svg>", "asr": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gAsr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3b0\"/><stop offset=\"1\" stop-color=\"#ff9f1c\"/></linearGradient></defs><g class=\"rays\"><line x1=\"12.0\" y1=\"27.0\" x2=\"6.0\" y2=\"27.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"16.4\" y1=\"16.4\" x2=\"12.2\" y2=\"12.2\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"27.0\" y1=\"12.0\" x2=\"27.0\" y2=\"6.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"37.6\" y1=\"16.4\" x2=\"41.8\" y2=\"12.2\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"27.0\" x2=\"48.0\" y2=\"27.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle class=\"sunCore\" cx=\"27\" cy=\"27\" r=\"12\" fill=\"url(#gAsr)\"/><g class=\"bob\"><ellipse cx=\"38\" cy=\"44\" rx=\"17\" ry=\"10\" fill=\"#f4f8ff\"/><ellipse cx=\"27\" cy=\"48\" rx=\"13\" ry=\"8\" fill=\"#dbeafe\"/><ellipse cx=\"48\" cy=\"48\" rx=\"11\" ry=\"7.5\" fill=\"#eef6ff\"/></g></svg>", "maghrib": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gSet\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffcf56\"/><stop offset=\"0.6\" stop-color=\"#ff7b3a\"/><stop offset=\"1\" stop-color=\"#d6336c\"/></linearGradient></defs><g class=\"bob\"><g class=\"rays\"><line x1=\"16.0\" y1=\"38.0\" x2=\"11.0\" y2=\"38.0\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"20.7\" y1=\"26.7\" x2=\"17.2\" y2=\"23.2\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"22.0\" x2=\"32.0\" y2=\"17.0\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"43.3\" y1=\"26.7\" x2=\"46.8\" y2=\"23.2\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"48.0\" y1=\"38.0\" x2=\"53.0\" y2=\"38.0\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><path d=\"M18 38 A14 14 0 0 1 46 38 Z\" fill=\"url(#gSet)\"/></g><path d=\"M26 47 L32 53 L38 47\" fill=\"none\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"7\" y1=\"38\" x2=\"57\" y2=\"38\" stroke=\"#ff9e5e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"59\" x2=\"48\" y2=\"59\" stroke=\"#d6336c\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".65\"/></svg>", "isha": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gMoon\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff7ae\"/><stop offset=\"0.6\" stop-color=\"#f9d976\"/><stop offset=\"1\" stop-color=\"#e8a93d\"/></linearGradient></defs><defs><mask id=\"mMoon\"><rect width=\"64\" height=\"64\" fill=\"#fff\"/><circle cx=\"43\" cy=\"23\" r=\"21\" fill=\"#000\"/></mask></defs><circle class=\"bob\" cx=\"29\" cy=\"33\" r=\"24\" fill=\"url(#gMoon)\" mask=\"url(#mMoon)\"/><path class=\"star\" d=\"M48 12 L50.2 18.8 L57 21 L50.2 23.2 L48 30 L45.8 23.2 L39 21 L45.8 18.8 Z\" fill=\"#ffeeb0\"/><circle class=\"star\" cx=\"54\" cy=\"40\" r=\"1.7\" fill=\"#ffe9a8\"/></svg>"};return '<tr class="'+cls+'"><td><span class="picon">'+(_ic[k]||"")+'</span> '+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
-  var name=PRAYERS.filter(function(p){return p[0]===nxt.key;})[0][1];
+  var name=nxt.name||PRAYERS.filter(function(p){return p[0]===nxt.key;})[0][1];
   $("nextName").textContent=name+" Iqamah"+(nxt.tomorrow?" (tomorrow)":"")+" — "+PrayerCalc.fmt(nxt.at%24);
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   var diff=Math.max(0,Math.round((nxt.at-cur)*3600));
   var h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
-  var az=(nxt.azanAt!=null?nxt.azanAt:t.azan[nxt.key]);$("countdown").style.display=((cur>=az&&cur<nxt.at)||window._iqamahFocus)?"block":"none";$("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  var az=(nxt.azanAt!=null?nxt.azanAt:t.azan[nxt.key]);$("countdown").style.display=(cur>=az&&cur<nxt.at)?"block":"none";$("countdown").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
   var j=cfg.jumuah||{};
   var jamaats=j.jamaats||[{azan:"",khutbah:j.khutbah,iqamah:j.iqamah1}];
   var ord=["1st","2nd","3rd","4th","5th"];
@@ -1284,7 +1514,8 @@ function setupCamera(){
 }
 function loadConfig(){
   var m=new URLSearchParams(location.search).get("m")||(location.pathname.replace(/^\//,"").split("/")[0]||null);if(m==="index.html"||m==="admin.html")m=null;var url=((m&&m!=="shinanjo")?"configs/"+m+".json":"config.json")+"?t="+Date.now();
-  fetch(url,{cache:"no-store"}).then(function(r){return r.json();}).then(function(c){
+  fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("config "+r.status);return r.json();}).then(function(c){
+    if(!c||typeof c!=="object")throw new Error("bad config");
     if(cfg&&c.refreshAt&&c.refreshAt!==cfg.refreshAt){location.reload();return;} cfg=c; try{localStorage.setItem("masjidCfg",JSON.stringify(c));}catch(e){}
     render(); rotateSlide(); rotateNews();
   }).catch(function(){
@@ -1356,7 +1587,7 @@ function tickAnalog(){var n=new Date(),ms=n.getMilliseconds(),sec=n.getSeconds()
  requestAnimationFrame(tickAnalog);}
 tickAnalog();
 if(new Date().getDay()===5)document.body.classList.add("friday");
-setInterval(function(){var t=todayTimes(),n=new Date(),cur=n.getHours()*60+n.getMinutes();
+setInterval(function(){if(!cfg)return;var t=todayTimes();if(!t)return;var n=new Date(),cur=n.getHours()*60+n.getMinutes();
  var _silentTimes=["fajr","dhuhr","asr","maghrib","isha"].filter(function(k){return !(n.getDay()===5&&k==="dhuhr");}).map(function(k){return{key:k,at:Math.round(t.iqamah[k]*60)};});
  if(n.getDay()===5&&cfg&&cfg.jumuah&&cfg.jumuah.jamaats)cfg.jumuah.jamaats.forEach(function(g,i){if(g.iqamah)_silentTimes.push({key:"jumuah"+i,at:Math.round(PrayerCalc.parseHM(g.iqamah)*60)});});
  _silentTimes.forEach(function(w){
