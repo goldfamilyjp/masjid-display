@@ -350,7 +350,138 @@ tr.next,tr.current{transform:scale(1.04);box-shadow:0 14px 30px rgba(0,0,0,.5),i
 body.style-luxury{background:radial-gradient(ellipse at 50% 120%,#d4af3755,transparent 60%),linear-gradient(180deg,#0a2a5e,#04122e 70%)!important}
 body.style-modern{background:radial-gradient(circle at 85% 10%,#34d39966,transparent 45%),linear-gradient(135deg,#064e3b,#022c22)!important}
 body.style-premium{background:repeating-linear-gradient(45deg,#000 0 40px,#0d0d0d 40px 80px),radial-gradient(circle at 50% 0,#d4af3744,transparent 55%)!important;background-blend-mode:screen}
-</style><style>body.style-luxury{background:linear-gradient(rgba(4,18,46,.72),rgba(4,18,46,.88)),url('kaaba.jpg') center/cover no-repeat!important}</style></head>
+</style><style>body.style-luxury{background:linear-gradient(rgba(4,18,46,.72),rgba(4,18,46,.88)),url('kaaba.jpg') center/cover no-repeat!important}</style><style id="portrait-designs">
+@media (orientation:portrait){
+body.style-luxury,body.style-modern,body.style-premium{display:block!important;position:relative!important;overflow:hidden!important;height:100dvh!important;margin:0!important;color:#fff!important}
+body.style-luxury header,body.style-modern header,body.style-premium header,
+body.style-luxury main,body.style-modern main,body.style-premium main,
+body.style-luxury #right,body.style-modern #right,body.style-premium #right,
+body.style-luxury header>div:last-child,body.style-modern header>div:last-child,body.style-premium header>div:last-child{display:contents!important}
+body.style-luxury #slide,body.style-modern #slide,body.style-premium #slide,
+body.style-luxury .loc,body.style-modern .loc,body.style-premium .loc,body.style-modern #analog,body.style-premium #analog{display:none!important}
+body.style-luxury header>div:first-child,body.style-modern header>div:first-child,body.style-premium header>div:first-child,
+body.style-luxury #clock,body.style-modern #clock,body.style-premium #clock,
+body.style-luxury #dates,body.style-modern #dates,body.style-premium #dates,
+body.style-luxury #analog,body.style-luxury #left,body.style-modern #left,body.style-premium #left,
+body.style-luxury #right>.card,body.style-modern #right>.card,body.style-premium #right>.card,
+body.style-luxury #hadithBar,body.style-modern #hadithBar,body.style-premium #hadithBar,
+body.style-luxury footer,body.style-modern footer,body.style-premium footer{position:fixed!important;margin:0!important;box-sizing:border-box!important;transform:none!important;animation:none!important}
+body.style-luxury #masjidName,body.style-modern #masjidName,body.style-premium #masjidName{margin:0!important;white-space:normal!important;background:none!important;-webkit-text-fill-color:#fff!important;filter:none!important;color:#fff!important}
+body.style-luxury #dates,body.style-modern #dates,body.style-premium #dates{white-space:normal!important;line-height:1.35!important}
+body.style-luxury #clock,body.style-modern #clock,body.style-premium #clock{text-shadow:none!important;white-space:nowrap!important}
+/* zones */
+body.style-luxury header>div:first-child,body.style-modern header>div:first-child,body.style-premium header>div:first-child{left:4vw;top:1.6vh;width:92vw}
+body.style-luxury #left,body.style-modern #left,body.style-premium #left{left:4vw;top:25.5vh;width:92vw;height:32vh}
+body.style-luxury #right>.card:nth-child(1),body.style-modern #right>.card:nth-child(1),body.style-premium #right>.card:nth-child(1){left:4vw;top:58.5vh;width:92vw;height:9.5vh;padding:1.2vh 4vw!important;overflow:hidden!important}
+body.style-luxury #right>.card:nth-child(2),body.style-modern #right>.card:nth-child(2),body.style-premium #right>.card:nth-child(2){left:4vw;top:69vh;width:92vw;height:12.5vh;padding:1vh 4vw!important;overflow:hidden!important;white-space:normal!important}
+body.style-luxury #hadithBar,body.style-modern #hadithBar,body.style-premium #hadithBar{left:4vw!important;right:auto!important;width:92vw!important;top:82.3vh!important;bottom:auto!important;height:7.6vh!important;min-height:0!important;padding:.8vh 3vw!important;font-size:3.3vw!important;line-height:1.3!important;overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;text-align:center}
+body.style-luxury footer,body.style-modern footer,body.style-premium footer{left:4vw!important;right:auto!important;width:92vw!important;top:90.7vh!important;bottom:auto!important;height:7.6vh!important;min-height:0!important;padding:.8vh 3vw!important;overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;text-align:center}
+body.style-luxury #ticker,body.style-modern #ticker,body.style-premium #ticker{font-size:3.3vw!important;line-height:1.3!important;background:transparent!important;min-height:0!important;border:none!important;box-shadow:none!important;padding:0!important}
+/* next + jumuah common */
+body.style-luxury #right>.card:nth-child(1) h2,body.style-modern #right>.card:nth-child(1) h2,body.style-premium #right>.card:nth-child(1) h2{font-size:3.4vw!important;letter-spacing:.22em;text-transform:uppercase;margin:0 0 .4vh!important;background:none!important;box-shadow:none!important;padding:0!important}
+body.style-luxury #nextName,body.style-modern #nextName,body.style-premium #nextName{font-size:6vw!important;font-weight:800!important;color:#fff!important;line-height:1.15!important}
+body.style-luxury #countdown,body.style-modern #countdown,body.style-premium #countdown{font-size:6vw!important;font-weight:900!important;background:none!important;line-height:1.1!important}
+body.style-luxury #right>.card:nth-child(2) h2,body.style-modern #right>.card:nth-child(2) h2,body.style-premium #right>.card:nth-child(2) h2{display:block!important;font-size:4.2vw!important;margin:0 0 .6vh!important;background:none!important;box-shadow:none!important;padding:0!important}
+body.style-luxury #jumuah,body.style-modern #jumuah,body.style-premium #jumuah{display:grid!important;grid-template-columns:20% 26% 27% 27%;align-items:center;row-gap:.7vh;font-size:3.8vw!important;color:#fff!important;background:transparent!important;border:none!important;box-shadow:none!important}
+body.style-luxury #jumuah>div:not(.jrow),body.style-modern #jumuah>div:not(.jrow),body.style-premium #jumuah>div:not(.jrow){font-size:3.8vw!important;font-weight:800;margin:0!important}
+body.style-luxury #jumuah .jrow,body.style-modern #jumuah .jrow,body.style-premium #jumuah .jrow{display:flex!important;flex-direction:column;align-items:flex-start;background:transparent!important;box-shadow:none!important;border:none!important;padding:0!important;margin:0!important;font-size:3.8vw!important}
+body.style-luxury #jumuah .jlabel,body.style-modern #jumuah .jlabel,body.style-premium #jumuah .jlabel{font-size:2.8vw!important;opacity:.85;margin:0!important}
+body.style-luxury #jumuah .jtime,body.style-modern #jumuah .jtime,body.style-premium #jumuah .jtime{font-weight:800;color:#fff!important}
+/* table common luxury/premium */
+body.style-luxury table,body.style-premium table{table-layout:fixed!important;width:100%!important;height:100%!important;background:transparent!important;border:none!important;box-shadow:none!important;border-collapse:collapse!important;transform:none!important}
+body.style-luxury th,body.style-premium th{background:transparent!important;box-shadow:none!important;font-size:3.2vw!important;letter-spacing:.25em;text-transform:uppercase;padding:.8vh 3vw!important;text-align:left!important}
+body.style-luxury th:nth-child(2),body.style-premium th:nth-child(2),body.style-luxury th:nth-child(3),body.style-premium th:nth-child(3){text-align:right!important}
+body.style-luxury tbody td,body.style-premium tbody td{background:transparent!important;border:none!important;box-shadow:none!important;text-shadow:none!important;color:#fff!important;font-size:5vw!important;font-weight:600!important;padding:.9vh 3vw!important;white-space:nowrap!important}
+body.style-luxury td.time,body.style-premium td.time{text-align:right!important;font-variant-numeric:tabular-nums}
+body.style-luxury tr.next td,body.style-premium tr.next td{background:rgba(212,175,55,.22)!important;border-top:2px solid #d4af37!important;border-bottom:2px solid #d4af37!important;font-size:5.9vw!important;font-weight:900!important;color:#fff!important;transform:none!important}
+body.style-luxury tr.next td:first-child,body.style-premium tr.next td:first-child{border-left:2px solid #d4af37!important;border-radius:3vw 0 0 3vw!important;color:#f3d27a!important}
+body.style-luxury tr.next td:last-child,body.style-premium tr.next td:last-child{border-right:2px solid #d4af37!important;border-radius:0 3vw 3vw 0!important}
+/* LUXURY portrait: Kaaba bg, serif, analog + digital */
+body.style-luxury{background:linear-gradient(rgba(4,18,46,.70),rgba(4,18,46,.90)),url('kaaba.jpg') center/cover no-repeat!important;font-family:Georgia,'Times New Roman',serif!important}
+body.style-luxury header>div:first-child{text-align:center}
+body.style-luxury #masjidName{font-size:7.5vw!important;line-height:1.1!important;text-transform:uppercase;border-bottom:3px solid #d4af37;padding-bottom:.8vh}
+body.style-luxury #analog{left:4vw;top:9vh;width:30vw!important;height:30vw!important}
+body.style-luxury #analog circle{fill:#071a3a!important;stroke:#d4af37!important}
+body.style-luxury #hh,body.style-luxury #mh{stroke:#fff!important}body.style-luxury #sh{stroke:#d4af37!important}
+body.style-luxury #clock{left:38vw;top:10.5vh;width:58vw;text-align:center!important;font-family:Arial,sans-serif;font-size:10vw!important;color:#f3d27a!important}
+body.style-luxury #dates{left:38vw;top:18vh;width:58vw;text-align:center!important;font-family:Arial,sans-serif;font-size:3.6vw!important;color:#dbe7ff!important}
+body.style-luxury th{color:#b9cdf2!important}body.style-luxury th:last-child{color:#f3d27a!important}
+body.style-luxury #right>.card{background:rgba(4,18,46,.72)!important;border:2px solid rgba(212,175,55,.75)!important;border-radius:3vw!important;box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)!important;font-family:Arial,sans-serif}
+body.style-luxury #right>.card:nth-child(1) h2,body.style-luxury #right>.card:nth-child(2) h2{color:#f3d27a!important}
+body.style-luxury #countdown{color:#f3d27a!important;-webkit-text-fill-color:#f3d27a!important}
+body.style-luxury #hadithBar,body.style-luxury footer{background:rgba(4,18,46,.78)!important;border:1.5px solid rgba(212,175,55,.6)!important;border-radius:2.5vw!important;color:#ffe9a8!important;font-family:Arial,sans-serif}
+/* MODERN portrait: emerald glass, huge thin clock, prayer cards 2-col */
+body.style-modern{background:radial-gradient(circle at 90% 4%,rgba(52,211,153,.45),transparent 42%),linear-gradient(160deg,#03231a 35%,#0a7a55)!important;font-family:'Segoe UI',Arial,sans-serif!important}
+body.style-modern #masjidName{font-size:6.5vw!important;font-weight:600!important}
+body.style-modern #clock{left:4vw;top:7vh;width:92vw;text-align:left!important;font-size:15vw!important;font-weight:200!important;color:#fff!important;letter-spacing:-.02em}
+body.style-modern #dates{left:4vw;top:17.5vh;width:92vw;text-align:left!important;font-size:3.8vw!important;color:#c9f2df!important}
+body.style-modern #left{top:22.5vh;height:35vh}
+body.style-modern table{width:100%!important;height:100%!important;background:transparent!important;border:none!important;box-shadow:none!important;transform:none!important}
+body.style-modern thead{display:none!important}
+body.style-modern tbody{display:grid!important;grid-template-columns:1fr 1fr;gap:1.4vh 3vw;height:100%}
+body.style-modern tbody tr{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.3vh;background:rgba(255,255,255,.12)!important;border:1.5px solid rgba(255,255,255,.35)!important;border-radius:4vw!important;box-shadow:0 12px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;backdrop-filter:blur(10px);position:relative;padding:1vh 2vw;transform:none!important}
+body.style-modern tbody td{display:block!important;background:transparent!important;border:none!important;box-shadow:none!important;text-shadow:none!important;text-align:center!important;padding:0!important;font-size:5vw!important;font-weight:700!important;color:#fff!important}
+body.style-modern tbody td:first-child{text-transform:uppercase;letter-spacing:.14em;font-size:4.2vw!important;color:#a9e8cd!important}
+body.style-modern tbody td:nth-child(2)::before{content:"Azan ";font-size:3vw;font-weight:400;color:#a9e8cd}
+body.style-modern tbody td:nth-child(3)::before{content:"Iqamah ";font-size:3vw;font-weight:400;color:#a9e8cd}
+body.style-modern tr.next{border:3px solid #6ff2b6!important;background:rgba(111,242,182,.20)!important}
+body.style-modern tr.next td{font-size:5.8vw!important;font-weight:900!important;color:#fff!important}
+body.style-modern tr.next::before{content:"NEXT";position:absolute;top:-1.1vh;background:#6ff2b6;color:#04301f;font-size:2.6vw;font-weight:900;padding:.2vh 3vw;border-radius:999px;letter-spacing:.15em}
+body.style-modern #right>.card{background:rgba(255,255,255,.13)!important;border:1.5px solid rgba(255,255,255,.38)!important;border-radius:4vw!important;box-shadow:0 12px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;backdrop-filter:blur(12px)}
+body.style-modern #right>.card:nth-child(1) h2,body.style-modern #right>.card:nth-child(2) h2{color:#8ff5c8!important}
+body.style-modern #countdown{color:#8ff5c8!important;-webkit-text-fill-color:#8ff5c8!important}
+body.style-modern #hadithBar,body.style-modern footer{background:rgba(255,255,255,.10)!important;border:1.5px solid rgba(255,255,255,.32)!important;border-radius:3vw!important;color:#eafff4!important;backdrop-filter:blur(10px)}
+/* PREMIUM portrait: black/gold pattern, bold clock, gold cards */
+body.style-premium{background:repeating-linear-gradient(45deg,#000 0 40px,#0d0d0d 40px 80px)!important;font-family:'Segoe UI',Arial,sans-serif!important}
+body.style-premium #masjidName{font-size:6.8vw!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.04em}
+body.style-premium #masjidName::after{content:"";display:block;height:.45vh;background:linear-gradient(90deg,#d4af37,transparent);margin-top:.7vh}
+body.style-premium #clock{left:4vw;top:8vh;width:92vw;text-align:left!important;font-size:15vw!important;font-weight:800!important;color:#fff!important}
+body.style-premium #dates{left:4vw;top:18.5vh;width:92vw;text-align:left!important;font-size:3.8vw!important;color:#cfcfcf!important}
+body.style-premium th{color:#9a9a9a!important}body.style-premium th:last-child{color:#d4af37!important}
+body.style-premium tbody td{border-top:1px solid #2c2c2c!important}
+body.style-premium #right>.card{background:rgba(212,175,55,.08)!important;border:2px solid #d4af37!important;border-radius:3.5vw!important;box-shadow:0 14px 30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.18)!important}
+body.style-premium #right>.card:nth-child(1) h2,body.style-premium #right>.card:nth-child(2) h2{color:#d4af37!important}
+body.style-premium #nextName{text-transform:uppercase}
+body.style-premium #countdown{color:#e8c766!important;-webkit-text-fill-color:#e8c766!important}
+body.style-premium #hadithBar,body.style-premium footer{background:rgba(212,175,55,.07)!important;border:1.5px solid rgba(212,175,55,.55)!important;border-radius:2.5vw!important;color:#ffe9a8!important}
+}
+</style>
+<style>@media (orientation:portrait){
+body.style-luxury th:nth-child(1),body.style-premium th:nth-child(1){width:29%}
+body.style-luxury th:nth-child(2),body.style-premium th:nth-child(2){width:29%}
+body.style-luxury th:nth-child(3),body.style-premium th:nth-child(3){width:42%}
+body.style-luxury tbody td,body.style-premium tbody td{padding:.9vh 2vw!important}
+body.style-luxury tr.next td,body.style-premium tr.next td{font-size:5.4vw!important}
+body.style-luxury #clock{font-family:Arial,sans-serif!important}
+body.style-modern header>div:first-child,body.style-premium header>div:first-child{text-align:left!important}
+body.style-modern tr.next td{background:transparent!important}
+body.style-modern tbody{gap:1vh 3vw}
+body.style-modern tbody td{font-size:4.6vw!important}
+body.style-modern tr.next td{font-size:5.2vw!important}
+body.style-luxury #right>.card:nth-child(2) h2,body.style-modern #right>.card:nth-child(2) h2,body.style-premium #right>.card:nth-child(2) h2{font-size:3.8vw!important;margin-bottom:.3vh!important}
+body.style-luxury #jumuah,body.style-modern #jumuah,body.style-premium #jumuah{row-gap:.35vh;font-size:3.5vw!important}
+body.style-luxury #jumuah>div:not(.jrow),body.style-modern #jumuah>div:not(.jrow),body.style-premium #jumuah>div:not(.jrow){font-size:3.3vw!important;white-space:nowrap}
+body.style-luxury #jumuah .jrow,body.style-modern #jumuah .jrow,body.style-premium #jumuah .jrow{font-size:3.5vw!important;line-height:1.25}
+body.style-luxury #jumuah .jlabel,body.style-modern #jumuah .jlabel,body.style-premium #jumuah .jlabel{font-size:2.4vw!important}
+}</style><style>@media (orientation:portrait){
+body.style-luxury th:nth-child(1),body.style-premium th:nth-child(1){width:27%}
+body.style-luxury th:nth-child(2),body.style-premium th:nth-child(2){width:27%}
+body.style-luxury th:nth-child(3),body.style-premium th:nth-child(3){width:46%}
+body.style-luxury tbody td,body.style-premium tbody td{padding:.9vh 1.5vw!important}
+body.style-luxury tr.next td,body.style-premium tr.next td{font-size:5vw!important}
+body.style-modern tbody{grid-template-rows:repeat(3,1fr)}
+body.style-modern tbody tr{overflow:hidden;min-height:0}
+body.style-modern tbody td{font-size:4.3vw!important}
+body.style-modern tr.next td{font-size:4.8vw!important}
+body.style-luxury #jumuah,body.style-modern #jumuah,body.style-premium #jumuah{grid-template-columns:23% 25% 27% 25%;row-gap:1vh;align-items:baseline}
+body.style-luxury #jumuah .jrow,body.style-modern #jumuah .jrow,body.style-premium #jumuah .jrow{flex-direction:row;align-items:baseline;gap:1.2vw;white-space:nowrap}
+}</style><style>@media (orientation:portrait){
+body.style-modern tbody{height:35vh!important;grid-template-rows:repeat(3,minmax(0,1fr))}
+body.style-luxury #jumuah,body.style-modern #jumuah,body.style-premium #jumuah{grid-template-columns:23% 25% 27% 25%;grid-template-rows:3.4vh 3.4vh;row-gap:.6vh;align-items:center}
+body.style-luxury #jumuah .jrow,body.style-modern #jumuah .jrow,body.style-premium #jumuah .jrow{flex-direction:column;align-items:flex-start;gap:0;line-height:1.2}
+body.style-luxury #jumuah .jlabel,body.style-modern #jumuah .jlabel,body.style-premium #jumuah .jlabel{font-size:2.2vw!important}
+body.style-luxury #jumuah .jtime,body.style-modern #jumuah .jtime,body.style-premium #jumuah .jtime{font-size:3.4vw}
+}</style><style>@media (orientation:portrait){body.style-modern tbody tr{justify-content:center;padding:.5vh 2vw}body.style-modern tr.next td{font-size:4.4vw!important}body.style-modern tr.next::before{top:.4vh}}</style><style>@media (orientation:portrait){body.style-modern tbody tr{overflow:visible}body.style-modern tbody td{line-height:1.18!important}body.style-modern tr.next::before{top:-1.2vh;z-index:2}}</style><style>@media (orientation:portrait){body.style-modern tr.next::before{top:.6vh;left:3vw;right:auto}}</style><style>@media (orientation:portrait){body.style-modern tbody td{font-size:4vw!important}body.style-modern tbody td:first-child{font-size:3.8vw!important}body.style-modern tr.next td{font-size:4.1vw!important}}</style><style>@media (orientation:portrait){body.style-modern tbody tr{gap:.1vh}body.style-modern tbody td:first-child{margin:0!important}}</style><style>@media (orientation:portrait){body.style-modern tr.next::before{top:-1.5vh;left:0}}</style><style>@media (orientation:portrait){body.style-modern tr.next::before{display:none}}</style></head>
 <body>
 <header>
  <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
