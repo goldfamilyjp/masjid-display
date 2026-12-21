@@ -740,9 +740,41 @@ setInterval(function(){var t=todayTimes(),n=new Date(),cur=n.getHours()*60+n.get
  ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){var iq=Math.round(t.iqamah[k]*60);
   if(cur===iq&&window._silentShown!==k+cur){window._silentShown=k+cur;var el=document.getElementById("silent");el.style.display="flex";setTimeout(function(){el.style.display="none";},10000);}});},1000);
 
+
+window._iqamahAlertShown=window._iqamahAlertShown||{};
+setInterval(function(){
+ if(!cfg)return;
+ var t=todayTimes(),n=new Date(),cur=n.getHours()+n.getMinutes()/60+n.getSeconds()/3600;
+ var names={fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"};
+ var jpNames={fajr:"ファジュル",dhuhr:"ズフル",asr:"アスル",maghrib:"マグリブ",isha:"イシャー"};
+ var cands=["fajr","dhuhr","asr","maghrib","isha"].map(function(k){return{key:k,name:names[k],jp:jpNames[k],azan:t.azan[k],iqamah:t.iqamah[k]};});
+ if(n.getDay()===5&&cfg.jumuah&&cfg.jumuah.jamaats)cfg.jumuah.jamaats.forEach(function(g,i){
+  if(g.iqamah)cands.push({key:"jumuah"+i,name:"Jumu'ah",jp:"金曜礼拝",azan:g.azan?PrayerCalc.parseHM(g.azan):0,iqamah:PrayerCalc.parseHM(g.iqamah)});
+ });
+ cands.forEach(function(c){
+  if(cur<c.azan||cur>=c.iqamah)return;
+  var leftSec=(c.iqamah-cur)*3600;
+  [10,5,1].forEach(function(min){
+   var thresh=min*60;
+   if(leftSec<=thresh&&leftSec>thresh-10){
+    var id=n.toDateString()+"|"+c.key+"|"+c.iqamah+"|"+min;
+    if(window._iqamahAlertShown[id])return;
+    window._iqamahAlertShown[id]=1;
+    var el=document.getElementById("iqamahAlert");if(!el)return;
+    document.getElementById("iqamahAlertEn").textContent=c.name+" Iqamah in "+min+(min===1?" minute":" minutes");
+    document.getElementById("iqamahAlertJp").textContent=c.jp+"のイカーマまであと"+min+"分";
+    document.getElementById("iqamahAlertId").textContent="Iqomah "+c.name+" dalam "+min+" menit";
+    el.style.display="flex";
+    clearTimeout(window._iqamahAlertTimer);
+    window._iqamahAlertTimer=setTimeout(function(){el.style.display="none";},10000);
+   }
+  });
+ });
+},1000);
+
 loadConfig();
 setInterval(render,1000);
 setInterval(loadConfig,20000);
 setInterval(rotateSlide,20000);
 setInterval(rotateNews,1000);
-</script><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">Please Silent Your Mobile</div><div style="font-size:5vmin;color:#ffe9a8">携帯電話をマナーモードにしてください<br>Mohon matikan suara ponsel</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style></body></html>
+</script><div id="iqamahAlert" style="display:none;position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 35%,#14532d,#04101f 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;box-sizing:border-box"><div style="font-size:16vmin;line-height:1">🕌</div><div id="iqamahAlertEn" style="font-size:9vmin;font-weight:900;line-height:1.1;color:#ffe9a8"></div><div id="iqamahAlertJp" style="font-size:6vmin;font-weight:800;line-height:1.25"></div><div id="iqamahAlertId" style="font-size:6vmin;font-weight:800;line-height:1.25;color:#8ff5c8"></div></div><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">Please Silent Your Mobile</div><div style="font-size:5vmin;color:#ffe9a8">携帯電話をマナーモードにしてください<br>Mohon matikan suara ponsel</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style></body></html>
