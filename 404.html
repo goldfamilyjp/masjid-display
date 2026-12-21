@@ -816,7 +816,7 @@ body[class] #jumuah>.jcard::before{content:none!important;display:none!important
 <style id="noflash-fix">html{background:#02180f}body{opacity:0!important}html.design-ready body{opacity:1!important;transition:opacity .12s ease}</style>
 <script id="early-design">(function(){try{var d=null;try{d=JSON.parse(localStorage.getItem("masjidDesign"));}catch(e){}if(!d||!d.layoutStyle){try{var c=JSON.parse(localStorage.getItem("masjidCfg"));if(c&&c.settings)d=c.settings;}catch(e){}}if(d){var ok={current:1,luxury:1,modern:1,premium:1};var layout=ok[d.layoutStyle]?d.layoutStyle:"current";var theme=/^[a-z-]+$/.test(d.theme||"")?d.theme:"haramain";var orient=/^[a-z-]+$/.test(d.orientation||"")?d.orientation:"auto";window.__earlyDesign={layoutStyle:layout,theme:theme,orientation:orient};var bg={modern:"#063d28",luxury:"#071a3a",premium:"#000000",current:"#06182e"};document.documentElement.style.background=bg[layout];}}catch(e){}setTimeout(function(){document.documentElement.classList.add("design-ready");},3000);})();</script>
 
-<style id="weather-forecast">
+<style id="weather-location">#weather .wloc{font-size:1.9vmin;font-weight:800;letter-spacing:.04em;white-space:nowrap;opacity:.95}@media (orientation:portrait){#weather .wloc{font-size:2.6vw}}</style><style id="weather-forecast">
 /* ===== 4-day forecast strip under current temperature ===== */
 #weather{flex-direction:column!important;gap:.55vmin;border-radius:2.6vmin}
 #weather .wrow{display:flex;align-items:center;justify-content:center;gap:.7vmin;white-space:nowrap}
@@ -915,7 +915,7 @@ body.iqamah-focus #weather{display:none!important}
 <div id="weatherFx" aria-hidden="true"></div>
 <header>
  <div><h1 id="masjidName">ShinAnjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
- <div style="display:flex;align-items:center;gap:2vmin"><div id="weather" title="Weather"><div class="wrow"><span class="wicon">🌙</span><span class="wtemp">--°C</span><span class="wlabel">Weather</span></div><div class="wfc" id="wfc"></div></div><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
+ <div style="display:flex;align-items:center;gap:2vmin"><div id="weather" title="Weather"><div class="wrow"><span class="wloc">📍 Anjo</span><span class="wicon">🌙</span><span class="wtemp">--°C</span><span class="wlabel">Weather</span></div><div class="wfc" id="wfc"></div></div><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
 </header>
 <main>
  <section id="left">
@@ -976,7 +976,7 @@ function applyWeather(w){
   var el=$("weather");if(!el)return;
   var info=wxInfo(w&&w.code!=null?w.code:-1,w?w.isDay:(new Date().getHours()>=6&&new Date().getHours()<18));
   var row=el.querySelector(".wrow");
-  if(row)row.innerHTML='<span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>';
+  var _loc=(cfg&&cfg.location?String(cfg.location).split(',')[0].trim():"Anjo")||"Anjo";if(row)row.innerHTML='<span class="wloc">📍 '+_loc+'</span><span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>';
   if(w&&w.daily)renderForecast(w.daily);
   document.body.classList.remove("wx-day","wx-evening","wx-night","wx-cloud","wx-rain","wx-snow");
   document.body.classList.add(info.fx);
