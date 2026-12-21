@@ -507,7 +507,7 @@ body.style-modern #right>.card:nth-child(2),body.style-premium #right>.card:nth-
 body.style-luxury #right>.card:nth-child(2),body.style-modern #right>.card:nth-child(2),body.style-premium #right>.card:nth-child(2){transform:none!important}
 body.style-luxury #jumuah,body.style-modern #jumuah,body.style-premium #jumuah,body.style-luxury #jumuah *,body.style-modern #jumuah *,body.style-premium #jumuah *{border:none!important}
 }
-</style><style id="iqamah-focus">body.iqamah-focus #hadithBar,body.iqamah-focus footer,body.iqamah-focus #slide,body.iqamah-focus #emergency,body.iqamah-focus #awwal{display:none!important}</style></head>
+</style><style id="iqamah-focus">body.iqamah-focus #hadithBar,body.iqamah-focus footer,body.iqamah-focus #slide,body.iqamah-focus #emergency,body.iqamah-focus #awwal,body.iqamah-focus #cameraWrap{display:none!important}</style></head>
 <body>
 <header>
  <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
@@ -571,9 +571,10 @@ function render(){applyDesign();drawAnalog();
   if(!cfg)return;
   var now=new Date(), t=todayTimes(), nxt=nextIqamah(t);
   var _curH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
-  var _focusTimes=["fajr","dhuhr","asr","maghrib","isha"].map(function(k){return t.iqamah[k];});
-  if(now.getDay()===5&&cfg.jumuah&&cfg.jumuah.jamaats)cfg.jumuah.jamaats.forEach(function(g){if(g.iqamah)_focusTimes.push(PrayerCalc.parseHM(g.iqamah));});
-  window._iqamahFocus=_focusTimes.some(function(at){return _curH>=at-10/60&&_curH<at;});
+  var _focusKeys=["fajr","dhuhr","asr","maghrib","isha"].filter(function(k){return !(now.getDay()===5&&k==="dhuhr");});
+  var _focusTimes=_focusKeys.map(function(k){return{azan:t.azan[k],iqamah:t.iqamah[k]};});
+  if(now.getDay()===5&&cfg.jumuah&&cfg.jumuah.jamaats)cfg.jumuah.jamaats.forEach(function(g){if(g.iqamah)_focusTimes.push({azan:g.azan?PrayerCalc.parseHM(g.azan):0,iqamah:PrayerCalc.parseHM(g.iqamah)});});
+  window._iqamahFocus=_focusTimes.some(function(w){return _curH>=Math.max(w.azan,w.iqamah-10/60)&&_curH<w.iqamah;});
   document.body.classList.toggle("iqamah-focus",!!window._iqamahFocus);
   $("masjidName").textContent=cfg.masjidName; $("location").textContent=cfg.location;
   $("clock").textContent=now.toLocaleTimeString("en-GB",{hour12:true});
@@ -737,8 +738,10 @@ function tickAnalog(){var n=new Date(),ms=n.getMilliseconds(),sec=n.getSeconds()
 tickAnalog();
 if(new Date().getDay()===5)document.body.classList.add("friday");
 setInterval(function(){var t=todayTimes(),n=new Date(),cur=n.getHours()*60+n.getMinutes();
- ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){var iq=Math.round(t.iqamah[k]*60);
-  if(cur===iq&&window._silentShown!==k+cur){window._silentShown=k+cur;var el=document.getElementById("silent");el.style.display="flex";setTimeout(function(){el.style.display="none";},10000);}});},1000);
+ var _silentTimes=["fajr","dhuhr","asr","maghrib","isha"].filter(function(k){return !(n.getDay()===5&&k==="dhuhr");}).map(function(k){return{key:k,at:Math.round(t.iqamah[k]*60)};});
+ if(n.getDay()===5&&cfg&&cfg.jumuah&&cfg.jumuah.jamaats)cfg.jumuah.jamaats.forEach(function(g,i){if(g.iqamah)_silentTimes.push({key:"jumuah"+i,at:Math.round(PrayerCalc.parseHM(g.iqamah)*60)});});
+ _silentTimes.forEach(function(w){
+  if(cur===w.at&&window._silentShown!==w.key+cur){window._silentShown=w.key+cur;var el=document.getElementById("silent");el.style.display="flex";setTimeout(function(){el.style.display="none";},10000);}});},1000);
 
 
 window._iqamahAlertShown=window._iqamahAlertShown||{};
@@ -747,7 +750,7 @@ setInterval(function(){
  var t=todayTimes(),n=new Date(),cur=n.getHours()+n.getMinutes()/60+n.getSeconds()/3600;
  var names={fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"};
  var jpNames={fajr:"ファジュル",dhuhr:"ズフル",asr:"アスル",maghrib:"マグリブ",isha:"イシャー"};
- var cands=["fajr","dhuhr","asr","maghrib","isha"].map(function(k){return{key:k,name:names[k],jp:jpNames[k],azan:t.azan[k],iqamah:t.iqamah[k]};});
+ var cands=["fajr","dhuhr","asr","maghrib","isha"].filter(function(k){return !(n.getDay()===5&&k==="dhuhr");}).map(function(k){return{key:k,name:names[k],jp:jpNames[k],azan:t.azan[k],iqamah:t.iqamah[k]};});
  if(n.getDay()===5&&cfg.jumuah&&cfg.jumuah.jamaats)cfg.jumuah.jamaats.forEach(function(g,i){
   if(g.iqamah)cands.push({key:"jumuah"+i,name:"Jumu'ah",jp:"金曜礼拝",azan:g.azan?PrayerCalc.parseHM(g.azan):0,iqamah:PrayerCalc.parseHM(g.iqamah)});
  });
