@@ -105,7 +105,8 @@
     "theme": "haramain",
     "clockType": "both",
     "orientation": "auto",
-    "hijriAdjust": 0
+    "hijriAdjust": 0,
+    "layoutStyle": "luxury"
   },
   "slides": [
     {
