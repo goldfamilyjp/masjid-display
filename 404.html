@@ -797,15 +797,125 @@ tbody tr:nth-child(2) .picon{animation-delay:.45s}tbody tr:nth-child(3) .picon{a
 body[class] #jumuah{align-items:stretch!important}
 body[class] #jumuah>.jcard{margin:0!important;align-self:stretch!important;box-sizing:border-box!important}
 body[class] #jumuah>.jcard::before{content:none!important;display:none!important}
+
+/* forecast/icon overlap tune 2 */
+@media (orientation:landscape){
+ body.style-current #weather{position:fixed!important;left:34vw;top:1vh;z-index:6}
+}
+@media (orientation:portrait){
+ body.style-modern #weather .fdi{font-size:3.8vw}
+ body.style-modern #weather .fmax{font-size:3vw}body.style-modern #weather .fmin{font-size:2.7vw}
+ body.style-modern #dates{top:17.1vh!important}
+ body.style-luxury #weather{top:23.4vh}
+ body.style-luxury #dates{font-size:3.2vw!important;top:17.4vh!important}
+ body.style-luxury .picon svg,body.style-premium .picon svg{width:1.25em;height:1.25em;vertical-align:-.32em}
+ body.style-current #weather{top:14vh}
+ body.style-current main{margin-top:13vh}
+}
 </style>
 <style id="noflash-fix">html{background:#02180f}body{opacity:0!important}html.design-ready body{opacity:1!important;transition:opacity .12s ease}</style>
 <script id="early-design">(function(){try{var d=null;try{d=JSON.parse(localStorage.getItem("masjidDesign"));}catch(e){}if(!d||!d.layoutStyle){try{var c=JSON.parse(localStorage.getItem("masjidCfg"));if(c&&c.settings)d=c.settings;}catch(e){}}if(d){var ok={current:1,luxury:1,modern:1,premium:1};var layout=ok[d.layoutStyle]?d.layoutStyle:"current";var theme=/^[a-z-]+$/.test(d.theme||"")?d.theme:"haramain";var orient=/^[a-z-]+$/.test(d.orientation||"")?d.orientation:"auto";window.__earlyDesign={layoutStyle:layout,theme:theme,orientation:orient};var bg={modern:"#063d28",luxury:"#071a3a",premium:"#000000",current:"#06182e"};document.documentElement.style.background=bg[layout];}}catch(e){}setTimeout(function(){document.documentElement.classList.add("design-ready");},3000);})();</script>
+
+<style id="weather-forecast">
+/* ===== 4-day forecast strip under current temperature ===== */
+#weather{flex-direction:column!important;gap:.55vmin;border-radius:2.6vmin}
+#weather .wrow{display:flex;align-items:center;justify-content:center;gap:.7vmin;white-space:nowrap}
+#weather .wfc{display:grid;grid-template-columns:repeat(4,1fr);width:100%;box-sizing:border-box;border-top:1px solid rgba(255,255,255,.30);padding-top:.65vmin;gap:.3vmin}
+#weather .wfc:empty{display:none}
+#weather .fd{display:flex;flex-direction:column;align-items:center;gap:.18vmin;line-height:1.05;min-width:0}
+#weather .fdn{font-size:1.55vmin;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.92}
+#weather .fd.today .fdn{color:#8ff5c8;opacity:1}
+body.style-luxury #weather .fd.today .fdn,body.style-premium #weather .fd.today .fdn,body.style-current #weather .fd.today .fdn{color:#f3d27a}
+#weather .fdi{font-size:2.9vmin;line-height:1.12}
+#weather .fmax{font-size:2vmin;font-weight:900;font-variant-numeric:tabular-nums}
+#weather .fmin{font-size:1.7vmin;font-weight:700;color:#a5d8ff;font-variant-numeric:tabular-nums}
+body.iqamah-focus #weather{display:none!important}
+@media (orientation:landscape){
+ body.style-modern #weather{left:42.8vw;top:12.6vh;width:18.2vw;padding:1vh .9vw .9vh}
+ body.style-premium #weather{left:4vw;top:35.6vh;width:38vw;padding:.9vh 1.2vw}
+ body.style-premium #right>.card:nth-child(1){top:53.5vh!important;height:25.5vh!important}
+ body.style-luxury #weather{left:4vw;top:38.6vh;width:31vw;flex-direction:column;gap:.4vh;padding:.9vh 1vw}
+ body.style-luxury #weather .wicon{font-size:3.8vmin}body.style-luxury #weather .wtemp{font-size:3.2vmin}body.style-luxury #weather .wlabel{font-size:1.7vmin}
+ body.style-luxury #analog{left:9vw;top:55.5vh;width:23vh!important;height:23vh!important}
+ body.style-luxury #clock{top:79.5vh!important}
+ body.style-current #weather{width:23vw;padding:.8vh 1vw}
+}
+@media (orientation:portrait){
+ #weather .fdn{font-size:2.7vw}#weather .fdi{font-size:5vw}#weather .fmax{font-size:3.5vw}#weather .fmin{font-size:3vw}
+ #weather .wfc{padding-top:.55vh;gap:.6vw}
+ body.style-modern #weather{left:63vw;top:4.4vh;width:33vw;padding:.7vh 1.4vw}
+ body.style-modern #weather .wicon{font-size:5.4vw}body.style-modern #weather .wtemp{font-size:4.4vw}body.style-modern #weather .wlabel{font-size:2.3vw}
+ body.style-premium #weather{left:62vw;top:4.6vh;width:34vw;padding:.7vh 1.4vw}
+ body.style-premium #weather .wicon{font-size:5vw}body.style-premium #weather .wtemp{font-size:4.2vw}body.style-premium #weather .wlabel{font-size:2.2vw}
+ body.style-luxury #weather{left:38vw;top:22.6vh;width:58vw;padding:.6vh 1.6vw}
+ body.style-current #weather{right:2vw;top:7.6vh;width:44vw;padding:.6vh 1.4vw}
+ body.style-current #weather .wlabel{display:inline}
+}
+</style>
+
+<style id="svg-prayer-icons">
+/* ===== Animated SVG prayer icons (replace emoji) ===== */
+.picon svg{width:1.7em;height:1.7em;vertical-align:-.52em;overflow:visible;display:inline-block}
+.picon .rays{transform-box:fill-box;transform-origin:center;animation:piconSpin 18s linear infinite}
+.picon .bob{animation:piconBob 3.4s ease-in-out infinite}
+.picon .sunCore{transform-box:fill-box;transform-origin:center;animation:piconPulse 3s ease-in-out infinite}
+.picon .star{transform-box:fill-box;transform-origin:center;animation:piconTwinkle 2.3s ease-in-out infinite}
+@keyframes piconSpin{to{transform:rotate(360deg)}}
+@keyframes piconBob{0%,100%{transform:translateY(.8px)}50%{transform:translateY(-1.6px)}}
+@keyframes piconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes piconTwinkle{0%,100%{transform:scale(.75);opacity:.65}50%{transform:scale(1.18);opacity:1}}
+@media (prefers-reduced-motion:reduce){.picon .rays,.picon .bob,.picon .sunCore,.picon .star{animation:none!important}}
+/* forecast portrait/current overlap fixes */
+@media (orientation:landscape){
+ body.style-current #weather{width:18.5vw}
+ body.style-current #masjidName{font-size:5vmin!important}
+ body.style-current #weather .wicon{font-size:3.6vmin}body.style-current #weather .wtemp{font-size:3vmin}body.style-current #weather .wlabel{font-size:1.5vmin}
+ body.style-current #weather .fdn{font-size:1.35vmin}body.style-current #weather .fdi{font-size:2.4vmin}
+ body.style-current #weather .fmax{font-size:1.8vmin}body.style-current #weather .fmin{font-size:1.5vmin}
+}
+@media (orientation:portrait){
+ #weather .fdn{font-size:2.35vw}
+ body.style-modern #dates{width:92vw!important;top:16.9vh!important;font-size:2.9vw!important;white-space:nowrap!important}
+ body.style-modern #weather{top:3.8vh}
+ body.style-modern #weather .fdi{font-size:4.2vw}
+ body.style-premium #clock{font-size:11.5vw!important;width:58vw!important}
+ body.style-premium #weather{top:5.2vh}
+ body.style-luxury #weather{top:22.4vh}
+ body.style-luxury #left{top:35vh!important;height:22.5vh!important}
+ body.style-luxury tbody td{font-size:4.3vw!important;padding:.55vh 3vw!important}
+ body.style-luxury th{padding:.4vh 3vw!important}
+ body.style-current #weather{left:4vw;right:auto;top:12.4vh;width:92vw}
+ body.style-current main{margin-top:11.5vh}
+}
+</style>
+
+<style id="forecast-tune3">
+@media (orientation:landscape){body.style-current #weather{left:32.2vw}}
+@media (orientation:portrait){
+ body.style-luxury tbody td,body.style-premium tbody td{font-size:4.4vw!important}
+ body.style-luxury .picon svg,body.style-premium .picon svg{width:1.1em;height:1.1em}
+}
+</style>
+
+<style id="equal-gaps">
+/* Modern: prayer cards up into top gap, equal section gaps, Jumu'ah clear of hadith box */
+@media (orientation:landscape){
+ body.style-modern #left{top:36.2vh!important;height:36.5vh!important}
+ body.style-modern #right>.card:nth-child(2){top:75.6vh!important}
+}
+@media (orientation:portrait){
+ body.style-modern #left{top:18.6vh!important;height:36.7vh!important}
+ body.style-modern #dates{top:16.9vh!important;line-height:1.3!important}
+ body.style-modern #right>.card:nth-child(1){top:56.8vh!important;height:9.2vh!important}
+ body.style-modern #right>.card:nth-child(2){top:67.5vh!important;min-height:12.3vh!important}
+}
+</style>
 </head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
 <header>
  <div><h1 id="masjidName">ShinAnjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
- <div style="display:flex;align-items:center;gap:2vmin"><div id="weather" title="Weather"><span class="wicon">🌙</span><span class="wtemp">--°C</span><span class="wlabel">Weather</span></div><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
+ <div style="display:flex;align-items:center;gap:2vmin"><div id="weather" title="Weather"><div class="wrow"><span class="wicon">🌙</span><span class="wtemp">--°C</span><span class="wlabel">Weather</span></div><div class="wfc" id="wfc"></div></div><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
 </header>
 <main>
  <section id="left">
@@ -847,10 +957,27 @@ function wxInfo(code,isDay){
   if(code>=95)return{icon:"⛈️",label:"Thunder",fx:"wx-rain"};
   return{icon:isDay?"🌤️":"🌙",label:"Weather",fx:isDay?"wx-day":"wx-night"};
 }
+function wxDayIcon(code){
+  if(code===0)return"☀️";if(code===1)return"🌤️";if(code===2)return"⛅";if(code===3)return"☁️";
+  if(code===45||code===48)return"🌫️";if(code>=51&&code<=57)return"🌦️";if(code>=61&&code<=67)return"🌧️";
+  if(code>=71&&code<=77)return"❄️";if(code>=80&&code<=82)return"🌦️";if(code===85||code===86)return"🌨️";
+  if(code>=95)return"⛈️";return"🌤️";
+}
+function renderForecast(daily){
+  var fc=$("wfc");if(!fc)return;
+  if(!daily||!daily.length){return;}
+  var names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  fc.innerHTML=daily.slice(0,4).map(function(d,i){
+    var p=String(d.d||"").split("-"),dt=p.length===3?new Date(+p[0],+p[1]-1,+p[2]):new Date(Date.now()+i*86400000);
+    return '<div class="fd'+(i===0?" today":"")+'"><span class="fdn">'+(i===0?"Today":names[dt.getDay()])+'</span><span class="fdi">'+wxDayIcon(d.code)+'</span><span class="fmax">'+(d.max!=null?Math.round(d.max)+"°":"--°")+'</span><span class="fmin">'+(d.min!=null?Math.round(d.min)+"°":"--°")+'</span></div>';
+  }).join("");
+}
 function applyWeather(w){
   var el=$("weather");if(!el)return;
   var info=wxInfo(w&&w.code!=null?w.code:-1,w?w.isDay:(new Date().getHours()>=6&&new Date().getHours()<18));
-  el.innerHTML='<span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>';
+  var row=el.querySelector(".wrow");
+  if(row)row.innerHTML='<span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>';
+  if(w&&w.daily)renderForecast(w.daily);
   document.body.classList.remove("wx-day","wx-evening","wx-night","wx-cloud","wx-rain","wx-snow");
   document.body.classList.add(info.fx);
 }
@@ -859,15 +986,16 @@ function maybeLoadWeather(){
   var lat=(cfg.lat!=null?cfg.lat:34.9595),lng=(cfg.lng!=null?cfg.lng:137.096);
   var key=lat.toFixed(3)+","+lng.toFixed(3),cached=null;
   try{cached=JSON.parse(localStorage.getItem("masjidWeather"));}catch(e){}
-  if(cached&&cached.key===key){applyWeather(cached);if(Date.now()-cached.at<30*60*1000){_wxNext=cached.at+30*60*1000;return;}}
+  if(cached&&cached.key===key){applyWeather(cached);if(cached.daily&&Date.now()-cached.at<30*60*1000){_wxNext=cached.at+30*60*1000;return;}}
   else if(_wxKey!==key){applyWeather(null);}
   _wxKey=key;_wxNext=Date.now()+10*60*1000;
   if(!window.fetch)return;
-  var url="https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lng)+"&current=temperature_2m,weather_code,is_day&timezone=auto";
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lng)+"&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4&timezone=auto";
   var opts={};try{var ctl=new AbortController();opts.signal=ctl.signal;setTimeout(function(){ctl.abort();},8000);}catch(e){}
   fetch(url,opts).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
     var c=j&&j.current;if(!c)throw new Error("no current");
-    var w={temp:c.temperature_2m,code:c.weather_code,isDay:!!c.is_day,at:Date.now(),key:key};
+    var daily=[];try{var dd=j.daily||{};(dd.time||[]).slice(0,4).forEach(function(t,i){daily.push({d:t,code:(dd.weather_code||[])[i],max:(dd.temperature_2m_max||[])[i],min:(dd.temperature_2m_min||[])[i]});});}catch(e){}
+    var w={temp:c.temperature_2m,code:c.weather_code,isDay:!!c.is_day,daily:daily,at:Date.now(),key:key};
     try{localStorage.setItem("masjidWeather",JSON.stringify(w));}catch(e){}
     _wxNext=Date.now()+30*60*1000;applyWeather(w);
   }).catch(function(){/* offline: keep cached weather/effect */});
@@ -919,7 +1047,7 @@ function render(){applyDesign();drawAnalog();
   $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
   window._jumuahActive=(now.getDay()===5&&(now.getHours()+now.getMinutes()/60)>=t.azan.dhuhr&&(now.getHours()+now.getMinutes()/60)<t.azan.asr); if(window._jumuahActive)document.body.classList.add("jumuah-active"); else document.body.classList.remove("jumuah-active");
   $("rows").innerHTML=PRAYERS.map(function(p){var k=p[0];
-    var curH=now.getHours()+now.getMinutes()/60;var keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];var idx=keys.indexOf(k);var aw=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);var start=aw[k];var end=idx<5?aw[keys[idx+1]]:24;var cls=(curH>=start&&curH<end)?"next":"";if(k==="isha"&&curH<aw.fajr)cls="next";if(window._jumuahActive&&k==="dhuhr")cls=""; if(k==="sunrise")cls=(curH>=aw.sunrise&&curH<aw.sunrise+0.25)?"sunrise-red":((curH>=aw.sunrise+0.25&&curH<aw.dhuhr)?"next":"");var _ic={fajr:"\uD83C\uDF04",sunrise:"\uD83C\uDF05",dhuhr:"\u2600\uFE0F",asr:"\uD83C\uDF24\uFE0F",maghrib:"\uD83C\uDF07",isha:"\uD83C\uDF19"};return '<tr class="'+cls+'"><td><span class="picon">'+(_ic[k]||"")+'</span> '+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
+    var curH=now.getHours()+now.getMinutes()/60;var keys=["fajr","sunrise","dhuhr","asr","maghrib","isha"];var idx=keys.indexOf(k);var aw=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);var start=aw[k];var end=idx<5?aw[keys[idx+1]]:24;var cls=(curH>=start&&curH<end)?"next":"";if(k==="isha"&&curH<aw.fajr)cls="next";if(window._jumuahActive&&k==="dhuhr")cls=""; if(k==="sunrise")cls=(curH>=aw.sunrise&&curH<aw.sunrise+0.25)?"sunrise-red":((curH>=aw.sunrise+0.25&&curH<aw.dhuhr)?"next":"");var _ic={"fajr": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gFajr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffd1a9\"/><stop offset=\"0.55\" stop-color=\"#ff8fa3\"/><stop offset=\"1\" stop-color=\"#c86dd7\"/></linearGradient></defs><g class=\"bob\"><g class=\"rays\"><line x1=\"16.0\" y1=\"42.0\" x2=\"11.0\" y2=\"42.0\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"20.7\" y1=\"30.7\" x2=\"17.2\" y2=\"27.2\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"26.0\" x2=\"32.0\" y2=\"21.0\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"43.3\" y1=\"30.7\" x2=\"46.8\" y2=\"27.2\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"48.0\" y1=\"42.0\" x2=\"53.0\" y2=\"42.0\" stroke=\"#ff9e7d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><path d=\"M18 42 A14 14 0 0 1 46 42 Z\" fill=\"url(#gFajr)\"/></g><circle class=\"star\" cx=\"12\" cy=\"14\" r=\"1.8\" fill=\"#ffe9a8\"/><circle class=\"star\" cx=\"52\" cy=\"10\" r=\"1.4\" fill=\"#ffe9a8\"/><line x1=\"7\" y1=\"42\" x2=\"57\" y2=\"42\" stroke=\"#ffd1a9\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"50\" x2=\"48\" y2=\"50\" stroke=\"#ff8fa3\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".75\"/><line x1=\"24\" y1=\"57\" x2=\"40\" y2=\"57\" stroke=\"#c86dd7\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".6\"/></svg>", "sunrise": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gRise\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3b0\"/><stop offset=\"0.6\" stop-color=\"#ffd93d\"/><stop offset=\"1\" stop-color=\"#ff8c42\"/></linearGradient></defs><g class=\"bob\"><g class=\"rays\"><line x1=\"15.0\" y1=\"40.0\" x2=\"8.0\" y2=\"40.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"19.0\" y1=\"29.1\" x2=\"13.6\" y2=\"24.6\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"29.0\" y1=\"23.3\" x2=\"27.8\" y2=\"16.4\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"40.5\" y1=\"25.3\" x2=\"44.0\" y2=\"19.2\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"48.0\" y1=\"34.2\" x2=\"54.6\" y2=\"31.8\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"49.0\" y1=\"40.0\" x2=\"56.0\" y2=\"40.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><path d=\"M17 40 A15 15 0 0 1 47 40 Z\" fill=\"url(#gRise)\"/></g><path d=\"M26 52 L32 46 L38 52\" fill=\"none\" stroke=\"#ffd93d\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"7\" y1=\"40\" x2=\"57\" y2=\"40\" stroke=\"#ffd93d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>", "dhuhr": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gNoon\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff8cc\"/><stop offset=\"0.55\" stop-color=\"#ffd93d\"/><stop offset=\"1\" stop-color=\"#ff9f1c\"/></linearGradient></defs><g class=\"rays\"><line x1=\"50.0\" y1=\"32.0\" x2=\"57.0\" y2=\"32.0\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"44.7\" y1=\"44.7\" x2=\"49.7\" y2=\"49.7\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"50.0\" x2=\"32.0\" y2=\"57.0\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"19.3\" y1=\"44.7\" x2=\"14.3\" y2=\"49.7\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"32.0\" x2=\"7.0\" y2=\"32.0\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"19.3\" y1=\"19.3\" x2=\"14.3\" y2=\"14.3\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"14.0\" x2=\"32.0\" y2=\"7.0\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"44.7\" y1=\"19.3\" x2=\"49.7\" y2=\"14.3\" stroke=\"#ffb703\" stroke-width=\"4.5\" stroke-linecap=\"round\"/></g><circle class=\"sunCore\" cx=\"32\" cy=\"32\" r=\"14\" fill=\"url(#gNoon)\"/><circle cx=\"27\" cy=\"27\" r=\"4.5\" fill=\"#ffffff\" opacity=\".55\"/></svg>", "asr": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gAsr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3b0\"/><stop offset=\"1\" stop-color=\"#ff9f1c\"/></linearGradient></defs><g class=\"rays\"><line x1=\"12.0\" y1=\"27.0\" x2=\"6.0\" y2=\"27.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"16.4\" y1=\"16.4\" x2=\"12.2\" y2=\"12.2\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"27.0\" y1=\"12.0\" x2=\"27.0\" y2=\"6.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"37.6\" y1=\"16.4\" x2=\"41.8\" y2=\"12.2\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"27.0\" x2=\"48.0\" y2=\"27.0\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle class=\"sunCore\" cx=\"27\" cy=\"27\" r=\"12\" fill=\"url(#gAsr)\"/><g class=\"bob\"><ellipse cx=\"38\" cy=\"44\" rx=\"17\" ry=\"10\" fill=\"#f4f8ff\"/><ellipse cx=\"27\" cy=\"48\" rx=\"13\" ry=\"8\" fill=\"#dbeafe\"/><ellipse cx=\"48\" cy=\"48\" rx=\"11\" ry=\"7.5\" fill=\"#eef6ff\"/></g></svg>", "maghrib": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gSet\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffcf56\"/><stop offset=\"0.6\" stop-color=\"#ff7b3a\"/><stop offset=\"1\" stop-color=\"#d6336c\"/></linearGradient></defs><g class=\"bob\"><g class=\"rays\"><line x1=\"16.0\" y1=\"38.0\" x2=\"11.0\" y2=\"38.0\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"20.7\" y1=\"26.7\" x2=\"17.2\" y2=\"23.2\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"32.0\" y1=\"22.0\" x2=\"32.0\" y2=\"17.0\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"43.3\" y1=\"26.7\" x2=\"46.8\" y2=\"23.2\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"48.0\" y1=\"38.0\" x2=\"53.0\" y2=\"38.0\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><path d=\"M18 38 A14 14 0 0 1 46 38 Z\" fill=\"url(#gSet)\"/></g><path d=\"M26 47 L32 53 L38 47\" fill=\"none\" stroke=\"#ff7b3a\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"7\" y1=\"38\" x2=\"57\" y2=\"38\" stroke=\"#ff9e5e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"59\" x2=\"48\" y2=\"59\" stroke=\"#d6336c\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".65\"/></svg>", "isha": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><defs><linearGradient id=\"gMoon\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff7ae\"/><stop offset=\"0.6\" stop-color=\"#f9d976\"/><stop offset=\"1\" stop-color=\"#e8a93d\"/></linearGradient></defs><defs><mask id=\"mMoon\"><rect width=\"64\" height=\"64\" fill=\"#fff\"/><circle cx=\"43\" cy=\"23\" r=\"21\" fill=\"#000\"/></mask></defs><circle class=\"bob\" cx=\"29\" cy=\"33\" r=\"24\" fill=\"url(#gMoon)\" mask=\"url(#mMoon)\"/><path class=\"star\" d=\"M48 12 L50.2 18.8 L57 21 L50.2 23.2 L48 30 L45.8 23.2 L39 21 L45.8 18.8 Z\" fill=\"#ffeeb0\"/><circle class=\"star\" cx=\"54\" cy=\"40\" r=\"1.7\" fill=\"#ffe9a8\"/></svg>"};return '<tr class="'+cls+'"><td><span class="picon">'+(_ic[k]||"")+'</span> '+p[1]+'</td><td class="time">'+PrayerCalc.fmt(t.azan[k])+'</td><td class="time">'+(k==="sunrise"?("Ishraq "+PrayerCalc.fmt(t.azan.sunrise+0.25)):PrayerCalc.fmt(t.iqamah[k]))+'</td></tr>';}).join("");
   var name=PRAYERS.filter(function(p){return p[0]===nxt.key;})[0][1];
   $("nextName").textContent=name+" Iqamah"+(nxt.tomorrow?" (tomorrow)":"")+" — "+PrayerCalc.fmt(nxt.at%24);
   var cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
