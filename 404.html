@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Masjid">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon2.png">
-<title>Shin-Anjo Masjid — Prayer Display</title>
+<title>ShinAnjo Masjid — Prayer Display</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%}
@@ -746,13 +746,66 @@ body[class] #jumuah .jrow{line-height:1.15!important;gap:.15vh!important}
 }
 body[class] #jumuah .jlabel,body[class] #jumuah .jtime,body[class] #jumuah .jtitle{line-height:1.12!important}
 </style>
+
+<style id="weather-animated-icons">
+/* ===== Weather beside clock + iPhone-like subtle background effect ===== */
+header,main,footer,#hadithBar{position:relative;z-index:2}
+#weatherFx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;overflow:hidden}
+body[class*="wx-"] #weatherFx{opacity:1}
+body.wx-day #weatherFx{background:radial-gradient(circle at 88% 4%,rgba(255,214,90,.42),rgba(255,214,90,.12) 22%,transparent 46%),linear-gradient(180deg,rgba(125,211,252,.14),transparent 55%)}
+body.wx-evening #weatherFx{background:radial-gradient(circle at 86% 18%,rgba(251,146,60,.40),rgba(219,39,119,.14) 34%,transparent 58%),linear-gradient(180deg,rgba(88,28,135,.20),rgba(251,146,60,.10) 62%,transparent)}
+body.wx-night #weatherFx{background:radial-gradient(circle at 88% 7%,rgba(226,232,255,.28),transparent 24%),radial-gradient(rgba(255,255,255,.75) 1px,transparent 1.6px),radial-gradient(rgba(255,255,255,.45) 1px,transparent 1.4px),linear-gradient(180deg,rgba(2,6,23,.34),transparent 58%);background-size:auto,170px 170px,260px 260px,auto;background-position:0 0,18px 24px,90px 70px,0 0}
+body.wx-cloud #weatherFx{background:radial-gradient(ellipse at 18% 8%,rgba(226,232,240,.24),transparent 42%),radial-gradient(ellipse at 78% 4%,rgba(203,213,225,.20),transparent 46%),linear-gradient(180deg,rgba(100,116,139,.22),transparent 58%)}
+body.wx-rain #weatherFx{background:linear-gradient(180deg,rgba(51,65,85,.30),rgba(15,23,42,.12) 62%,transparent),repeating-linear-gradient(105deg,transparent 0 34px,rgba(191,219,254,.16) 35px 36px,transparent 37px 68px);background-size:auto,120px 220px;animation:wxRain 1.15s linear infinite}
+body.wx-snow #weatherFx{background:radial-gradient(rgba(255,255,255,.9) 2px,transparent 2.8px),radial-gradient(rgba(255,255,255,.65) 1.5px,transparent 2.2px),linear-gradient(180deg,rgba(148,163,184,.20),transparent 60%);background-size:150px 190px,230px 280px,auto;animation:wxSnow 9s linear infinite}
+@keyframes wxRain{from{background-position:0 0,0 -220px}to{background-position:0 0,-55px 0}}
+@keyframes wxSnow{from{background-position:0 -190px,0 -280px,0 0}to{background-position:55px 0,-45px 0,0 0}}
+#weather{display:flex;align-items:center;justify-content:center;gap:.7vmin;white-space:nowrap;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 55%,rgba(0,0,0,.20));border:1.5px solid rgba(255,255,255,.42);border-radius:999px;box-shadow:0 1.4vh 3vh rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.5);backdrop-filter:blur(14px) saturate(1.3);padding:.7vmin 1.5vmin;z-index:6;pointer-events:none}
+#weather .wicon{font-size:4.4vmin;line-height:1;display:inline-block;animation:piconFloat 3.6s ease-in-out infinite;filter:drop-shadow(0 0 1.2vmin rgba(255,214,90,.75))}
+#weather .wtemp{font-size:3.5vmin;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+#weather .wlabel{font-size:1.9vmin;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.88;line-height:1}
+body.iqamah-focus #weather{display:none!important}
+body.iqamah-focus #weatherFx{opacity:.35!important}
+/* animated prayer sun/moon icons: gentle float + glow, staggered */
+.picon{display:inline-block!important;transform-origin:50% 55%;animation:piconFloat 3.4s ease-in-out infinite;filter:drop-shadow(0 0 .55vmin rgba(255,205,80,.85)) drop-shadow(0 .25vmin .5vmin rgba(0,0,0,.45));will-change:transform,filter}
+tbody tr:nth-child(2) .picon{animation-delay:.45s}tbody tr:nth-child(3) .picon{animation-delay:.9s}tbody tr:nth-child(4) .picon{animation-delay:1.35s}tbody tr:nth-child(5) .picon{animation-delay:1.8s}tbody tr:nth-child(6) .picon{animation-delay:2.25s}
+@keyframes piconFloat{0%,100%{transform:translateY(.06em) rotate(-4deg) scale(1);filter:drop-shadow(0 0 .35vmin rgba(255,205,80,.55)) drop-shadow(0 .25vmin .5vmin rgba(0,0,0,.45))}50%{transform:translateY(-.13em) rotate(4deg) scale(1.10);filter:drop-shadow(0 0 1.05vmin rgba(255,214,90,.95)) drop-shadow(0 .35vmin .6vmin rgba(0,0,0,.4))}}
+@media (prefers-reduced-motion:reduce){.picon,#weather .wicon,body.wx-rain #weatherFx,body.wx-snow #weatherFx{animation:none!important}}
+@media (orientation:landscape){
+ body.style-modern #weather,body.style-premium #weather,body.style-luxury #weather{position:fixed!important;margin:0!important;box-sizing:border-box!important}
+ body.style-modern #weather{left:43.5vw;top:15.2vh;width:17vw;padding:1vh .8vw}
+ body.style-premium #weather{left:4vw;top:38.2vh;width:38vw;padding:1vh 1vw;border-color:rgba(212,175,55,.65)}
+ body.style-luxury #weather{left:27.2vw;top:47vh;width:7.6vw;flex-direction:column;gap:.35vh;padding:1.2vh .3vw;border-color:rgba(212,175,55,.65)}
+ body.style-luxury #weather .wicon{font-size:3.6vmin}body.style-luxury #weather .wtemp{font-size:2.9vmin}body.style-luxury #weather .wlabel{font-size:1.45vmin}
+}
+@media (orientation:portrait){
+ body.style-modern #weather,body.style-premium #weather,body.style-luxury #weather,body.style-current #weather{position:fixed!important;margin:0!important;box-sizing:border-box!important}
+ body.style-modern #weather{left:65vw;top:5.9vh;width:31vw;padding:.7vh 1vw}
+ body.style-premium #weather{left:69vw;top:13.8vh;width:27vw;padding:.5vh .8vw;border-color:rgba(212,175,55,.65)}
+ body.style-luxury #weather{left:38vw;top:23.1vh;width:58vw;padding:.35vh 1vw;border-color:rgba(212,175,55,.65)}
+ body.style-luxury #weather .wicon{font-size:4.6vw}body.style-luxury #weather .wtemp{font-size:3.8vw}body.style-luxury #weather .wlabel{font-size:2.4vw}
+ body.style-current #weather{right:2vw;top:8.2vh;padding:.5vh 1.6vw}
+ body.style-premium #weather .wicon,body.style-current #weather .wicon{font-size:5vw}
+ body.style-premium #weather .wtemp,body.style-current #weather .wtemp{font-size:4vw}
+ body.style-premium #weather .wlabel{font-size:2.2vw}
+ body.style-current #weather .wlabel{display:none}
+ #weather .wicon{font-size:6.4vw}#weather .wtemp{font-size:5vw}#weather .wlabel{font-size:2.7vw}
+}
+</style>
+<style id="jumuah-align-fix">
+/* Jumu'ah cards: same level, no stray newline pushing 2nd card down */
+body[class] #jumuah{align-items:stretch!important}
+body[class] #jumuah>.jcard{margin:0!important;align-self:stretch!important;box-sizing:border-box!important}
+body[class] #jumuah>.jcard::before{content:none!important;display:none!important}
+</style>
 <style id="noflash-fix">html{background:#02180f}body{opacity:0!important}html.design-ready body{opacity:1!important;transition:opacity .12s ease}</style>
 <script id="early-design">(function(){try{var d=null;try{d=JSON.parse(localStorage.getItem("masjidDesign"));}catch(e){}if(!d||!d.layoutStyle){try{var c=JSON.parse(localStorage.getItem("masjidCfg"));if(c&&c.settings)d=c.settings;}catch(e){}}if(d){var ok={current:1,luxury:1,modern:1,premium:1};var layout=ok[d.layoutStyle]?d.layoutStyle:"current";var theme=/^[a-z-]+$/.test(d.theme||"")?d.theme:"haramain";var orient=/^[a-z-]+$/.test(d.orientation||"")?d.orientation:"auto";window.__earlyDesign={layoutStyle:layout,theme:theme,orientation:orient};var bg={modern:"#063d28",luxury:"#071a3a",premium:"#000000",current:"#06182e"};document.documentElement.style.background=bg[layout];}}catch(e){}setTimeout(function(){document.documentElement.classList.add("design-ready");},3000);})();</script>
 </head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
+<div id="weatherFx" aria-hidden="true"></div>
 <header>
- <div><h1 id="masjidName">Shin-Anjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
- <div style="display:flex;align-items:center;gap:2vmin"><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
+ <div><h1 id="masjidName">ShinAnjo Masjid</h1><div class="loc" id="location">Anjo, Aichi</div></div>
+ <div style="display:flex;align-items:center;gap:2vmin"><div id="weather" title="Weather"><span class="wicon">🌙</span><span class="wtemp">--°C</span><span class="wlabel">Weather</span></div><svg id="analog" viewBox="0 0 100 100" style="width:15vmin;height:15vmin;filter:drop-shadow(0 .6vmin 1vmin rgba(0,0,0,.6))"><circle cx="50" cy="50" r="47" fill="#fdf6e3" stroke="#d4a437" stroke-width="4"/><g id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#111" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#d4a437"/></svg><div><div id="clock">--:--:--</div><div id="dates"></div></div></div>
 </header>
 <main>
  <section id="left">
@@ -776,6 +829,49 @@ var DEFAULTS=null, cfg=null, slideIdx=0, newsIdx=0, langIdx=0, awwalTimer=null, 
 var PRAYERS=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]];
 var LANGS=[["en","EN"],["jp","日本語"],["id","ID"]];
 function $(id){return document.getElementById(id);}
+function displayName(n){return String(n||"ShinAnjo Masjid").replace(/Shin[-\s]?Anjo/gi,"ShinAnjo");}
+var _wxNext=0,_wxKey="";
+function wxInfo(code,isDay){
+  var h=new Date().getHours()+new Date().getMinutes()/60;
+  var evening=isDay&&h>=15.5;
+  if(code===0)return{icon:isDay?(evening?"🌇":"☀️"):"🌙",label:"Clear",fx:isDay?(evening?"wx-evening":"wx-day"):"wx-night"};
+  if(code===1)return{icon:isDay?(evening?"🌇":"🌤️"):"🌙",label:"Mostly clear",fx:isDay?(evening?"wx-evening":"wx-day"):"wx-night"};
+  if(code===2)return{icon:isDay?"⛅":"☁️",label:"Partly cloudy",fx:evening?"wx-evening":(isDay?"wx-day":"wx-night")};
+  if(code===3)return{icon:"☁️",label:"Cloudy",fx:evening?"wx-evening":"wx-cloud"};
+  if(code===45||code===48)return{icon:"🌫️",label:"Fog",fx:"wx-cloud"};
+  if(code>=51&&code<=57)return{icon:"🌦️",label:"Drizzle",fx:"wx-rain"};
+  if(code>=61&&code<=67)return{icon:"🌧️",label:"Rain",fx:"wx-rain"};
+  if(code>=71&&code<=77)return{icon:"❄️",label:"Snow",fx:"wx-snow"};
+  if(code>=80&&code<=82)return{icon:"🌦️",label:"Showers",fx:"wx-rain"};
+  if(code===85||code===86)return{icon:"🌨️",label:"Snow",fx:"wx-snow"};
+  if(code>=95)return{icon:"⛈️",label:"Thunder",fx:"wx-rain"};
+  return{icon:isDay?"🌤️":"🌙",label:"Weather",fx:isDay?"wx-day":"wx-night"};
+}
+function applyWeather(w){
+  var el=$("weather");if(!el)return;
+  var info=wxInfo(w&&w.code!=null?w.code:-1,w?w.isDay:(new Date().getHours()>=6&&new Date().getHours()<18));
+  el.innerHTML='<span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>';
+  document.body.classList.remove("wx-day","wx-evening","wx-night","wx-cloud","wx-rain","wx-snow");
+  document.body.classList.add(info.fx);
+}
+function maybeLoadWeather(){
+  if(!cfg||Date.now()<_wxNext)return;
+  var lat=(cfg.lat!=null?cfg.lat:34.9595),lng=(cfg.lng!=null?cfg.lng:137.096);
+  var key=lat.toFixed(3)+","+lng.toFixed(3),cached=null;
+  try{cached=JSON.parse(localStorage.getItem("masjidWeather"));}catch(e){}
+  if(cached&&cached.key===key){applyWeather(cached);if(Date.now()-cached.at<30*60*1000){_wxNext=cached.at+30*60*1000;return;}}
+  else if(_wxKey!==key){applyWeather(null);}
+  _wxKey=key;_wxNext=Date.now()+10*60*1000;
+  if(!window.fetch)return;
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lng)+"&current=temperature_2m,weather_code,is_day&timezone=auto";
+  var opts={};try{var ctl=new AbortController();opts.signal=ctl.signal;setTimeout(function(){ctl.abort();},8000);}catch(e){}
+  fetch(url,opts).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
+    var c=j&&j.current;if(!c)throw new Error("no current");
+    var w={temp:c.temperature_2m,code:c.weather_code,isDay:!!c.is_day,at:Date.now(),key:key};
+    try{localStorage.setItem("masjidWeather",JSON.stringify(w));}catch(e){}
+    _wxNext=Date.now()+30*60*1000;applyWeather(w);
+  }).catch(function(){/* offline: keep cached weather/effect */});
+}
 function todayTimes(){
   var now=new Date();
   var calc=PrayerCalc.compute(now,cfg.lat,cfg.lng,9,cfg.fajrAngle,cfg.ishaAngle,cfg.asrFactor);
@@ -801,7 +897,7 @@ function nextIqamah(t){
   return{key:"fajr",at:iq+24,azanAt:az+24,tomorrow:true};
 }
 
-function applyDesign(){if(!cfg)return;var st=cfg.settings||{};document.documentElement.classList.add("design-ready");try{localStorage.setItem("masjidDesign",JSON.stringify({layoutStyle:st.layoutStyle||"current",theme:st.theme||"haramain",orientation:st.orientation||"auto"}));}catch(e){}document.body.className="style-"+(st.layoutStyle||"current")+" theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"")+(window._iqamahFocus?" iqamah-focus":"");
+function applyDesign(){if(!cfg)return;var st=cfg.settings||{};document.documentElement.classList.add("design-ready");try{localStorage.setItem("masjidDesign",JSON.stringify({layoutStyle:st.layoutStyle||"current",theme:st.theme||"haramain",orientation:st.orientation||"auto"}));}catch(e){}var _wx=(document.body.className.match(/wx-[a-z]+/)||[""])[0];document.body.className="style-"+(st.layoutStyle||"current")+" theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"")+(window._iqamahFocus?" iqamah-focus":"")+(_wx?" "+_wx:"");
  var ct=st.clockType||"both";$("analog").style.display=(ct==="digital")?"none":"block";
  $("clock").style.display=(ct==="analog")?"none":"block";
  if(!$("ticks").innerHTML){var t="";for(var i=0;i<12;i++){var a=i*Math.PI/6,x1=50+40*Math.sin(a),y1=50-40*Math.cos(a),x2=50+45*Math.sin(a),y2=50-45*Math.cos(a);
@@ -817,7 +913,7 @@ function render(){applyDesign();drawAnalog();
   if(now.getDay()===5&&cfg.jumuah&&cfg.jumuah.jamaats)cfg.jumuah.jamaats.forEach(function(g){if(g.iqamah)_focusTimes.push({azan:g.azan?PrayerCalc.parseHM(g.azan):0,iqamah:PrayerCalc.parseHM(g.iqamah)});});
   window._iqamahFocus=_focusTimes.some(function(w){return _curH>=Math.max(w.azan,w.iqamah-10/60)&&_curH<w.iqamah;});
   document.body.classList.toggle("iqamah-focus",!!window._iqamahFocus);
-  $("masjidName").textContent=cfg.masjidName; $("location").textContent=cfg.location;
+  $("masjidName").textContent=displayName(cfg.masjidName); document.title=displayName(cfg.masjidName)+" — Prayer Display"; $("location").textContent=cfg.location; maybeLoadWeather();
   $("clock").textContent=now.toLocaleTimeString("en-GB",{hour12:true});
   var hijri=""; try{var hd=new Date(now.getTime()+((cfg.settings&&cfg.settings.hijriAdjust)||0)*86400000);hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(hd);}catch(e){}
   $("dates").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hijri?"  •  "+hijri:"");
