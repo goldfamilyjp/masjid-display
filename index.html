@@ -1538,20 +1538,122 @@ function loadConfig(){
   var m=new URLSearchParams(location.search).get("m")||(location.pathname.replace(/^\//,"").split("/")[0]||null);if(m==="index.html"||m==="admin.html")m=null;var url=((m&&m!=="shinanjo")?"configs/"+m+".json":"config.json")+"?t="+Date.now();
   fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("config "+r.status);return r.json();}).then(function(c){
     if(!c||typeof c!=="object")throw new Error("bad config");
-    if(cfg&&c.refreshAt&&c.refreshAt!==cfg.refreshAt){location.reload();return;} cfg=c; try{localStorage.setItem("masjidCfg",JSON.stringify(c));}catch(e){}
+    var _refreshRequested=!!(cfg&&c.refreshAt&&c.refreshAt!==cfg.refreshAt);
+    cfg=c; try{localStorage.setItem("masjidCfg",JSON.stringify(c));}catch(e){}
     render(); rotateSlide(); rotateNews();
+    if(_refreshRequested){/* Admin "Refresh TV": config already re-rendered in place above (fullscreen kept); also pick up genuinely new code if deployed. */ if(window.checkForNewCode)checkForNewCode(); if(window.goFull)goFull(false);}
   }).catch(function(){
     if(!cfg){try{cfg=JSON.parse(localStorage.getItem("masjidCfg"));}catch(e){}}
     if(cfg)render();else document.documentElement.classList.add("design-ready");
   });
 }
 
-function goFull(){var el=document.documentElement;
- if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
- if(screen.orientation&&screen.orientation.unlock)try{screen.orientation.unlock();}catch(e){} if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});}
-document.addEventListener("click",goFull);
-document.addEventListener("touchend",goFull);
+/* masjid-display-build:2026-12-23-auto-fullscreen-v1 */
+/* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
+   enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
+   Normal browsers reject fullscreen without a user gesture: failures are caught silently,
+   attempts are throttled, and the first tap/key then enters. Installed PWA / kiosk /
+   TV browsers that allow it open fullscreen with no tap. No visible UI added. */
+var _fsLastTry=0,_fsReenterTimer=null,_wakeLock=null;
+function requestWakeLock(){
+  if(!navigator.wakeLock||document.visibilityState!=="visible")return;
+  if(_wakeLock&&!_wakeLock.released)return;
+  try{navigator.wakeLock.request("screen").then(function(wl){_wakeLock=wl;
+    if(wl&&wl.addEventListener)wl.addEventListener("release",function(){_wakeLock=null;});
+  }).catch(function(){});}catch(e){}
+}
+function goFull(force){
+  requestWakeLock();
+  if(document.fullscreenElement||document.webkitFullscreenElement)return;
+  var now=Date.now();
+  if(!force&&now-_fsLastTry<1500)return; /* throttle auto attempts, no spam */
+  _fsLastTry=now;
+  var el=document.documentElement;
+  try{
+    var r=null;
+    if(el.requestFullscreen)r=el.requestFullscreen();
+    else if(el.webkitRequestFullscreen)r=el.webkitRequestFullscreen();
+    if(r&&r.catch)r.catch(function(){}); /* no-gesture rejection: silent */
+  }catch(e){}
+  if(screen.orientation&&screen.orientation.unlock)try{screen.orientation.unlock();}catch(e){}
+}
+window.goFull=goFull;
+/* Any interaction enters fullscreen (capture so nothing can swallow it first). */
+["pointerdown","click","touchend","keydown"].forEach(function(ev){
+  document.addEventListener(ev,function(){goFull(true);},true);
+});
+/* Automatic attempts: load, DOM ready, pageshow (incl. bfcache), focus, tab/TV visible again. */
+document.addEventListener("DOMContentLoaded",function(){goFull(false);});
+window.addEventListener("load",function(){goFull(false);});
+window.addEventListener("pageshow",function(){goFull(false);requestWakeLock();});
+window.addEventListener("focus",function(){goFull(false);requestWakeLock();});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"){goFull(false);requestWakeLock();}
+});
+/* If fullscreen is exited (Esc / remote back), one delayed re-enter attempt for kiosk use;
+   no tight loop: a single attempt after 5s, throttled, silently rejected without a gesture. */
+document.addEventListener("fullscreenchange",function(){
+  if(document.fullscreenElement){requestWakeLock();return;}
+  clearTimeout(_fsReenterTimer);
+  _fsReenterTimer=setTimeout(function(){goFull(false);},5000);
+});
+/* After a genuine new-code reload (see checkForNewCode), try again immediately. */
+try{
+  if(sessionStorage.getItem("masjidFsAfterReload")){
+    sessionStorage.removeItem("masjidFsAfterReload");
+    goFull(true);
+    setTimeout(function(){goFull(true);},600);
+  }
+}catch(e){}
+goFull(false); /* immediate attempt (kiosk/TV browsers may allow it) */
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+
+/* New-code detection so the soft refresh can still receive deployed updates:
+   fetch this page (no-store) and compare its build marker / ETag with the running one.
+   Only if genuinely different code is served do we hard-reload, once per new version
+   (sessionStorage guard prevents any reload loop if a cache keeps serving the old file),
+   and fullscreen is re-attempted immediately after that reload. */
+var _pageEtag=null,_codeCheckBusy=false;
+function checkForNewCode(){
+  if(_codeCheckBusy||!window.fetch)return;
+  _codeCheckBusy=true;
+  var url=location.pathname+(location.search||"");
+  url+=(url.indexOf("?")>=0?"&":"?")+"_v="+Date.now();
+  fetch(url,{cache:"no-store"}).then(function(r){
+    var etag=r.headers&&r.headers.get?r.headers.get("etag"):null;
+    return r.text().then(function(txt){return{etag:etag,txt:txt};});
+  }).then(function(res){
+    _codeCheckBusy=false;
+    var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
+    var servedBuild=m?m[1]:null;
+    var runningBuild="2026-12-23-auto-fullscreen-v1";
+    var newCode=false,versionKey=null;
+    if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
+    else if(res.etag){
+      if(_pageEtag&&res.etag!==_pageEtag){newCode=true;versionKey="etag:"+res.etag;}
+      _pageEtag=res.etag;
+    }
+    if(!newCode)return;
+    try{
+      if(sessionStorage.getItem("masjidCodeReloadedFor")===versionKey)return; /* already tried: no loop */
+      sessionStorage.setItem("masjidCodeReloadedFor",versionKey);
+      sessionStorage.setItem("masjidFsAfterReload","1");
+    }catch(e){}
+    location.reload();
+  }).catch(function(){_codeCheckBusy=false;});
+}
+window.checkForNewCode=checkForNewCode;
+/* Soft refresh: re-apply config + re-render in place every 30 minutes.
+   Fullscreen is never dropped by this timer; hard reload happens only for new code above. */
+function softRefresh(){
+  loadConfig();
+  if(cfg){render();rotateSlide();rotateNews();}
+  checkForNewCode();
+  goFull(false);
+  requestWakeLock();
+}
+window.softRefresh=softRefresh;
+setTimeout(checkForNewCode,15000); /* baseline ETag/marker soon after load */
 
 var HADITH={
 fri:[["Jumu'ah: take a bath, use miswak, wear your best clothes.","Bukhari 883"],["Read Surah Al-Kahf on Friday.","Hakim 3392"],["Send many blessings upon the Prophet on Friday.","Abu Dawud 1047"],["Come early to Jumu'ah; the angels record who arrives first.","Bukhari 929"]],
@@ -1599,7 +1701,7 @@ function hadithList(){
 function rotateHadith(){/* bottom boxes owned by rotateNews scheduler */}
 
 
-setTimeout(function(){location.reload();},1800000);
+setInterval(function(){softRefresh();},1800000); /* 30-min SOFT refresh: keeps fullscreen (was hard location.reload) */
 
 function tickAnalog(){var n=new Date(),ms=n.getMilliseconds(),sec=n.getSeconds()+ms/1000,min=n.getMinutes()+sec/60,hr=(n.getHours()%12)+min/60;
  var sh=document.getElementById("sh"),mh=document.getElementById("mh"),hh=document.getElementById("hh");
