@@ -1232,7 +1232,7 @@ body.style-modern td.time .ampm{font-size:.42em!important;font-weight:800!import
  body.style-modern tbody tr:nth-child(2) td:nth-child(3){font-size:4.9vw!important}
 }
 </style>
-<style>/* Ali 2026-12-23: current prayer row modern gold highlight */body[class] tr.next,body[class] tr.current{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 28%,rgba(255,255,255,0) 52%),linear-gradient(135deg,#f9ecb8,#e6c87a 35%,#c9a227 70%,#a67c1a)!important;border:3px solid #fff7ed!important;box-shadow:0 0 3.5vmin rgba(201,162,39,.7),inset 0 2px 0 rgba(255,255,255,.85)!important}body[class] tr.next td,body[class] tr.current td{background:transparent!important;color:#1c1917!important;font-weight:900!important;text-shadow:none!important}body[class] tr.next td:first-child,body[class] tr.current td:first-child{color:#78350f!important}</style><style>/* Ali 2026-12-23: Azan/Iqamah header readable white on navy */body[class] thead th,body[class] th{background:linear-gradient(180deg,#1e3a5f,#0a1f3d)!important;color:#ffffff!important;font-weight:900!important;letter-spacing:.14em!important;text-shadow:0 2px 4px rgba(0,0,0,.7)!important}</style></head>
+<style>/* Ali 2026-12-23: current prayer row modern gold highlight */body[class] tr.next,body[class] tr.current{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 28%,rgba(255,255,255,0) 52%),linear-gradient(135deg,#f9ecb8,#e6c87a 35%,#c9a227 70%,#a67c1a)!important;border:3px solid #fff7ed!important;box-shadow:0 0 3.5vmin rgba(201,162,39,.7),inset 0 2px 0 rgba(255,255,255,.85)!important}body[class] tr.next td,body[class] tr.current td{background:transparent!important;color:#1c1917!important;font-weight:900!important;text-shadow:none!important}body[class] tr.next td:first-child,body[class] tr.current td:first-child{color:#78350f!important}</style><style>/* Ali 2026-12-23: Azan/Iqamah header readable white on navy */body[class] thead th,body[class] th{background:linear-gradient(180deg,#1e3a5f,#0a1f3d)!important;color:#ffffff!important;font-weight:900!important;letter-spacing:.14em!important;text-shadow:0 2px 4px rgba(0,0,0,.7)!important}</style><style>/* Ali 2026-12-23: Azan/Iqamah labels pill background readable */body.style-modern tbody td:nth-child(2)::before,body.style-modern tbody td:nth-child(3)::before{display:inline-block!important;background:#0a1f3d!important;color:#ffffff!important;font-weight:900!important;padding:.25em .8em!important;border-radius:999px!important;letter-spacing:.08em!important;margin-bottom:.35em!important;box-shadow:0 2px 8px rgba(0,0,0,.45)!important}</style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
 <header>
@@ -1548,7 +1548,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2026-12-23-highlight-glossy-gold-header-v6 */
+/* masjid-display-build:2026-12-23-highlight-glossy-gold-labelpill-v7 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1626,7 +1626,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2026-12-23-highlight-glossy-gold-header-v6";
+    var runningBuild="2026-12-23-highlight-glossy-gold-labelpill-v7";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
