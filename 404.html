@@ -1548,7 +1548,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2026-12-23-highlight-glossy-gold-labelpill-fit-v10 */
+/* masjid-display-build:2026-12-23-highlight-glossy-gold-maghrib-plus1-v11 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1626,7 +1626,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2026-12-23-highlight-glossy-gold-labelpill-fit-v10";
+    var runningBuild="2026-12-23-highlight-glossy-gold-maghrib-plus1-v11";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1754,4 +1754,4 @@ setInterval(render,1000);
 setInterval(loadConfig,20000);
 setInterval(rotateSlide,20000);
 setInterval(rotateNews,1000);
-</script><div id="iqamahAlert" style="display:none;position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 35%,#14532d,#04101f 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;box-sizing:border-box"><div style="font-size:16vmin;line-height:1">🕌</div><div id="iqamahAlertEn" style="font-size:9vmin;font-weight:900;line-height:1.1;color:#ffe9a8"></div><div id="iqamahAlertJp" style="font-size:6vmin;font-weight:800;line-height:1.25"></div><div id="iqamahAlertId" style="font-size:6vmin;font-weight:800;line-height:1.25;color:#8ff5c8"></div></div><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">Please Silent Your Mobile</div><div style="font-size:5vmin;color:#ffe9a8">携帯電話をマナーモードにしてください<br>Mohon matikan suara ponsel</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style></body></html>
+</script><div id="iqamahAlert" style="display:none;position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 35%,#14532d,#04101f 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;box-sizing:border-box"><div style="font-size:16vmin;line-height:1">🕌</div><div id="iqamahAlertEn" style="font-size:9vmin;font-weight:900;line-height:1.1;color:#ffe9a8"></div><div id="iqamahAlertJp" style="font-size:6vmin;font-weight:800;line-height:1.25"></div><div id="iqamahAlertId" style="font-size:6vmin;font-weight:800;line-height:1.25;color:#8ff5c8"></div></div><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">Please Silent Your Mobile</div><div style="font-size:5vmin;color:#ffe9a8">携帯電話をマナーモードにしてください<br>Mohon matikan suara ponsel</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style><script>/* Ali 2026-12-23 match IslamicFinder Maghrib ceil +1min */(function(){if(window.PrayerCalc&&!PrayerCalc._magPlus){var o=PrayerCalc.compute;PrayerCalc.compute=function(){var r=o.apply(this,arguments);if(r&&r.maghrib!=null)r.maghrib+=1/60;return r};PrayerCalc._magPlus=1}})();</script></body></html>
