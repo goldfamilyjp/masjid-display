@@ -1232,7 +1232,7 @@ body.style-modern td.time .ampm{font-size:.42em!important;font-weight:800!import
  body.style-modern tbody tr:nth-child(2) td:nth-child(3){font-size:4.9vw!important}
 }
 </style>
-<style>/* Ali 2026-12-23: current prayer row modern gold highlight */body[class] tr.next,body[class] tr.current{background:linear-gradient(135deg,#fde68a,#f59e0b 55%,#d97706)!important;border:3px solid #fff7ed!important;box-shadow:0 0 3.5vmin rgba(245,158,11,.75),inset 0 2px 0 rgba(255,255,255,.85)!important}body[class] tr.next td,body[class] tr.current td{background:transparent!important;color:#1c1917!important;font-weight:900!important;text-shadow:none!important}body[class] tr.next td:first-child,body[class] tr.current td:first-child{color:#78350f!important}</style></head>
+<style>/* Ali 2026-12-23: current prayer row modern gold highlight */body[class] tr.next,body[class] tr.current{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 28%,rgba(255,255,255,0) 52%),linear-gradient(135deg,#f9ecb8,#e6c87a 35%,#c9a227 70%,#a67c1a)!important;border:3px solid #fff7ed!important;box-shadow:0 0 3.5vmin rgba(201,162,39,.7),inset 0 2px 0 rgba(255,255,255,.85)!important}body[class] tr.next td,body[class] tr.current td{background:transparent!important;color:#1c1917!important;font-weight:900!important;text-shadow:none!important}body[class] tr.next td:first-child,body[class] tr.current td:first-child{color:#78350f!important}</style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
 <header>
@@ -1548,7 +1548,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2026-12-23-highlight-gold-v3 */
+/* masjid-display-build:2026-12-23-highlight-glossy-gold-v5 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1626,7 +1626,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2026-12-23-highlight-gold-v3";
+    var runningBuild="2026-12-23-highlight-glossy-gold-v5";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
