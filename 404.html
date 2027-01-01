@@ -1275,6 +1275,13 @@ body.style-modern tr.next td.time::before,body.style-modern tr.current td.time::
  body.style-modern tr.next td:first-child,body.style-modern tr.current td:first-child{margin-top:2.6vh!important}
  #weather .wlabel{font-size:2.2vw!important}
 }
+</style><style id="emergency-in-nextbox-v17">/* Ali 2027-01-01 v17: emergency news only inside Next Iqamah box, 30s/30s toggle, hidden during countdown */
+#emergency{position:static!important;inset:auto!important;display:none;background:linear-gradient(160deg,rgba(220,38,38,.88),rgba(127,29,29,.82))!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:1.6vmin!important;box-shadow:0 1.2vh 2.6vh rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.45)!important;backdrop-filter:blur(6px) saturate(1.25)!important;-webkit-backdrop-filter:blur(6px) saturate(1.25)!important;text-align:center!important;padding:1.4vmin 1.8vmin!important;margin-top:.8vmin!important;box-sizing:border-box!important;max-width:100%!important;overflow:hidden!important;animation:emgFade .6s ease!important}
+@keyframes emgFade{from{opacity:0;transform:translateY(.8vmin)}to{opacity:1;transform:none}}
+#emergency .emgLabel{display:inline-block;background:rgba(255,255,255,.92);color:#991b1b;font-size:1.7vmin;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:.25vmin 1.4vmin;border-radius:999px;margin-bottom:.8vmin;box-shadow:0 .4vmin 1vmin rgba(0,0,0,.35)}
+#emergencyText{font-size:2.7vmin;font-weight:800;line-height:1.35;overflow-wrap:break-word;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+@media (orientation:portrait){#emergencyText{font-size:4.2vw}#emergency .emgLabel{font-size:2.6vw}}
+body.iqamah-focus #emergency{display:none!important}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1288,12 +1295,11 @@ body.style-modern tr.next td.time::before,body.style-modern tr.current td.time::
   <tbody id="rows"></tbody></table>
  </section>
  <section id="right">
-  <div class="card"><h2>Next Iqamah</h2><div id="nextName">—</div><div id="countdown">--:--:--</div></div>
+  <div class="card" id="nextCard"><h2 id="nextTitle">Next Iqamah</h2><div id="nextName">—</div><div id="countdown">--:--:--</div><div id="emergency"><div class="emgLabel">⚠ Emergency News</div><div id="emergencyText"></div></div></div>
   <div class="card"><h2 style="background:linear-gradient(180deg,#ffe9a8,#d4a437);color:#06182e;border-radius:1.2vmin;padding:.5vmin 1.6vmin;display:inline-block;box-shadow:0 .6vmin 1.4vmin rgba(0,0,0,.5)">🕌 Jumu'ah</h2><div id="jumuah"></div></div>
   <div class="card" id="slide"><h2 id="slideTitle"></h2><p id="slideBody"></p></div>
  </section>
 </main>
-<div id="emergency"></div>
 <div id="awwal"><h1>Awwal Waqt</h1><div style="font-size:3vmin;font-weight:800;color:#7dd3fc">NOW</div><div id="awwalClock"></div><div id="awwalDates"></div><table id="awwalTable"><tbody id="awwalRows"></tbody></table><div id="awwalSun"></div><div id="awwalHadith" style="font-size:4vmin;font-weight:800;color:#fff;text-align:center;max-width:92vw"></div><div id="awwalBarWrap"><div id="awwalBar"></div></div></div>
 <div id="cameraWrap"></div>
 <div id="hadithBar" style="flex:0 0 auto;overflow:hidden;white-space:nowrap;background:#0a2150;border-top:.5vmin solid #d4a437;padding:1vmin 0;font-size:3.6vmin;font-weight:800;color:#ffe9a8"></div><footer><span id="badge">EN</span><div id="ticker"></div></footer>
@@ -1481,9 +1487,14 @@ function render(){applyDesign();drawAnalog();
     return '<div class="jcard"><div class="jtitle">\uD83D\uDD4C Jumu\'ah \u2014 '+ord[i]+' Jamaat</div><div class="jtimes">'+rows+'</div></div>';}).join("");
   if($("sun"))$("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var em=(cfg.news||[]).filter(function(n){return n.emergency;});
-  if(em.length){$("emergency").style.display="block";
-    $("emergency").innerHTML=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).join(" / ");}).join("<br>");}
-  else $("emergency").style.display="none";
+  var _cdActive=((cur>=az&&cur<nxt.at)||window._iqamahFocus);
+  var _emPhase=(Math.floor(now.getTime()/30000)%2===1);
+  if(em.length&&!_cdActive&&_emPhase){
+    $("emergencyText").innerHTML=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).join(" / ");}).join("<br>");
+    $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
+  }else{
+    $("emergency").style.display="none";$("nextName").style.display="block";$("nextTitle").textContent="Next Iqamah";
+  }
   setupCamera();
 }
 function rotateSlide(){
@@ -1591,7 +1602,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-01-glass-kaaba-v16 */
+/* masjid-display-build:2027-01-01-emergency-in-nextbox-v17 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1669,7 +1680,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-01-glass-kaaba-v16";
+    var runningBuild="2027-01-01-emergency-in-nextbox-v17";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
