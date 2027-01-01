@@ -1600,7 +1600,14 @@ function rotateNews(){
     _bottomItemKey=phaseKey;
     var list=hadithList();
     _bottomHadith=list[hadithIdx%list.length];hadithIdx++;
-    var _nn=(cfg.news||[]).filter(function(n){return !n.emergency});_bottomNews=_nn.length?_nn[newsIdx%_nn.length]:null; /*v23 emergency only in Next box, not below*/
+    var _norm=function(x){return String(x||"").toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/g,"")};
+    var _emTexts=(cfg.news||[]).filter(function(n){return n.emergency}).reduce(function(a,n){return a.concat([n.en,n.jp,n.id].map(_norm).filter(Boolean))},[]);
+    var _emSilent=_emTexts.some(function(t){return /silent|mobile|phone|ponsel/.test(t)||t.indexOf("\u643a\u5e2f")>=0});
+    var _nn=(cfg.news||[]).filter(function(n){if(n.emergency)return false;var ts=[n.en,n.jp,n.id].map(_norm).filter(Boolean);
+      if(ts.some(function(t){return _emTexts.some(function(e){return t===e||t.indexOf(e)>=0||e.indexOf(t)>=0})}))return false;
+      if(_emSilent&&ts.some(function(t){return /silent|mobile|phone|ponsel/.test(t)||t.indexOf("\u643a\u5e2f")>=0}))return false;
+      return true});
+    _bottomNews=_nn.length?_nn[newsIdx%_nn.length]:null; /*v24 emergency NEVER below: flag + duplicate-text + silent-topic dedupe*/
     if(_bottomNews)newsIdx++;
   }
   var h=_bottomHadith;
@@ -1611,7 +1618,11 @@ function rotateNews(){
   if(_bottomNews){
     var lk=["en","jp","id"][sub];
     var text=/Jumu.ah Khutbah/.test(_bottomNews.en||"")?jumuahText(lk):(_bottomNews[lk]||_bottomNews.en||"");
-    tk.innerHTML="<span></span>";tk.firstChild.textContent=text;
+    if(/silent|mobile|phone|ponsel/i.test(text)||text.indexOf("\u643a\u5e2f")>=0){
+      var _esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
+      var _sign='<svg viewBox="0 0 100 100" style="height:1.5em;width:1.5em;vertical-align:-.35em;margin:0 .25em" aria-hidden="true"><rect x="34" y="14" width="32" height="72" rx="7" fill="#fff"/><rect x="40" y="24" width="20" height="44" fill="#0a2150"/><circle cx="50" cy="78" r="3.5" fill="#0a2150"/><circle cx="50" cy="50" r="44" fill="none" stroke="#ef4444" stroke-width="11"/><line x1="19" y1="81" x2="81" y2="19" stroke="#ef4444" stroke-width="11" stroke-linecap="round"/></svg>';
+      tk.innerHTML="<span>"+_sign+"\uD83D\uDCF5\uD83D\uDD15 "+_esc(text)+" \uD83D\uDD15\uD83D\uDCF5"+_sign+"</span>";
+    }else{tk.innerHTML="<span></span>";tk.firstChild.textContent=text;}
   }
 }
 function cameraOn(){return cfg&&cfg.camera&&cfg.camera.enabled&&cfg.camera.url;}
@@ -1644,7 +1655,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-emergency-no-lang-title-v23 */
+/* masjid-display-build:2027-01-02-emergency-dedupe-silent-sign-v24 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1722,7 +1733,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-emergency-no-lang-title-v23";
+    var runningBuild="2027-01-02-emergency-dedupe-silent-sign-v24";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1850,4 +1861,4 @@ setInterval(render,1000);
 setInterval(loadConfig,20000);
 setInterval(rotateSlide,20000);
 setInterval(rotateNews,1000);
-</script><div id="iqamahAlert" style="display:none;position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 35%,#14532d,#04101f 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;box-sizing:border-box"><div style="font-size:16vmin;line-height:1">🕌</div><div id="iqamahAlertEn" style="font-size:9vmin;font-weight:900;line-height:1.1;color:#ffe9a8"></div><div id="iqamahAlertJp" style="font-size:6vmin;font-weight:800;line-height:1.25"></div><div id="iqamahAlertId" style="font-size:6vmin;font-weight:800;line-height:1.25;color:#8ff5c8"></div></div><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">📵🔕 Please Silent Your Mobile 🔕📵</div><div style="font-size:5vmin;color:#ffe9a8">📵 携帯電話をマナーモードにしてください 🔕<br>📵 Mohon matikan suara ponsel 🔕</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style><script>/* Ali 2026-12-23 match IslamicFinder Maghrib ceil +1min */(function(){if(window.PrayerCalc&&!PrayerCalc._magPlus){var o=PrayerCalc.compute;PrayerCalc.compute=function(){var r=o.apply(this,arguments);if(r){if(r.dhuhr!=null)r.dhuhr+=2/60;if(r.maghrib!=null)r.maghrib+=1/60;if(r.isha!=null)r.isha+=1/60}return r};PrayerCalc._magPlus=1}})();</script></body></html>
+</script><div id="iqamahAlert" style="display:none;position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 35%,#14532d,#04101f 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;box-sizing:border-box"><div style="font-size:16vmin;line-height:1">🕌</div><div id="iqamahAlertEn" style="font-size:9vmin;font-weight:900;line-height:1.1;color:#ffe9a8"></div><div id="iqamahAlertJp" style="font-size:6vmin;font-weight:800;line-height:1.25"></div><div id="iqamahAlertId" style="font-size:6vmin;font-weight:800;line-height:1.25;color:#8ff5c8"></div></div><div id="silent" style="display:none;position:fixed;inset:0;z-index:95;padding:4vmin;box-sizing:border-box;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="animation:shake 1s infinite;line-height:0"><svg viewBox="0 0 100 100" style="height:26vmin;width:26vmin" role="img" aria-label="Mobile silent"><rect x="34" y="14" width="32" height="72" rx="7" fill="#fff"/><rect x="40" y="24" width="20" height="44" fill="#0a2150"/><circle cx="50" cy="78" r="3.5" fill="#0a2150"/><circle cx="50" cy="50" r="44" fill="none" stroke="#ef4444" stroke-width="10"/><line x1="19" y1="81" x2="81" y2="19" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/></svg><div style="font-size:10vmin;line-height:1.2">📵🔕</div></div><div style="font-size:8vmin;font-weight:900">📵🔕 Please Silent Your Mobile 🔕📵</div><div style="font-size:5vmin;color:#ffe9a8">📵 携帯電話をマナーモードにしてください 🔕<br>📵 Mohon matikan suara ponsel 🔕</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style><script>/* Ali 2026-12-23 match IslamicFinder Maghrib ceil +1min */(function(){if(window.PrayerCalc&&!PrayerCalc._magPlus){var o=PrayerCalc.compute;PrayerCalc.compute=function(){var r=o.apply(this,arguments);if(r){if(r.dhuhr!=null)r.dhuhr+=2/60;if(r.maghrib!=null)r.maghrib+=1/60;if(r.isha!=null)r.isha+=1/60}return r};PrayerCalc._magPlus=1}})();</script></body></html>
