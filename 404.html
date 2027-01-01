@@ -1253,6 +1253,28 @@ body.wx-cloud,body.wx-rain,body.wx-snow{background:linear-gradient(100deg,rgba(8
 body.wx-day #weatherFx{background:radial-gradient(circle at 88% 3%,rgba(255,236,170,.55),rgba(255,214,90,.16) 20%,transparent 42%),linear-gradient(180deg,rgba(186,230,253,.16),transparent 50%)!important}
 body.wx-evening #weatherFx{background:radial-gradient(circle at 86% 16%,rgba(255,190,110,.50),rgba(251,113,133,.16) 34%,transparent 58%)!important}
 body.wx-night #weatherFx{background:radial-gradient(circle at 89% 6%,rgba(240,246,255,.42),rgba(191,219,254,.12) 12%,transparent 26%),radial-gradient(rgba(255,255,255,.8) 1px,transparent 1.6px),radial-gradient(rgba(255,233,168,.55) 1px,transparent 1.5px)!important;background-size:auto,190px 190px,290px 290px!important;background-position:0 0,22px 30px,110px 80px!important}
+</style><style id="glass-kaaba-v16">/* Ali 2027-01-01 v16: clearer Kaaba, glass cards, NOW/Isha no overlap, weather inside, no stars */
+body{background:linear-gradient(100deg,rgba(2,18,32,.58) 0%,rgba(2,32,42,.40) 48%,rgba(2,18,32,.30) 100%),url('kaaba.jpg') center 32%/cover no-repeat!important}
+body.wx-day{background:linear-gradient(100deg,rgba(2,42,38,.52),rgba(3,74,62,.36) 48%,rgba(8,80,70,.26)),radial-gradient(80vmax 50vmax at 86% -8%,rgba(255,224,130,.30),transparent 52%),url('kaaba.jpg') center 30%/cover no-repeat!important}
+body.wx-evening{background:linear-gradient(100deg,rgba(24,10,38,.58),rgba(74,24,52,.42) 50%,rgba(120,48,28,.30)),radial-gradient(75vmax 48vmax at 84% 8%,rgba(255,166,88,.36),transparent 60%),url('kaaba.jpg') center 34%/cover no-repeat!important}
+body.wx-night{background:linear-gradient(100deg,rgba(1,10,28,.62),rgba(3,24,52,.46) 50%,rgba(1,12,30,.34)),radial-gradient(70vmax 45vmax at 86% -6%,rgba(190,210,255,.18),transparent 52%),url('kaaba.jpg') center 34%/cover no-repeat!important}
+body.wx-cloud,body.wx-rain,body.wx-snow{background:linear-gradient(100deg,rgba(8,24,38,.58),rgba(20,44,60,.42) 55%,rgba(8,24,38,.32)),url('kaaba.jpg') center 32%/cover no-repeat!important}
+body.wx-night #weatherFx{background:radial-gradient(circle at 89% 6%,rgba(240,246,255,.34),rgba(191,219,254,.10) 12%,transparent 26%)!important;background-size:auto!important}
+body.style-modern tbody tr,body.style-modern #right>.card,body.style-modern .card{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(10,35,50,.34) 55%,rgba(5,20,35,.42))!important;border:1.5px solid rgba(255,255,255,.42)!important;backdrop-filter:blur(6px) saturate(1.25)!important;-webkit-backdrop-filter:blur(6px) saturate(1.25)!important;box-shadow:0 1.6vh 3.2vh rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.45)!important}
+body.style-modern table{background:transparent!important}
+body[class] tr.next,body[class] tr.current{background:linear-gradient(160deg,rgba(255,248,220,.88),rgba(230,200,122,.82) 45%,rgba(201,162,39,.86))!important;backdrop-filter:blur(6px)!important}
+body.style-modern tr.next::before,body.style-modern tr.current::before{top:.35vh!important;font-size:1.3vmin!important;padding:.12vh .9vw!important;line-height:1.25!important;z-index:6!important}
+body.style-modern tr.next td:first-child,body.style-modern tr.current td:first-child{margin-top:2.4vh!important}
+body.style-modern tr.next td.time::before,body.style-modern tr.current td.time::before{font-size:.26em!important;line-height:1.2!important;padding:.02em .45em!important;margin:0 auto .08em auto!important}
+#weather{overflow:hidden!important;box-sizing:border-box!important;max-width:96vw!important}
+#weather .wrow{flex-wrap:wrap!important;white-space:normal!important;max-width:100%!important;row-gap:.2vmin!important}
+#weather .wlabel{white-space:normal!important;text-align:center!important;font-size:1.45vmin!important;line-height:1.15!important;letter-spacing:.03em!important;max-width:100%!important;overflow-wrap:break-word!important}
+#weather .wloc{white-space:normal!important;text-align:center!important}
+@media (orientation:portrait){
+ body.style-modern tr.next::before,body.style-modern tr.current::before{font-size:2.2vw!important;top:.35vh!important}
+ body.style-modern tr.next td:first-child,body.style-modern tr.current td:first-child{margin-top:2.6vh!important}
+ #weather .wlabel{font-size:2.2vw!important}
+}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1569,7 +1591,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-01-day-night-bg-v15 */
+/* masjid-display-build:2027-01-01-glass-kaaba-v16 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1647,7 +1669,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-01-day-night-bg-v15";
+    var runningBuild="2027-01-01-glass-kaaba-v16";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
