@@ -89,9 +89,15 @@
       "jp": "新安城マスジドへようこそ",
       "id": "Selamat datang di Masjid Shin-Anjo",
       "emergency": false
+    },
+    {
+      "en": "Parking Request: Please park properly in the masjid parking. If it is full, please use a nearby coin parking. Strictly do not park on the road or anywhere else. If you are unsure where to park, please ask the masjid staff. We regularly receive complaints about parking, so please park correctly. Thank you for your cooperation.",
+      "jp": "駐車のお願い：モスクの駐車場に正しく駐車してください。満車の場合は、近くのコインパーキングをご利用ください。道路やその他の場所への駐車は絶対にしないでください。駐車場所が分からない場合は、モスクの担当者にお声がけください。駐車に関する苦情がよくありますので、正しい駐車にご協力お願いいたします。",
+      "id": "Permintaan Parkir: Silakan parkir dengan benar di area parkir masjid. Jika penuh, silakan gunakan coin parking terdekat. Dilarang keras parkir di jalan atau di tempat lain. Jika bingung, silakan tanya pengurus masjid. Kami sering menerima keluhan soal parkir, mohon parkir dengan tertib. Terima kasih atas kerja samanya.",
+      "emergency": true
     }
   ],
-  "refreshAt": 1798812808429,
+  "refreshAt": 1798816865604,
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
@@ -125,5 +131,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2027-01-01T14:13:28.941Z"
+  "updatedAt": "2027-01-01T15:21:06.685Z"
 }
