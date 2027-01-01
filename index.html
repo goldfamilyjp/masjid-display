@@ -1288,6 +1288,13 @@ body.iqamah-focus #emergency{display:none!important}
 #emergency .emgLabel{font-size:1.25vmin!important;padding:.15vmin 1vmin!important;margin-bottom:.45vmin!important;max-width:100%!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #emergencyText{font-size:2vmin;font-weight:800;line-height:1.28!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;overflow:hidden!important;max-width:100%!important;box-sizing:border-box!important}
 @media (orientation:portrait){#emergency{max-height:72%!important;padding:.6vh 2vw!important}#emergencyText{font-size:3.2vw}#emergency .emgLabel{font-size:2vw!important}}
+<style id="emergency-marquee-v19">/* Ali 2027-01-01 v19: long emergency scrolls bottom-to-top inside Next box; fits=static */
+#emgView{overflow:hidden!important;max-width:100%!important;box-sizing:border-box!important;position:relative!important}
+#emgTrack{will-change:transform}
+#emergencyText{overflow:visible!important}
+.emgCopy{padding-bottom:2.2vmin}
+@keyframes emgScroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(var(--emgDist,0px))}}
+#emgTrack.scrolling{animation:emgScroll var(--emgDur,18s) linear infinite}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1301,7 +1308,7 @@ body.iqamah-focus #emergency{display:none!important}
   <tbody id="rows"></tbody></table>
  </section>
  <section id="right">
-  <div class="card" id="nextCard"><h2 id="nextTitle">Next Iqamah</h2><div id="nextName">—</div><div id="countdown">--:--:--</div><div id="emergency"><div class="emgLabel">⚠ Emergency News</div><div id="emergencyText"></div></div></div>
+  <div class="card" id="nextCard"><h2 id="nextTitle">Next Iqamah</h2><div id="nextName">—</div><div id="countdown">--:--:--</div><div id="emergency"><div class="emgLabel">⚠ Emergency News</div><div id="emgView"><div id="emgTrack"><div id="emergencyText"></div></div></div></div></div>
   <div class="card"><h2 style="background:linear-gradient(180deg,#ffe9a8,#d4a437);color:#06182e;border-radius:1.2vmin;padding:.5vmin 1.6vmin;display:inline-block;box-shadow:0 .6vmin 1.4vmin rgba(0,0,0,.5)">🕌 Jumu'ah</h2><div id="jumuah"></div></div>
   <div class="card" id="slide"><h2 id="slideTitle"></h2><p id="slideBody"></p></div>
  </section>
@@ -1496,8 +1503,27 @@ function render(){applyDesign();drawAnalog();
   var _cdActive=((cur>=az&&cur<nxt.at)||window._iqamahFocus);
   var _emPhase=(Math.floor(now.getTime()/30000)%2===1);
   if(em.length&&!_cdActive&&_emPhase){
-    $("emergencyText").innerHTML=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).join(" / ");}).join("<br>");
-    $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";(function(){var et=$("emergencyText"),emg=$("emergency"),nc=$("nextCard");var fs=(window.innerHeight>window.innerWidth)?3.4:2.4;var unit=(window.innerHeight>window.innerWidth)?"vw":"vmin";et.style.fontSize=fs+unit;var maxH=Math.max(40,nc.clientHeight-$("nextTitle").offsetHeight-24);while(fs>1.0&&(emg.offsetHeight>maxH||et.scrollWidth>et.clientWidth+2)){fs-=0.12;et.style.fontSize=fs+unit;}})();
+    $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
+    (function(){var txt=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).join(" / ");}).join("<br>");
+      var et=$("emergencyText"),emg=$("emergency"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack");
+      var portrait=window.innerHeight>window.innerWidth;
+      et.style.fontSize=portrait?"3.4vw":"2.2vmin";
+      var label=emg.querySelector(".emgLabel");
+      var avail=Math.max(36,nc.clientHeight-$("nextTitle").offsetHeight-(label?label.offsetHeight:0)-34);
+      var key=txt+"|"+nc.clientWidth+"x"+avail+"|"+portrait;
+      if(window._emgKey===key)return; window._emgKey=key;
+      track.classList.remove("scrolling");track.style.transform="none";
+      et.innerHTML=txt; view.style.height="auto";
+      var textH=et.offsetHeight;
+      if(textH<=avail){view.style.height=textH+"px";return;}
+      view.style.height=avail+"px";
+      et.innerHTML='<div class="emgCopy">'+txt+'</div><div class="emgCopy" aria-hidden="true">'+txt+'</div>';
+      var copy=et.querySelector(".emgCopy"),dist=copy.offsetHeight;
+      var dur=Math.max(9,Math.min(24,dist/42));
+      track.style.setProperty("--emgDist",(-dist)+"px");
+      track.style.setProperty("--emgDur",dur+"s");
+      void track.offsetWidth; track.classList.add("scrolling");
+    })();
   }else{
     $("emergency").style.display="none";$("nextName").style.display="block";$("nextTitle").textContent="Next Iqamah";
   }
@@ -1608,7 +1634,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-01-emergency-fit-v18 */
+/* masjid-display-build:2027-01-01-emergency-marquee-v19 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1686,7 +1712,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-01-emergency-fit-v18";
+    var runningBuild="2027-01-01-emergency-marquee-v19";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
