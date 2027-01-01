@@ -1293,8 +1293,9 @@ body.iqamah-focus #emergency{display:none!important}
 #emgTrack{will-change:transform}
 #emergencyText{overflow:visible!important}
 .emgCopy{padding-bottom:2.2vmin}
-@keyframes emgScroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(var(--emgDist,0px))}}
+@keyframes emgScroll{from{transform:translateY(0)}to{transform:translateY(var(--emgDist,0px))}}
 #emgTrack.scrolling{animation:emgScroll var(--emgDur,18s) linear infinite}
+.emgPara{margin:0 0 1.6vmin!important;padding:0!important}.emgPara:last-child{margin-bottom:0!important}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1504,7 +1505,7 @@ function render(){applyDesign();drawAnalog();
   var _emCycle=(now.getTime()/1000)%110; var _emPhase=(_emCycle<90); /* v20 Ali: emergency 90s, then Next Iqamah 20s, repeat */
   if(em.length&&!_cdActive&&_emPhase){
     $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
-    (function(){var txt=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).join(" / ");}).join("<br>");
+    (function(){var esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};var txt=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("");}).join("");
       var et=$("emergencyText"),emg=$("emergency"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack");
       var portrait=window.innerHeight>window.innerWidth;
       et.style.fontSize=portrait?"3.4vw":"2.2vmin";
@@ -1519,7 +1520,7 @@ function render(){applyDesign();drawAnalog();
       view.style.height=avail+"px";
       et.innerHTML='<div class="emgCopy">'+txt+'</div><div class="emgCopy" aria-hidden="true">'+txt+'</div>';
       var copy=et.querySelector(".emgCopy"),dist=copy.offsetHeight;
-      var dur=Math.max(9,Math.min(80,dist/42)); /* v20 marquee completes within 90s emergency phase */
+      var dur=Math.min(85,dist/42); /* v21 smooth constant-speed linear marquee, no pauses */
       track.style.setProperty("--emgDist",(-dist)+"px");
       track.style.setProperty("--emgDur",dur+"s");
       void track.offsetWidth; track.classList.add("scrolling");
@@ -1634,7 +1635,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-01-emergency-90-20-v20 */
+/* masjid-display-build:2027-01-01-emergency-smooth-marquee-v21 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1712,7 +1713,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-01-emergency-90-20-v20";
+    var runningBuild="2027-01-01-emergency-smooth-marquee-v21";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
