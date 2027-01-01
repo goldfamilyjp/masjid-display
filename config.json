@@ -67,12 +67,12 @@
   "masjidName": "Shin-Anjo Masjid",
   "news": [
     {
-      "en": "🏗️  New  Masjid  Construction:  Please  donate  generously  for  the  new  masjid.  May  Allah  reward  you.",
-      "jp": "🏗️ 新モスク建設へのご寄付をお願いします。アッラーの報いがありますように。",
-      "id": "🏗️  Donasi  Pembangunan  Masjid  Baru:  Mohon  donasi  dengan  ikhlas.  Semoga  Allah  membalas  kebaikan  Anda.",
-      "bn": "🏗️  নতুন  মসজিদ  নির্মাণে  দান করুন।  আল্লাহ  উত্তম  প্রতিদান দিন।",
-      "ta": "🏗️  புதிய  மஸ்ஜித்  கட்டுமானத்திற்கு நன்கொடை வழங்கவும்.  அல்லாஹ் நற்கூலி  வழங்குவானாக.",
-      "ur": "🏗️  نئی  مسجد  کی  تعمیر  کے  لیے عطیہ  دیں۔  اللہ  آپ  کو  بہترین اجر  دے۔",
+      "en": "🕌 Masjid Reform Work is ongoing. Whoever builds a masjid, Allah builds a house for him in Paradise. Take this opportunity — please cooperate and donate.",
+      "jp": "🕌 モスク改修工事中です。モスクを建てる者には、アッラーが楽園に家を建ててくださいます。この機会にご協力・ご寄付をお願いします。",
+      "id": "🕌 Renovasi masjid sedang berlangsung. Siapa membangun masjid, Allah bangunkan rumah baginya di Surga. Ambil kesempatan ini — mohon kerja sama dan donasi Anda.",
+      "bn": "🕌 মসজিদ সংস্কার কাজ চলছে। যে ব্যক্তি মসজিদ নির্মাণ করে, আল্লাহ জান্নাতে তার জন্য ঘর নির্মাণ করেন। এই সুযোগ নিন — সহযোগিতা করুন ও দান করুন।",
+      "ta": "🕌 மஸ்ஜித் புனரமைப்பு நடைபெறுகிறது. மஸ்ஜிதைக் கட்டுபவருக்கு அல்லாஹ் சொர்க்கத்தில் வீடு கட்டுகிறான். இந்த வாய்ப்பைப் பயன்படுத்துங்கள் — ஒத்துழைத்து நன்கொடை வழங்கவும்.",
+      "ur": "🕌 مسجد کی مرمت کا کام جاری ہے۔ جو مسجد بناتا ہے، اللہ جنت میں اس کے لیے گھر بناتا ہے۔ اس موقع سے فائدہ اٹھائیں — تعاون کریں اور عطیہ دیں۔",
       "emergency": true
     },
     {
@@ -112,7 +112,7 @@
       "emergency": true
     }
   ],
-  "refreshAt": 1798818151882,
+  "refreshAt": 1798818931632,
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
@@ -146,5 +146,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2027-01-01T15:42:32.397Z"
+  "updatedAt": "2027-01-01T15:55:32.332Z"
 }
