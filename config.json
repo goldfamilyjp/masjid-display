@@ -67,12 +67,12 @@
   "masjidName": "Shin-Anjo Masjid",
   "news": [
     {
-      "en": "🏗️ New Masjid Construction: Donations welcome — Zakat (Shinsei Bank, Futsu 5170826) / Sadaqah (Shinsei Bank, Futsu 5170839), Gold Family Kabushiki. Thank you!",
-      "jp": "🏗️ 新モスク建設の寄付をお願いします。ザカート：新生銀行普通5170826／サダカ：新生銀行普通5170839（ゴールドファミリー株式会社）。ありがとうございます。",
-      "id": "🏗️ Donasi Pembangunan Masjid Baru: Zakat (Shinsei Bank, Futsu 5170826) / Sedekah (Shinsei Bank, Futsu 5170839), Gold Family Kabushiki. Terima kasih.",
-      "bn": "🏗️ নতুন মসজিদ নির্মাণে দান করুন: যাকাত (Shinsei Bank, Futsu 5170826) / সাদাকা (Shinsei Bank, Futsu 5170839), Gold Family Kabushiki। ধন্যবাদ।",
-      "ta": "🏗️ புதிய மஸ்ஜித் கட்டுமான நன்கொடை: ஸகாத் (Shinsei Bank, Futsu 5170826) / சதகா (Shinsei Bank, Futsu 5170839), Gold Family Kabushiki. நன்றி.",
-      "ur": "🏗️ نئی مسجد کی تعمیر کے لیے عطیہ: زکاۃ (Shinsei Bank, Futsu 5170826) / صدقہ (Shinsei Bank, Futsu 5170839)، Gold Family Kabushiki۔ شکریہ۔",
+      "en": "🏗️  New  Masjid  Construction:  Please  donate  generously  for  the  new  masjid.  May  Allah  reward  you.",
+      "jp": "🏗️ 新モスク建設へのご寄付をお願いします。アッラーの報いがありますように。",
+      "id": "🏗️  Donasi  Pembangunan  Masjid  Baru:  Mohon  donasi  dengan  ikhlas.  Semoga  Allah  membalas  kebaikan  Anda.",
+      "bn": "🏗️  নতুন  মসজিদ  নির্মাণে  দান করুন।  আল্লাহ  উত্তম  প্রতিদান দিন।",
+      "ta": "🏗️  புதிய  மஸ்ஜித்  கட்டுமானத்திற்கு நன்கொடை வழங்கவும்.  அல்லாஹ் நற்கூலி  வழங்குவானாக.",
+      "ur": "🏗️  نئی  مسجد  کی  تعمیر  کے  لیے عطیہ  دیں۔  اللہ  آپ  کو  بہترین اجر  دے۔",
       "emergency": true
     },
     {
@@ -112,7 +112,7 @@
       "emergency": true
     }
   ],
-  "refreshAt": 1798817657104,
+  "refreshAt": 1798818120065,
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
@@ -146,5 +146,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2027-01-01T15:34:18.029Z"
+  "updatedAt": "2027-01-01T15:42:01.175Z"
 }
