@@ -1302,6 +1302,13 @@ body.iqamah-focus #emergency{display:none!important}
 @keyframes emgSlideIn{from{opacity:0;transform:translateX(4vmin)}to{opacity:1;transform:none}}
 .emgLang{display:none!important}.emgRtl{direction:rtl!important;text-align:center!important;line-height:1.65!important}
 @media (orientation:portrait){.emgLang{font-size:2vw}}
+<style id="emergency-autofit-v30">/* Ali 2027-01-02 v30: emergency text auto-fits box, all 6 languages */
+#emergency{max-height:calc(100% - 4.5vmin)!important}
+#emgView{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important}
+#emgView.emgScrolling{align-items:flex-start!important}
+#emgTrack{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#emergencyText{width:100%!important;max-width:100%!important;text-align:center!important;overflow-wrap:anywhere!important;word-break:break-word!important;box-sizing:border-box!important}
+.emgSlide{width:100%!important;max-width:100%!important;box-sizing:border-box!important;text-align:center!important}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1524,22 +1531,30 @@ function render(){applyDesign();drawAnalog();
   if(em.length&&!_cdActive&&_emSeg&&_emSeg.type==="em"){
     $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
     (function(){var esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
-      var et=$("emergencyText"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack");
+      var et=$("emergencyText"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack"),emg=$("emergency");
       var portrait=window.innerHeight>window.innerWidth;
-      var avail=Math.max(36,nc.clientHeight-$("nextTitle").offsetHeight-34);
-      var key=_emSeg.item+"|"+_emSeg.lang+"|"+_emSeg.txt+"|"+nc.clientWidth+"x"+avail+"|"+portrait;
+      /* v30 auto-fit: real available space inside Next box (title + emergency padding/margin removed) */
+      var cs=getComputedStyle(emg),ncs=getComputedStyle(nc);
+      var padY=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
+      var padX=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
+      var avail=Math.max(36,nc.clientHeight-(parseFloat(ncs.paddingTop)||0)-(parseFloat(ncs.paddingBottom)||0)-$("nextTitle").offsetHeight-padY-14);
+      var availW=Math.max(60,nc.clientWidth-(parseFloat(ncs.paddingLeft)||0)-(parseFloat(ncs.paddingRight)||0)-padX-4);
+      var key=_emSeg.item+"|"+_emSeg.lang+"|"+_emSeg.txt+"|"+availW+"x"+avail+"|"+portrait;
       if(window._emgKey===key)return; window._emgKey=key;
-      track.classList.remove("scrolling");track.style.transform="none";
-      et.style.fontSize=portrait?"3.4vw":"2.2vmin";
+      track.classList.remove("scrolling");track.style.transform="none";view.classList.remove("emgScrolling");
+      et.style.lineHeight=_emSeg.lang==="ur"?"1.65":((_emSeg.lang==="bn"||_emSeg.lang==="ta")?"1.45":"1.3");
       et.innerHTML='<div class="emgSlide'+(_emSeg.lang==="ur"?' emgRtl" dir="rtl" lang="ur':'')+'">'+_emSeg.txt.split(/\n\n+/).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("")+"</div>";
-      view.style.height="auto";
-      var fs=portrait?3.4:2.2,unit=portrait?"vw":"vmin",minFs=portrait?2.2:1.4;
-      while(et.offsetHeight>avail&&fs>minFs){fs-=0.15;et.style.fontSize=fs+unit}
-      if(et.offsetHeight<=avail){view.style.height=et.offsetHeight+"px";return}
       view.style.height=avail+"px";
+      /* binary-search largest readable font that fits BOTH height and width; short text grows, long text shrinks */
+      var unit=portrait?"vw":"vmin",minFs=portrait?2.0:1.3,maxFs=portrait?6.0:4.4;
+      var fits=function(fs){et.style.fontSize=fs+unit;return et.scrollHeight<=avail&&et.scrollWidth<=availW};
+      var lo=minFs,hi=maxFs,best=null;
+      if(fits(maxFs)){best=maxFs}else{for(var _i=0;_i<14;_i++){var mid=(lo+hi)/2;if(fits(mid)){best=mid;lo=mid}else{hi=mid}}if(best===null&&fits(minFs))best=minFs}
+      if(best!==null){et.style.fontSize=best+unit;return}
+      et.style.fontSize=minFs+unit;view.classList.add("emgScrolling");
       var html=et.innerHTML;et.innerHTML='<div class="emgCopy">'+html+'</div><div class="emgCopy" aria-hidden="true">'+html+'</div>';
       var dist=et.querySelector(".emgCopy").offsetHeight;
-      var dur=Math.max(6,Math.min(29,dist/42));
+      var dur=Math.max(6,Math.min(29,dist/42)); /* v30: capped 29s, finishes inside 30s slide */
       track.style.setProperty("--emgDist",(-dist)+"px");track.style.setProperty("--emgDur",dur+"s");
       void track.offsetWidth;track.classList.add("scrolling");
     })();
@@ -1664,7 +1679,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-emergency-6lang-30s-countdown10-v29 */
+/* masjid-display-build:2027-01-02-emergency-autofit-v30 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1742,7 +1757,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-emergency-6lang-30s-countdown10-v29";
+    var runningBuild="2027-01-02-emergency-autofit-v30";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
