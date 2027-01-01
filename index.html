@@ -1300,7 +1300,7 @@ body.iqamah-focus #emergency{display:none!important}
 #emgTrack{transition:none}
 .emgSlide{animation:emgSlideIn .7s ease both}
 @keyframes emgSlideIn{from{opacity:0;transform:translateX(4vmin)}to{opacity:1;transform:none}}
-.emgLang{display:none!important}
+.emgLang{display:none!important}.emgRtl{direction:rtl!important;text-align:center!important;line-height:1.65!important}
 @media (orientation:portrait){.emgLang{font-size:2vw}}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
@@ -1508,12 +1508,12 @@ function render(){applyDesign();drawAnalog();
   if($("sun"))$("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var em=(cfg.news||[]).filter(function(n){return n.emergency;});
   var _cdActive=((cur>=az&&cur<nxt.at)||window._iqamahFocus);
-  /* v25 Ali: EACH emergency news item individually as slide, never combined.
-     Timeline per item: EN 25s -> JP 25s -> ID 25s (only languages present),
+  /* v27 Ali: EACH emergency news item individually as slide, never combined.
+     Timeline per item: EN 25s -> JP 25s -> ID 25s -> BN 25s -> TA 25s -> UR 25s (only languages present),
      then Next Iqamah 15s, then next item. No language title. */
   var _emSegs=[];
   em.forEach(function(n,ni){
-    ["en","jp","id"].forEach(function(L){ if(n[L]&&String(n[L]).trim()) _emSegs.push({type:"em",item:ni,lang:L,txt:String(n[L]),dur:25}); });
+    ["en","jp","id","bn","ta","ur"].forEach(function(L){ if(n[L]&&String(n[L]).trim()) _emSegs.push({type:"em",item:ni,lang:L,txt:String(n[L]),dur:25}); });
     if(_emSegs.length&&_emSegs[_emSegs.length-1].type==="em") _emSegs.push({type:"iqamah",item:ni,dur:15});
   });
   var _emTotal=_emSegs.reduce(function(a,x){return a+x.dur},0);
@@ -1530,7 +1530,7 @@ function render(){applyDesign();drawAnalog();
       if(window._emgKey===key)return; window._emgKey=key;
       track.classList.remove("scrolling");track.style.transform="none";
       et.style.fontSize=portrait?"3.4vw":"2.2vmin";
-      et.innerHTML='<div class="emgSlide">'+_emSeg.txt.split(/\n\n+/).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("")+"</div>";
+      et.innerHTML='<div class="emgSlide'+(_emSeg.lang==="ur"?' emgRtl" dir="rtl" lang="ur':'')+'">'+_emSeg.txt.split(/\n\n+/).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("")+"</div>";
       view.style.height="auto";
       var fs=portrait?3.4:2.2,unit=portrait?"vw":"vmin",minFs=portrait?2.2:1.4;
       while(et.offsetHeight>avail&&fs>minFs){fs-=0.15;et.style.fontSize=fs+unit}
@@ -1608,10 +1608,10 @@ function rotateNews(){
     _bottomItemKey=phaseKey;
     var list=hadithList();
     _bottomHadith=list[hadithIdx%list.length];hadithIdx++;
-    var _norm=function(x){return String(x||"").toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/g,"")};
-    var _emTexts=(cfg.news||[]).filter(function(n){return n.emergency}).reduce(function(a,n){return a.concat([n.en,n.jp,n.id].map(_norm).filter(Boolean))},[]);
+    var _norm=function(x){return String(x||"").toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff\u0980-\u09ff\u0b80-\u0bff\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]+/g,"")};
+    var _emTexts=(cfg.news||[]).filter(function(n){return n.emergency}).reduce(function(a,n){return a.concat([n.en,n.jp,n.id,n.bn,n.ta,n.ur].map(_norm).filter(Boolean))},[]);
     var _emSilent=_emTexts.some(function(t){return /silent|mobile|phone|ponsel/.test(t)||t.indexOf("\u643a\u5e2f")>=0});
-    var _nn=(cfg.news||[]).filter(function(n){if(n.emergency)return false;var ts=[n.en,n.jp,n.id].map(_norm).filter(Boolean);
+    var _nn=(cfg.news||[]).filter(function(n){if(n.emergency)return false;var ts=[n.en,n.jp,n.id,n.bn,n.ta,n.ur].map(_norm).filter(Boolean);
       if(ts.some(function(t){return _emTexts.some(function(e){return t===e||t.indexOf(e)>=0||e.indexOf(t)>=0})}))return false;
       if(_emSilent&&ts.some(function(t){return /silent|mobile|phone|ponsel/.test(t)||t.indexOf("\u643a\u5e2f")>=0}))return false;
       return true});
@@ -1663,7 +1663,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-emergency-individual-slides-v25 */
+/* masjid-display-build:2027-01-02-emergency-bn-ta-ur-v27 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1741,7 +1741,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-emergency-individual-slides-v25";
+    var runningBuild="2027-01-02-emergency-bn-ta-ur-v27";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){

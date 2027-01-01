@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masjid Admin — Time & News</title>
+<title>Masjid Admin — Time & News</title><!-- masjid-admin-build:2027-01-02-emergency-bn-ta-ur-v27 -->
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#071a33,#0d2b52);color:#fff;margin:0;padding:14px;font-size:20px;min-height:100vh}
 h1{font-size:34px;text-align:center;margin:10px 0 4px;color:#ffe9a8}.sub{text-align:center;color:#cfe0ff;margin:0 0 14px;font-size:19px}
@@ -54,7 +54,7 @@ button.green{background:#14532d}button.grey{background:#64748b}button.red{backgr
 
  <div class="card">
   <h2>📢 2. News / Announcement</h2>
-  <p class="note">Write news, press Add for new news. Delete removes it.</p>
+  <p class="note">Write news in 5 languages: English / 日本語 / Indonesia / বাংলা / தமிழ். Press Add for new news. Delete removes it.</p>
   <div id="newsList"></div>
   <button class="grey" onclick="addNews()">+ Add News</button>
   <button class="green" onclick="savePublish()">💾 Save News — Send to TV</button>
@@ -120,12 +120,15 @@ function renderNews(){
   return '<div class="newsItem"><label>English</label><textarea id="newsEn'+i+'" rows="2">'+esc(n.en)+'</textarea>'+
   '<label>日本語 (Japanese)</label><textarea id="newsJp'+i+'" rows="2">'+esc(n.jp)+'</textarea>'+
   '<label>Bahasa Indonesia</label><textarea id="newsId'+i+'" rows="2">'+esc(n.id)+'</textarea>'+
+  '<label>বাংলা (Bengali)</label><textarea id="newsBn'+i+'" rows="2">'+esc(n.bn)+'</textarea>'+
+  '<label>தமிழ் (Tamil)</label><textarea id="newsTa'+i+'" rows="2">'+esc(n.ta)+'</textarea>'+
+  '<label>اردو (Urdu)</label><textarea id="newsUr'+i+'" rows="2" dir="rtl" lang="ur">'+esc(n.ur)+'</textarea>'+
   '<label class="check"><input type="checkbox" id="newsEm'+i+'" '+(n.emergency?"checked":"")+'> Emergency banner</label>'+
   '<button class="red" onclick="delNews('+i+')">Delete this news</button></div>';
  }).join("")||'<p class="note">No news yet. Press + Add News.</p>';
 }
-function collectNews(){cfg.news=(cfg.news||[]).map(function(n,i){return{en:$("newsEn"+i).value,jp:$("newsJp"+i).value,id:$("newsId"+i).value,emergency:$("newsEm"+i).checked};}).filter(function(n){return n.en||n.jp||n.id;});}
-function addNews(){collectNews();cfg.news.push({en:"",jp:"",id:"",emergency:false});renderNews();window.scrollTo(0,document.body.scrollHeight);}
+function collectNews(){cfg.news=(cfg.news||[]).map(function(n,i){return{en:$("newsEn"+i).value,jp:$("newsJp"+i).value,id:$("newsId"+i).value,bn:$("newsBn"+i).value,ta:$("newsTa"+i).value,ur:$("newsUr"+i).value,emergency:$("newsEm"+i).checked};}).filter(function(n){return n.en||n.jp||n.id||n.bn||n.ta||n.ur;});}
+function addNews(){collectNews();cfg.news.push({en:"",jp:"",id:"",bn:"",ta:"",ur:"",emergency:false});renderNews();window.scrollTo(0,document.body.scrollHeight);}
 function delNews(i){collectNews();cfg.news.splice(i,1);renderNews();}
 function collect(){
  /* ONLY timetable + news change. Every other saved setting stays exactly as loaded. */
