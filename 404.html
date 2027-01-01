@@ -1288,7 +1288,7 @@ body.iqamah-focus #emergency{display:none!important}
 #emergency .emgLabel{font-size:1.25vmin!important;padding:.15vmin 1vmin!important;margin-bottom:.45vmin!important;max-width:100%!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #emergencyText{font-size:2vmin;font-weight:800;line-height:1.28!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;overflow:hidden!important;max-width:100%!important;box-sizing:border-box!important}
 @media (orientation:portrait){#emergency{max-height:72%!important;padding:.6vh 2vw!important}#emergencyText{font-size:3.2vw}#emergency .emgLabel{font-size:2vw!important}}
-<style id="emergency-slide-static-v32">/* Ali 2027-01-02 v32: emergency PURE SLIDE static auto-fit, NEVER marquee/scroll */
+<style id="emergency-fade-autofit-v33">/* Ali 2027-01-02 v32: emergency PURE SLIDE static auto-fit, NEVER marquee/scroll */
 #emgView{overflow:hidden!important;max-width:100%!important;box-sizing:border-box!important;position:relative!important}
 #emgTrack{animation:none!important;transform:none!important;transition:none!important}
 #emergencyText{overflow:hidden!important}
@@ -1305,6 +1305,18 @@ body.iqamah-focus #emergency{display:none!important}
 #emgTrack{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 #emergencyText{width:100%!important;max-width:100%!important;text-align:center!important;overflow-wrap:anywhere!important;word-break:break-word!important;box-sizing:border-box!important}
 .emgSlide{width:100%!important;max-width:100%!important;box-sizing:border-box!important;text-align:center!important}
+</style><style id="emergency-fade-autofit-v33">/* Ali v33: fade in/out slider + LARGE auto-fit (fix width-measure bug) */
+.emgSlide{animation:emgFadeInOut 30s linear both!important}
+@keyframes emgFadeInOut{0%{opacity:0}3%{opacity:1}96%{opacity:1}100%{opacity:0}}
+body.emg-on #nextCard{padding:1.2vh 1.4vw!important}
+body.emg-on #nextTitle{font-size:2.2vmin!important;margin:0 0 .6vh!important}
+#emergency{max-height:none!important;height:calc(100% - 3.6vmin)!important}
+#emgView{height:100%!important}
+@media (orientation:portrait){
+ body.emg-on #right>.card:nth-child(1){height:22.5vh!important;z-index:65!important;padding:1vh 3vw!important}
+ body.emg-on #nextTitle{font-size:3.2vw!important}
+ #emergency{height:calc(100% - 5vw)!important}
+}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1526,7 +1538,7 @@ function render(){applyDesign();drawAnalog();
   var _emSeg=null,_emAcc=0;
   for(var _si=0;_si<_emSegs.length;_si++){ if(_emPos<_emAcc+_emSegs[_si].dur){_emSeg=_emSegs[_si];break;} _emAcc+=_emSegs[_si].dur; }
   if(em.length&&!_cdActive&&_emSeg&&_emSeg.type==="em"){
-    $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
+    document.body.classList.add("emg-on");$("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
     (function(){var esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
       var et=$("emergencyText"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack"),emg=$("emergency");
       var portrait=window.innerHeight>window.innerWidth;
@@ -1534,24 +1546,27 @@ function render(){applyDesign();drawAnalog();
       var cs=getComputedStyle(emg),ncs=getComputedStyle(nc);
       var padY=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
       var padX=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
-      var avail=Math.max(36,nc.clientHeight-(parseFloat(ncs.paddingTop)||0)-(parseFloat(ncs.paddingBottom)||0)-$("nextTitle").offsetHeight-padY-14);
-      var availW=Math.max(60,nc.clientWidth-(parseFloat(ncs.paddingLeft)||0)-(parseFloat(ncs.paddingRight)||0)-padX-4);
+      /* v33 fix: avail from actual emergency box; old availW was 4px narrower than text width so fits() always failed -> min font */
+      var avail=Math.max(36,emg.clientHeight-padY-2);
+      var availW=Math.max(60,emg.clientWidth-padX-2);
       var key=_emSeg.item+"|"+_emSeg.lang+"|"+_emSeg.txt+"|"+availW+"x"+avail+"|"+portrait;
       if(window._emgKey===key)return; window._emgKey=key;
       track.style.transform="none";track.style.animation="none";
       et.style.lineHeight=_emSeg.lang==="ur"?"1.65":((_emSeg.lang==="bn"||_emSeg.lang==="ta")?"1.45":"1.3");
       et.innerHTML='<div class="emgSlide'+(_emSeg.lang==="ur"?' emgRtl" dir="rtl" lang="ur':'')+'">'+_emSeg.txt.split(/\n\n+/).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("")+"</div>";
       view.style.height=avail+"px";
+      var _slide=et.firstChild; if(_slide)_slide.style.animationDelay=(-(_emPos-_emAcc))+"s"; /* fade in/out synced to 30s segment */
+      availW=Math.max(60,et.clientWidth-2);
       /* binary-search largest readable font that fits BOTH height and width; short text grows, long text shrinks */
-      var unit=portrait?"vw":"vmin",minFs=portrait?0.6:0.35,maxFs=portrait?6.0:4.4; /* v32: shrink to fit, never scroll */
-      var fits=function(fs){et.style.fontSize=fs+unit;return et.scrollHeight<=avail&&et.scrollWidth<=availW};
+      var unit=portrait?"vw":"vmin",minFs=portrait?2.8:1.5,maxFs=portrait?8.0:5.4; /* v32: shrink to fit, never scroll */
+      var fits=function(fs){et.style.fontSize=fs+unit;return et.scrollHeight<=avail+2&&et.scrollWidth<=availW+2};
       var lo=minFs,hi=maxFs,best=null;
       if(fits(maxFs)){best=maxFs}else{for(var _i=0;_i<14;_i++){var mid=(lo+hi)/2;if(fits(mid)){best=mid;lo=mid}else{hi=mid}}if(best===null&&fits(minFs))best=minFs}
       /* v32 Ali: static slide only — smallest auto-fit size, no marquee/scroll ever */
       et.style.fontSize=(best!==null?best:minFs)+unit;return;
     })();
   }else{
-    $("emergency").style.display="none";$("nextName").style.display="block";$("nextTitle").textContent="Next Iqamah";window._emgKey=null;
+    document.body.classList.remove("emg-on");$("emergency").style.display="none";$("nextName").style.display="block";$("nextTitle").textContent="Next Iqamah";window._emgKey=null;
   }
   setupCamera();
 }
@@ -1671,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-emergency-slide-static-v32 */
+/* masjid-display-build:2027-01-02-emergency-fade-autofit-v33 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1749,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-emergency-slide-static-v32";
+    var runningBuild="2027-01-02-emergency-fade-autofit-v33";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
