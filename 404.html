@@ -1282,6 +1282,12 @@ body.style-modern tr.next td.time::before,body.style-modern tr.current td.time::
 #emergencyText{font-size:2.7vmin;font-weight:800;line-height:1.35;overflow-wrap:break-word;text-shadow:0 2px 6px rgba(0,0,0,.45)}
 @media (orientation:portrait){#emergencyText{font-size:4.2vw}#emergency .emgLabel{font-size:2.6vw}}
 body.iqamah-focus #emergency{display:none!important}
+</style><style id="emergency-fit-v18">/* Ali 2027-01-01 v18: emergency fully inside Next box, smaller, no overlap/oversize */
+#nextCard{overflow:hidden!important;box-sizing:border-box!important}
+#emergency{position:static!important;width:100%!important;max-width:100%!important;max-height:78%!important;box-sizing:border-box!important;overflow:hidden!important;padding:.8vmin 1.2vmin!important;margin:.4vmin 0 0!important;border-radius:1.2vmin!important;animation:none!important;transform:none!important}
+#emergency .emgLabel{font-size:1.25vmin!important;padding:.15vmin 1vmin!important;margin-bottom:.45vmin!important;max-width:100%!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#emergencyText{font-size:2vmin;font-weight:800;line-height:1.28!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;overflow:hidden!important;max-width:100%!important;box-sizing:border-box!important}
+@media (orientation:portrait){#emergency{max-height:72%!important;padding:.6vh 2vw!important}#emergencyText{font-size:3.2vw}#emergency .emgLabel{font-size:2vw!important}}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1491,7 +1497,7 @@ function render(){applyDesign();drawAnalog();
   var _emPhase=(Math.floor(now.getTime()/30000)%2===1);
   if(em.length&&!_cdActive&&_emPhase){
     $("emergencyText").innerHTML=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).join(" / ");}).join("<br>");
-    $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
+    $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";(function(){var et=$("emergencyText"),emg=$("emergency"),nc=$("nextCard");var fs=(window.innerHeight>window.innerWidth)?3.4:2.4;var unit=(window.innerHeight>window.innerWidth)?"vw":"vmin";et.style.fontSize=fs+unit;var maxH=Math.max(40,nc.clientHeight-$("nextTitle").offsetHeight-24);while(fs>1.0&&(emg.offsetHeight>maxH||et.scrollWidth>et.clientWidth+2)){fs-=0.12;et.style.fontSize=fs+unit;}})();
   }else{
     $("emergency").style.display="none";$("nextName").style.display="block";$("nextTitle").textContent="Next Iqamah";
   }
@@ -1602,7 +1608,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-01-emergency-in-nextbox-v17 */
+/* masjid-display-build:2027-01-01-emergency-fit-v18 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1680,7 +1686,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-01-emergency-in-nextbox-v17";
+    var runningBuild="2027-01-01-emergency-fit-v18";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
