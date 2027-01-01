@@ -1,231 +1,154 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masjid Display Admin</title>
+<title>Masjid Admin — Time & News</title>
 <style>
-*{box-sizing:border-box}body{font-family:"Segoe UI",Arial,sans-serif;background:#f4f6fb;color:#122;margin:0;padding:16px;font-size:20px}
-h1{color:#0a2150;font-size:34px}.card{background:#fff;border:2px solid #d7e0f2;border-radius:16px;padding:18px;margin:16px 0}
-.card h2{color:#0a2150;margin:0 0 12px;font-size:28px}
-label{display:block;font-weight:700;margin:12px 0 4px}
-input,textarea,select{width:100%;font-size:24px;padding:14px;border:2px solid #9db4dd;border-radius:12px}
-input[type=time]{font-size:30px;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{font-size:24px;font-weight:800;padding:16px 22px;border:0;border-radius:14px;background:#0a2150;color:#fff;width:100%;margin:8px 0}
-button.gold{background:#d4a437;color:#06182e}button.green{background:#14532d}button.grey{background:#64748b}
-.note{color:#445;font-size:18px}.big{font-size:26px;font-weight:800}
-#status{font-size:22px;font-weight:800;padding:14px;border-radius:12px;display:none}
-.ok{background:#dcfce7}.err{background:#fee2e2}
-.newsItem,.slideItem{border-top:2px dashed #d7e0f2;padding-top:10px;margin-top:10px}
-#saveBar{position:sticky;top:0;z-index:50;background:#14532d;border-radius:0 0 16px 16px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}#saveBar button{background:#fff;color:#14532d;margin:0;font-size:28px}
-</style><style>select,input{font-size:22px!important;padding:14px!important}h2{font-size:28px!important}</style></head><body>
-<h1>🕌 Masjid Display Admin</h1>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#071a33,#0d2b52);color:#fff;margin:0;padding:14px;font-size:20px;min-height:100vh}
+h1{font-size:34px;text-align:center;margin:10px 0 4px;color:#ffe9a8}.sub{text-align:center;color:#cfe0ff;margin:0 0 14px;font-size:19px}
+.card{background:rgba(255,255,255,.97);color:#122;border:3px solid #d4a437;border-radius:20px;padding:18px;margin:16px auto;max-width:760px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.card h2{color:#0a2150;margin:0 0 6px;font-size:30px}.note{color:#445;font-size:18px;margin:4px 0 10px}
+label{display:block;font-weight:800;margin:14px 0 5px;font-size:21px}
+input,textarea{width:100%;font-size:24px;padding:15px;border:2px solid #9db4dd;border-radius:14px;background:#fff}
+input[type=time]{font-size:32px;text-align:center;font-weight:800}
+input[type=number]{font-size:30px;text-align:center;font-weight:800}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.prayer{border:2px solid #d7e0f2;border-radius:16px;padding:6px 14px 14px;margin:12px 0;background:#f7faff}
+.prayer h3{margin:10px 0 0;font-size:27px;color:#0a2150}
+button{font-size:25px;font-weight:900;padding:17px 20px;border:0;border-radius:16px;background:#0a2150;color:#fff;width:100%;margin:9px 0;cursor:pointer}
+button.gold{background:linear-gradient(180deg,#f3d27a,#d4a437);color:#06182e}
+button.green{background:#14532d}button.grey{background:#64748b}button.red{background:#b91c1c}
+#status{font-size:23px;font-weight:900;padding:15px;border-radius:14px;display:none;max-width:760px;margin:10px auto;text-align:center}
+.ok{background:#dcfce7;color:#14532d}.err{background:#fee2e2;color:#7f1d1d}
+.newsItem{border:2px solid #d7e0f2;border-radius:16px;padding:6px 14px 14px;margin:14px 0;background:#fffdf4}
+#saveBar{position:sticky;top:0;z-index:50;max-width:760px;margin:0 auto}
+#saveBar button{background:linear-gradient(180deg,#22c55e,#14532d);font-size:29px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.auto{font-size:24px;font-weight:900;text-align:center;padding:15px;border:2px dashed #9db4dd;border-radius:14px;background:#eef4ff;color:#0a2150}
+.check{font-size:21px;font-weight:800}.check input{width:28px;height:28px;vertical-align:middle}
+</style></head><body>
+<h1>🕌 Masjid Admin</h1>
+<p class="sub">Only 2 things: Prayer Time + News</p>
 <div id="status"></div>
 
 <div class="card" id="loginCard">
- <h2 id="loginTitle">Admin Password</h2>
- <p class="note" id="loginNote">Enter password to change Azan / Iqamah / News.</p>
- <label>Password</label><input type="password" id="password" autocomplete="current-password">
+ <h2>🔐 Password</h2>
+ <label>Admin password</label>
+ <input type="password" id="password" autocomplete="current-password">
  <button class="gold" onclick="login()">Open Admin</button>
 </div>
 
 <div id="admin" style="display:none">
  <div id="saveBar"><button onclick="savePublish()">💾 SAVE — Send to TV</button></div>
+
  <div class="card">
-  <h2>1. Azan Time</h2>
-  <p class="note">Empty box = automatic. Maghrib is always automatic (sunset).</p>
-  <div class="grid" id="azanGrid"></div>
-  <button class="grey" onclick="clearAzan()">Use automatic for all</button>
- <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
+  <h2>🕐 1. Prayer Timetable</h2>
+  <p class="note">Azan time + Iqamah minutes after Azan. Maghrib Azan is automatic (sunset).</p>
+  <div id="prayerList"></div>
+  <div class="prayer"><h3>Weekend Isha Azan</h3>
+   <label>Isha Azan (Saturday / Sunday)</label><input type="time" id="weekendIsha">
+  </div>
+  <h2 style="margin-top:22px">🕌 Jumu'ah (Friday)</h2>
+  <div id="jamaatList"></div>
+  <button class="grey" onclick="addJamaat()">+ Add Jamaat</button>
+  <button class="green" onclick="savePublish()">💾 Save Time — Send to TV</button>
  </div>
 
  <div class="card">
-  <h2>2. Iqamah — minutes after Azan</h2>
-  <p class="note">Write minutes. Example: 7 = Iqamah 7 minutes after Azan.</p>
-  <div id="iqamahList"></div>
- <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
- </div>
-
- <div class="card">
-  <h2>3. Jumu'ah (Friday)</h2>
-  <div id="jamaatList"></div><button class="grey" onclick="addJamaat()">+ Add Jamaat (3rd / 4th)</button>
- <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
- </div>
-
- <div class="card">
-  <h2>4. News / Announcement</h2>
+  <h2>📢 2. News / Announcement</h2>
+  <p class="note">Write news, press Add for new news. Delete removes it.</p>
   <div id="newsList"></div>
-  <button class="grey" onclick="addNews()">+ Add news</button>
- <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
- </div>
-
- <div class="card">
-  <h2>5. Slides (Hadith / Notice)</h2>
-  <div id="slideList"></div>
-  <button class="grey" onclick="addSlide()">+ Add slide</button>
-  <label><input type="checkbox" id="slidesEnabled" style="width:auto"> Slides ON (includes 10-second Awwal Waqt Azan slide)</label>
- <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
- </div>
-
- <div class="card">
-  <h2>6. Imam Camera</h2>
-  <label><input type="checkbox" id="camEnabled" style="width:auto"> Camera ON</label>
-  <label>Camera stream URL (HLS .m3u8)</label><input id="camUrl" placeholder="https://.../stream.m3u8">
-  <label>Camera position on TV</label><select id="camPos"><option value="half">Half screen (timetable + Imam side by side)</option><option value="full">Full screen</option><option value="corner">Small corner window</option></select>
- <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
- </div>
-
- <div class="card">
-  <h2>7. Design / Colour / Clock</h2>
-  <label>Layout style (4 options)</label><select id="layoutStyle"><option value="current">Current Style</option><option value="luxury">1. Luxury Haramain</option><option value="modern">2. Ultra Modern</option><option value="premium">3. Premium Black & Gold</option></select><label>Colour theme</label><select id="theme">
-   <option value="haramain">Haramain Navy + Gold (glossy 3D)</option>
-   <option value="emerald">Emerald Green + Gold</option>
-   <option value="maroon">Maroon + Gold</option>
-   <option value="kaaba">Kaaba Black + Gold</option>
-   <option value="marble">White Marble + Gold (Haramain pillar style)</option></select>
-  <label>Display orientation</label><select id="orientation"><option value="auto">Auto (TV horizontal / phone vertical)</option><option value="horizontal">Horizontal (landscape TV)</option><option value="vertical">Vertical (portrait TV)</option></select>
-  <label>Hijri date adjust (days: -2 to +2, if date is 1 day off)</label><input type="number" id="hijriAdjust" min="-2" max="2" step="1">
-  <label>Clock type</label><select id="clockType">
-   <option value="both">Analog + Digital (Haramain style)</option>
-   <option value="digital">Digital only</option>
-   <option value="analog">Analog only</option></select>
- <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
- </div>
-
- <div class="card">
-  <h2>8. Masjid Name</h2>
-  <label>Name</label><input id="masjidName">
-  <label>Location</label><input id="location">
-  <label>Latitude (map number, for correct Azan time)</label><input id="lat" type="number" step="any">
-  <label>Longitude (map number, for correct Azan time)</label><input id="lng" type="number" step="any">
- <button class="green big" onclick="savePublish()">💾 Save &amp; Send to TV</button>
- </div>
-
- <div class="card">
-  <h2>Publish to TV</h2>
-  <p class="note">Just press the button. Your password is enough — no token, nothing else to set up, on any phone.</p>
-  <button class="green big" onclick="savePublish()">💾 Save &amp; Publish to TV</button>
-  <button class="grey" onclick="downloadConfig()">Download config.json (backup)</button>
+  <button class="grey" onclick="addNews()">+ Add News</button>
+  <button class="green" onclick="savePublish()">💾 Save News — Send to TV</button>
  </div>
 </div>
 
 <script>
-// Password-only backend (Netlify Function). No token on this phone.
 var PUBLISH_URL="https://masjid-display-admin.vercel.app/api/publish";
-var cfg=null, adminPassword="";
-var PRAYERS=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]];
+var cfg=null,adminPassword="";
+var PRAYERS=[["fajr","Fajr"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]];
 function $(id){return document.getElementById(id);}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 function status(msg,ok){var s=$("status");s.textContent=msg;s.className=ok?"ok":"err";s.style.display="block";window.scrollTo(0,0);}
-async function backend(payload){
-  var r=await fetch(PUBLISH_URL,{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(payload)});
-  var data={}; try{data=await r.json();}catch(e){}
-  return {ok:r.ok,status:r.status,data:data};
-}
-function slug(){return (new URLSearchParams(location.search).get("m")||"shinanjo").toLowerCase();}
+async function backend(p){var r=await fetch(PUBLISH_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});var d={};try{d=await r.json();}catch(e){}return{ok:r.ok,status:r.status,data:d};}
+function slug(){return(new URLSearchParams(location.search).get("m")||"shinanjo").toLowerCase();}
 async function load(){
-  var s=slug();
-  var path=(s==="shinanjo")?"config.json":"configs/"+s+".json";
-  try{
-    var r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});
-    if(r.status===404&&s!=="shinanjo"){
-      // New masjid: start from the Shin-Anjo template, but with no
-      // password and no name/location copied over.
-      r=await fetch("config.json?t="+Date.now(),{cache:"no-store"});
-      cfg=await r.json();cfg.adminHash="";cfg.masjidName="";cfg.location="";
-    }else{
-      cfg=await r.json();
-    }
-  }
-  catch(e){status("Could not load masjid settings",false);return;}
-  if(!cfg.adminHash){$("loginTitle").textContent="Set Admin Password (first time)";
-    $("loginNote").textContent="Choose a password. Remember it — this password alone opens admin on any phone.";}
+ var s=slug(),path=(s==="shinanjo")?"config.json":"configs/"+s+".json";
+ try{
+  var r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});
+  if(r.status===404&&s!=="shinanjo"){r=await fetch("config.json?t="+Date.now(),{cache:"no-store"});cfg=await r.json();cfg.adminHash="";cfg.masjidName="";cfg.location="";}
+  else cfg=await r.json();
+ }catch(e){status("Could not load settings. Check internet.",false);}
 }
 async function login(){
-  var pw=$("password").value; if(!pw){status("Type a password",false);return;}
-  status("Checking password...",true);
-  try{
-    var res=await backend({action:"verify",password:pw,slug:slug()});
-    if(res.status===401){status("Wrong password",false);return;}
-    if(!res.ok){status("Could not check password ("+res.status+"). Try again.",false);return;}
-    adminPassword=pw;
-    if(res.data.setup)status("Password will be set when you press Save & Publish to TV at the bottom.",true);
-    else status("Welcome!",true);
-    $("loginCard").style.display="none";$("admin").style.display="block";fill();
-  }catch(e){status("No connection. Check internet and try again.",false);}
+ var pw=$("password").value;if(!pw){status("Type password",false);return;}
+ status("Checking password...",true);
+ try{
+  var res=await backend({action:"verify",password:pw,slug:slug()});
+  if(res.status===401){status("Wrong password",false);return;}
+  if(!res.ok){status("Could not check password. Try again.",false);return;}
+  adminPassword=pw;$("loginCard").style.display="none";$("admin").style.display="block";fill();
+  status(res.data.setup?"Choose password saved on first Save.":"Welcome! Change time or news, then SAVE.",true);
+ }catch(e){status("No connection. Check internet.",false);}
 }
 function fill(){
-  $("azanGrid").innerHTML=PRAYERS.map(function(p){
-    if(p[0]==="maghrib")return '<div><label>Maghrib Azan</label><input type="text" id="azan_maghrib" value="Auto — Awwal Waqt (sunset)" disabled></div>';
-    return '<div><label>'+p[1]+' Azan</label><input type="time" id="azan_'+p[0]+'" value="'+(cfg.azanFixed[p[0]]||"")+'"></div>';}).join("");
-  $("iqamahList").innerHTML=PRAYERS.filter(function(p){return p[0]!=="sunrise";}).map(function(p){
-    var q=cfg.iqamah[p[0]]||{mode:"offset",offset:15,fixed:""};
-    return '<div><label>'+p[1]+' Iqamah — minutes after Azan</label><input type="number" min="0" max="180" id="iqOff_'+p[0]+'" value="'+(q.offset||0)+'"></div>';}).join("");
-  renderJamaats();
-  renderNews();renderSlides();
-  $("slidesEnabled").checked=!!cfg.settings.slidesEnabled;
-  $("camEnabled").checked=!!cfg.camera.enabled;$("camUrl").value=cfg.camera.url||"";$("camPos").value=cfg.camera.position||"half";
-  $("layoutStyle").value=(cfg.settings&&cfg.settings.layoutStyle)||"current";$("theme").value=(cfg.settings&&cfg.settings.theme)||"haramain";$("clockType").value=(cfg.settings&&cfg.settings.clockType)||"both";$("orientation").value=(cfg.settings&&cfg.settings.orientation)||"auto";$("hijriAdjust").value=(cfg.settings&&cfg.settings.hijriAdjust)||0;$("masjidName").value=cfg.masjidName||"";$("location").value=cfg.location||"";$("lat").value=cfg.lat;$("lng").value=cfg.lng;
+ $("prayerList").innerHTML=PRAYERS.map(function(p){
+  var q=(cfg.iqamah&&cfg.iqamah[p[0]])||{offset:15};
+  var azan=(p[0]==="maghrib")
+   ?'<div><label>Azan</label><div class="auto">Auto — Sunset</div></div>'
+   :'<div><label>Azan time</label><input type="time" id="azan_'+p[0]+'" value="'+esc(cfg.azanFixed&&cfg.azanFixed[p[0]])+'"></div>';
+  return '<div class="prayer"><h3>'+p[1]+'</h3><div class="row">'+azan+
+   '<div><label>Iqamah — minutes after Azan</label><input type="number" min="0" max="180" id="iqOff_'+p[0]+'" value="'+(q.offset==null?15:q.offset)+'"></div></div></div>';
+ }).join("");
+ $("weekendIsha").value=(cfg.azanWeekend&&cfg.azanWeekend.isha)||"";
+ renderJamaats();renderNews();
 }
-
-function jamaats(){if(!cfg.jumuah.jamaats)cfg.jumuah.jamaats=[{azan:"",khutbah:cfg.jumuah.khutbah||"",iqamah:cfg.jumuah.iqamah1||""}];return cfg.jumuah.jamaats;}
-function renderJamaats(){var ord=["1st","2nd","3rd","4th","5th"];
+function jamaats(){if(!cfg.jumuah)cfg.jumuah={};if(!cfg.jumuah.jamaats)cfg.jumuah.jamaats=[{azan:"",khutbah:"",iqamah:""}];return cfg.jumuah.jamaats;}
+function renderJamaats(){
+ var ord=["1st","2nd","3rd","4th","5th"];
  $("jamaatList").innerHTML=jamaats().map(function(g,i){
-  return '<div class="newsItem"><label>'+ord[i]+' Jamaat</label><div class="grid">'
-  +'<div><label>Azan</label><input type="time" id="jAzan'+i+'" value="'+(g.azan||"")+'"></div>'
-  +'<div><label>Khutbah</label><input type="time" id="jKhutbah'+i+'" value="'+(g.khutbah||"")+'"></div>'
-  +'<div><label>Iqamah</label><input type="time" id="jIqamah'+i+'" value="'+(g.iqamah||"")+'"></div></div>'
-  +(i>0?'<button class="grey" onclick="delJamaat('+i+')">Remove this Jamaat</button>':"")+'</div>';}).join("");}
-function collectJamaats(){cfg.jumuah={jamaats:jamaats().map(function(g,i){
- return{azan:$("jAzan"+i).value,khutbah:$("jKhutbah"+i).value,iqamah:$("jIqamah"+i).value};})};}
+  return '<div class="prayer"><h3>'+ord[i]+' Jamaat</h3><div class="row">'+
+  '<div><label>Azan</label><input type="time" id="jAzan'+i+'" value="'+esc(g.azan)+'"></div>'+
+  '<div><label>Khutbah</label><input type="time" id="jKhutbah'+i+'" value="'+esc(g.khutbah)+'"></div>'+
+  '<div><label>Iqamah</label><input type="time" id="jIqamah'+i+'" value="'+esc(g.iqamah)+'"></div></div>'+
+  (i>0?'<button class="red" onclick="delJamaat('+i+')">Delete this Jamaat</button>':"")+'</div>';
+ }).join("");
+}
+function collectJamaats(){cfg.jumuah={jamaats:jamaats().map(function(g,i){return{azan:$("jAzan"+i).value,khutbah:$("jKhutbah"+i).value,iqamah:$("jIqamah"+i).value};})};}
 function addJamaat(){collectJamaats();if(cfg.jumuah.jamaats.length>=5)return;cfg.jumuah.jamaats.push({azan:"",khutbah:"",iqamah:""});renderJamaats();}
 function delJamaat(i){collectJamaats();cfg.jumuah.jamaats.splice(i,1);renderJamaats();}
-function clearAzan(){PRAYERS.forEach(function(p){$("azan_"+p[0]).value="";});}
 function renderNews(){
-  $("newsList").innerHTML=cfg.news.map(function(n,i){
-    return '<div class="newsItem"><label>English</label><textarea id="newsEn'+i+'" rows="2">'+(n.en||"")+'</textarea>'+
-    '<label>日本語</label><textarea id="newsJp'+i+'" rows="2">'+(n.jp||"")+'</textarea>'+
-    '<label>Bahasa Indonesia</label><textarea id="newsId'+i+'" rows="2">'+(n.id||"")+'</textarea>'+
-    '<label><input type="checkbox" id="newsEm'+i+'" style="width:auto" '+(n.emergency?"checked":"")+'> Emergency banner</label>'+
-    '<button class="grey" onclick="delNews('+i+')">Delete this news</button></div>';}).join("");
+ $("newsList").innerHTML=(cfg.news||[]).map(function(n,i){
+  return '<div class="newsItem"><label>English</label><textarea id="newsEn'+i+'" rows="2">'+esc(n.en)+'</textarea>'+
+  '<label>日本語 (Japanese)</label><textarea id="newsJp'+i+'" rows="2">'+esc(n.jp)+'</textarea>'+
+  '<label>Bahasa Indonesia</label><textarea id="newsId'+i+'" rows="2">'+esc(n.id)+'</textarea>'+
+  '<label class="check"><input type="checkbox" id="newsEm'+i+'" '+(n.emergency?"checked":"")+'> Emergency banner</label>'+
+  '<button class="red" onclick="delNews('+i+')">Delete this news</button></div>';
+ }).join("")||'<p class="note">No news yet. Press + Add News.</p>';
 }
-function collectNews(){cfg.news=cfg.news.map(function(n,i){return{en:$("newsEn"+i).value,jp:$("newsJp"+i).value,id:$("newsId"+i).value,emergency:$("newsEm"+i).checked};});}
-function addNews(){collectNews();cfg.news.push({en:"",jp:"",id:"",emergency:false});renderNews();}
+function collectNews(){cfg.news=(cfg.news||[]).map(function(n,i){return{en:$("newsEn"+i).value,jp:$("newsJp"+i).value,id:$("newsId"+i).value,emergency:$("newsEm"+i).checked};}).filter(function(n){return n.en||n.jp||n.id;});}
+function addNews(){collectNews();cfg.news.push({en:"",jp:"",id:"",emergency:false});renderNews();window.scrollTo(0,document.body.scrollHeight);}
 function delNews(i){collectNews();cfg.news.splice(i,1);renderNews();}
-function renderSlides(){
-  $("slideList").innerHTML=cfg.slides.map(function(s,i){
-    return '<div class="slideItem"><label>Title</label><input id="slideT'+i+'" value="'+(s.title||"").replace(/"/g,"&quot;")+'">'+
-    '<label>Text</label><textarea id="slideB'+i+'" rows="3">'+(s.body||"")+'</textarea>'+
-    '<button class="grey" onclick="delSlide('+i+')">Delete this slide</button></div>';}).join("");
-}
-function collectSlides(){cfg.slides=cfg.slides.map(function(s,i){return{title:$("slideT"+i).value,body:$("slideB"+i).value};});}
-function addSlide(){collectSlides();cfg.slides.push({title:"",body:""});renderSlides();}
-function delSlide(i){collectSlides();cfg.slides.splice(i,1);renderSlides();}
 function collect(){
-  PRAYERS.forEach(function(p){cfg.azanFixed[p[0]]=(p[0]==="maghrib")?"":$("azan_"+p[0]).value;});
-  PRAYERS.filter(function(p){return p[0]!=="sunrise";}).forEach(function(p){
-    cfg.iqamah[p[0]]={mode:"offset",offset:+$("iqOff_"+p[0]).value||0,fixed:""};});
-  collectJamaats();
-  collectNews();collectSlides();
-  cfg.settings.slidesEnabled=$("slidesEnabled").checked;cfg.settings.layoutStyle=$("layoutStyle").value;cfg.settings.theme=$("theme").value;cfg.settings.clockType=$("clockType").value;cfg.settings.orientation=$("orientation").value;cfg.settings.hijriAdjust=+$("hijriAdjust").value||0;
-  cfg.camera={enabled:$("camEnabled").checked,url:$("camUrl").value.trim(),type:"hls",position:$("camPos").value};
-  cfg.masjidName=$("masjidName").value;cfg.location=$("location").value;cfg.lat=parseFloat($("lat").value)||cfg.lat;cfg.lng=parseFloat($("lng").value)||cfg.lng;
-  cfg.updatedAt=new Date().toISOString();
-  return cfg;
-}
-function downloadConfig(){
-  var blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="config.json";a.click();
+ /* ONLY timetable + news change. Every other saved setting stays exactly as loaded. */
+ cfg.azanFixed=cfg.azanFixed||{};
+ PRAYERS.forEach(function(p){if(p[0]!=="maghrib")cfg.azanFixed[p[0]]=$("azan_"+p[0]).value;});
+ cfg.azanFixed.maghrib="";
+ cfg.azanWeekend=cfg.azanWeekend||{};cfg.azanWeekend.isha=$("weekendIsha").value;
+ cfg.iqamah=cfg.iqamah||{};
+ PRAYERS.forEach(function(p){cfg.iqamah[p[0]]={mode:"offset",offset:+$("iqOff_"+p[0]).value||0,fixed:""};});
+ collectJamaats();collectNews();
+ cfg.refreshAt=Date.now();cfg.updatedAt=new Date().toISOString();
+ return cfg;
 }
 async function savePublish(){
-  collect();
-  if(!adminPassword){status("Type your password first.",false);return;}
-  status("Publishing...",true);
-  try{
-    var res=await backend({action:"publish",password:adminPassword,config:cfg,slug:slug()});
-    if(res.status===401){status("Wrong password",false);return;}
-    if(!res.ok)throw new Error((res.data&&res.data.error)||("Server said "+res.status));
-    status("✅ Published! TV will update within about 1 minute.",true);
-  }catch(e){status("Publish failed: "+e.message+". Try again, or Download backup.",false);}
+ collect();
+ if(!adminPassword){status("Type password first.",false);return;}
+ status("Saving to TV...",true);
+ try{
+  var res=await backend({action:"publish",password:adminPassword,config:cfg,slug:slug()});
+  if(res.status===401){status("Wrong password",false);return;}
+  if(!res.ok)throw new Error((res.data&&res.data.error)||("Server said "+res.status));
+  status("✅ Saved! TV will update within about 1 minute.",true);
+ }catch(e){status("Save failed: "+e.message+". Try again.",false);}
 }
 load();
-</script><div style="position:fixed;bottom:16px;right:16px;z-index:99"><button onclick="refreshTV()" style="font-size:22px;padding:16px 24px;border-radius:14px;background:#d4a437;font-weight:800">🔄 Refresh TV</button></div><script>function refreshTV(){if(typeof cfg!=="undefined"&&cfg){cfg.refreshAt=Date.now();}alert("Save press korun, TV refresh hobe");}</script></body></html>
+</script></body></html>
