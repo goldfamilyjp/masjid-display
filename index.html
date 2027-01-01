@@ -1243,6 +1243,16 @@ body.style-modern tr.next td.time::before,body.style-modern tr.current td.time::
 }
 @media (orientation:landscape){body.style-modern tbody tr.next:nth-child(2) td:nth-child(3),body.style-modern tbody tr.current:nth-child(2) td:nth-child(3){font-size:4.2vmin!important}}
 @media (orientation:portrait){body.style-modern tbody tr.next:nth-child(2) td:nth-child(3),body.style-modern tbody tr.current:nth-child(2) td:nth-child(3){font-size:5vw!important}}
+</style><style id="day-night-bg-v15">/* Ali 2027-01-01: elegant day/night Kaaba background, smooth phases, readable overlay */
+body{transition:background 2.5s ease!important;background:linear-gradient(100deg,rgba(2,18,32,.88) 0%,rgba(2,32,42,.72) 48%,rgba(2,18,32,.58) 100%),radial-gradient(90vmax 55vmax at 82% -10%,rgba(212,175,55,.28),transparent 55%),url('kaaba.jpg') center 32%/cover no-repeat!important}
+body.wx-day{background:linear-gradient(100deg,rgba(2,42,38,.82) 0%,rgba(3,74,62,.62) 48%,rgba(8,80,70,.46) 100%),radial-gradient(80vmax 50vmax at 86% -8%,rgba(255,224,130,.42),transparent 52%),linear-gradient(180deg,rgba(125,211,252,.20),transparent 45%),url('kaaba.jpg') center 30%/cover no-repeat!important}
+body.wx-evening{background:linear-gradient(100deg,rgba(24,10,38,.86) 0%,rgba(74,24,52,.68) 50%,rgba(120,48,28,.50) 100%),radial-gradient(75vmax 48vmax at 84% 8%,rgba(255,166,88,.48),rgba(219,39,119,.16) 42%,transparent 65%),url('kaaba.jpg') center 34%/cover no-repeat!important}
+body.wx-night{background:linear-gradient(100deg,rgba(1,10,28,.90) 0%,rgba(3,24,52,.76) 50%,rgba(1,12,30,.62) 100%),radial-gradient(70vmax 45vmax at 86% -6%,rgba(190,210,255,.24),transparent 52%),radial-gradient(90vmax 40vmax at 50% 115%,rgba(212,175,55,.20),transparent 60%),url('kaaba.jpg') center 34%/cover no-repeat!important}
+body.wx-cloud,body.wx-rain,body.wx-snow{background:linear-gradient(100deg,rgba(8,24,38,.88),rgba(20,44,60,.70) 55%,rgba(8,24,38,.60)),url('kaaba.jpg') center 32%/cover no-repeat!important}
+#weatherFx{transition:opacity 2.5s ease,background 2.5s ease!important}
+body.wx-day #weatherFx{background:radial-gradient(circle at 88% 3%,rgba(255,236,170,.55),rgba(255,214,90,.16) 20%,transparent 42%),linear-gradient(180deg,rgba(186,230,253,.16),transparent 50%)!important}
+body.wx-evening #weatherFx{background:radial-gradient(circle at 86% 16%,rgba(255,190,110,.50),rgba(251,113,133,.16) 34%,transparent 58%)!important}
+body.wx-night #weatherFx{background:radial-gradient(circle at 89% 6%,rgba(240,246,255,.42),rgba(191,219,254,.12) 12%,transparent 26%),radial-gradient(rgba(255,255,255,.8) 1px,transparent 1.6px),radial-gradient(rgba(255,233,168,.55) 1px,transparent 1.5px)!important;background-size:auto,190px 190px,290px 290px!important;background-position:0 0,22px 30px,110px 80px!important}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1559,7 +1569,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-01-now-time-zoom-v14 */
+/* masjid-display-build:2027-01-01-day-night-bg-v15 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1637,7 +1647,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-01-now-time-zoom-v14";
+    var runningBuild="2027-01-01-day-night-bg-v15";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
