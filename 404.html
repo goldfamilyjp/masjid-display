@@ -1296,6 +1296,12 @@ body.iqamah-focus #emergency{display:none!important}
 @keyframes emgScroll{from{transform:translateY(0)}to{transform:translateY(var(--emgDist,0px))}}
 #emgTrack.scrolling{animation:emgScroll var(--emgDur,18s) linear infinite}
 .emgPara{margin:0 0 1.6vmin!important;padding:0!important}.emgPara:last-child{margin-bottom:0!important}
+</style><style id="emergency-slides-v22">/* Ali v22: emergency language slides EN>JP>ID, smooth slide, fit box */
+#emgTrack{transition:none}
+.emgSlide{animation:emgSlideIn .7s ease both}
+@keyframes emgSlideIn{from{opacity:0;transform:translateX(4vmin)}to{opacity:1;transform:none}}
+.emgLang{display:inline-block;background:rgba(255,255,255,.92);color:#991b1b;font-size:1.25vmin;font-weight:900;letter-spacing:.12em;padding:.15vmin 1.2vmin;border-radius:999px;margin-bottom:.7vmin}
+@media (orientation:portrait){.emgLang{font-size:2vw}}
 </style></head>
 <body><script>(function(){var d=window.__earlyDesign;if(d){document.body.className="style-"+d.layoutStyle+" theme-"+d.theme+" orient-"+d.orientation+(new Date().getDay()===5?" friday":"");document.documentElement.classList.add("design-ready");}})();</script>
 <div id="weatherFx" aria-hidden="true"></div>
@@ -1502,28 +1508,31 @@ function render(){applyDesign();drawAnalog();
   if($("sun"))$("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var em=(cfg.news||[]).filter(function(n){return n.emergency;});
   var _cdActive=((cur>=az&&cur<nxt.at)||window._iqamahFocus);
-  var _emCycle=(now.getTime()/1000)%110; var _emPhase=(_emCycle<90); /* v20 Ali: emergency 90s, then Next Iqamah 20s, repeat */
+  var _emCycle=(now.getTime()/1000)%105; var _emPhase=(_emCycle<90); /* v22 Ali: emergency 90s split 3 languages, then Next Iqamah 15s */
   if(em.length&&!_cdActive&&_emPhase){
     $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
-    (function(){var esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};var txt=em.map(function(n){return [n.en,n.jp,n.id].filter(Boolean).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("");}).join("");
-      var et=$("emergencyText"),emg=$("emergency"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack");
+    (function(){var esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
+      var langs=[["en","English"],["jp","日本語"],["id","Bahasa Indonesia"]].map(function(L){return{label:L[1],txt:em.map(function(n){return n[L[0]]}).filter(Boolean).join("\n\n")}}).filter(function(x){return x.txt});
+      if(!langs.length)return;
+      var idx=Math.min(langs.length-1,Math.floor(_emCycle/(90/langs.length)));
+      var et=$("emergencyText"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack");
       var portrait=window.innerHeight>window.innerWidth;
-      et.style.fontSize=portrait?"3.4vw":"2.2vmin";
-      var label=emg.querySelector(".emgLabel");
-      var avail=Math.max(36,nc.clientHeight-$("nextTitle").offsetHeight-(label?label.offsetHeight:0)-34);
-      var key=txt+"|"+nc.clientWidth+"x"+avail+"|"+portrait;
+      var avail=Math.max(36,nc.clientHeight-$("nextTitle").offsetHeight-34);
+      var key=idx+"|"+langs[idx].txt+"|"+nc.clientWidth+"x"+avail+"|"+portrait;
       if(window._emgKey===key)return; window._emgKey=key;
       track.classList.remove("scrolling");track.style.transform="none";
-      et.innerHTML=txt; view.style.height="auto";
-      var textH=et.offsetHeight;
-      if(textH<=avail){view.style.height=textH+"px";return;}
+      et.style.fontSize=portrait?"3.4vw":"2.2vmin";
+      et.innerHTML='<div class="emgSlide"><span class="emgLang">'+esc(langs[idx].label)+'</span>'+langs[idx].txt.split(/\n\n+/).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("")+"</div>";
+      view.style.height="auto";
+      var fs=portrait?3.4:2.2,unit=portrait?"vw":"vmin",minFs=portrait?2.2:1.4;
+      while(et.offsetHeight>avail&&fs>minFs){fs-=0.15;et.style.fontSize=fs+unit}
+      if(et.offsetHeight<=avail){view.style.height=et.offsetHeight+"px";return}
       view.style.height=avail+"px";
-      et.innerHTML='<div class="emgCopy">'+txt+'</div><div class="emgCopy" aria-hidden="true">'+txt+'</div>';
-      var copy=et.querySelector(".emgCopy"),dist=copy.offsetHeight;
-      var dur=Math.min(85,dist/42); /* v21 smooth constant-speed linear marquee, no pauses */
-      track.style.setProperty("--emgDist",(-dist)+"px");
-      track.style.setProperty("--emgDur",dur+"s");
-      void track.offsetWidth; track.classList.add("scrolling");
+      var html=et.innerHTML;et.innerHTML='<div class="emgCopy">'+html+'</div><div class="emgCopy" aria-hidden="true">'+html+'</div>';
+      var dist=et.querySelector(".emgCopy").offsetHeight;
+      var dur=Math.max(6,Math.min(90/langs.length-1,dist/42));
+      track.style.setProperty("--emgDist",(-dist)+"px");track.style.setProperty("--emgDur",dur+"s");
+      void track.offsetWidth;track.classList.add("scrolling");
     })();
   }else{
     $("emergency").style.display="none";$("nextName").style.display="block";$("nextTitle").textContent="Next Iqamah";
@@ -1635,7 +1644,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-01-emergency-smooth-marquee-v21 */
+/* masjid-display-build:2027-01-02-emergency-language-slides-v22 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1713,7 +1722,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-01-emergency-smooth-marquee-v21";
+    var runningBuild="2027-01-02-emergency-language-slides-v22";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1841,4 +1850,4 @@ setInterval(render,1000);
 setInterval(loadConfig,20000);
 setInterval(rotateSlide,20000);
 setInterval(rotateNews,1000);
-</script><div id="iqamahAlert" style="display:none;position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 35%,#14532d,#04101f 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;box-sizing:border-box"><div style="font-size:16vmin;line-height:1">🕌</div><div id="iqamahAlertEn" style="font-size:9vmin;font-weight:900;line-height:1.1;color:#ffe9a8"></div><div id="iqamahAlertJp" style="font-size:6vmin;font-weight:800;line-height:1.25"></div><div id="iqamahAlertId" style="font-size:6vmin;font-weight:800;line-height:1.25;color:#8ff5c8"></div></div><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">Please Silent Your Mobile</div><div style="font-size:5vmin;color:#ffe9a8">携帯電話をマナーモードにしてください<br>Mohon matikan suara ponsel</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style><script>/* Ali 2026-12-23 match IslamicFinder Maghrib ceil +1min */(function(){if(window.PrayerCalc&&!PrayerCalc._magPlus){var o=PrayerCalc.compute;PrayerCalc.compute=function(){var r=o.apply(this,arguments);if(r){if(r.dhuhr!=null)r.dhuhr+=2/60;if(r.maghrib!=null)r.maghrib+=1/60;if(r.isha!=null)r.isha+=1/60}return r};PrayerCalc._magPlus=1}})();</script></body></html>
+</script><div id="iqamahAlert" style="display:none;position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 35%,#14532d,#04101f 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;box-sizing:border-box"><div style="font-size:16vmin;line-height:1">🕌</div><div id="iqamahAlertEn" style="font-size:9vmin;font-weight:900;line-height:1.1;color:#ffe9a8"></div><div id="iqamahAlertJp" style="font-size:6vmin;font-weight:800;line-height:1.25"></div><div id="iqamahAlertId" style="font-size:6vmin;font-weight:800;line-height:1.25;color:#8ff5c8"></div></div><div id="silent" style="display:none;position:fixed;inset:0;z-index:80;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="font-size:18vmin;animation:shake 1s infinite">📵</div><div style="font-size:8vmin;font-weight:900">📵🔕 Please Silent Your Mobile 🔕📵</div><div style="font-size:5vmin;color:#ffe9a8">📵 携帯電話をマナーモードにしてください 🔕<br>📵 Mohon matikan suara ponsel 🔕</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style><script>/* Ali 2026-12-23 match IslamicFinder Maghrib ceil +1min */(function(){if(window.PrayerCalc&&!PrayerCalc._magPlus){var o=PrayerCalc.compute;PrayerCalc.compute=function(){var r=o.apply(this,arguments);if(r){if(r.dhuhr!=null)r.dhuhr+=2/60;if(r.maghrib!=null)r.maghrib+=1/60;if(r.isha!=null)r.isha+=1/60}return r};PrayerCalc._magPlus=1}})();</script></body></html>
