@@ -1508,21 +1508,29 @@ function render(){applyDesign();drawAnalog();
   if($("sun"))$("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var em=(cfg.news||[]).filter(function(n){return n.emergency;});
   var _cdActive=((cur>=az&&cur<nxt.at)||window._iqamahFocus);
-  var _emCycle=(now.getTime()/1000)%105; var _emPhase=(_emCycle<90); /* v22 Ali: emergency 90s split 3 languages, then Next Iqamah 15s */
-  if(em.length&&!_cdActive&&_emPhase){
+  /* v25 Ali: EACH emergency news item individually as slide, never combined.
+     Timeline per item: EN 25s -> JP 25s -> ID 25s (only languages present),
+     then Next Iqamah 15s, then next item. No language title. */
+  var _emSegs=[];
+  em.forEach(function(n,ni){
+    ["en","jp","id"].forEach(function(L){ if(n[L]&&String(n[L]).trim()) _emSegs.push({type:"em",item:ni,lang:L,txt:String(n[L]),dur:25}); });
+    if(_emSegs.length&&_emSegs[_emSegs.length-1].type==="em") _emSegs.push({type:"iqamah",item:ni,dur:15});
+  });
+  var _emTotal=_emSegs.reduce(function(a,x){return a+x.dur},0);
+  var _emPos=_emTotal?((now.getTime()/1000)%_emTotal):0;
+  var _emSeg=null,_emAcc=0;
+  for(var _si=0;_si<_emSegs.length;_si++){ if(_emPos<_emAcc+_emSegs[_si].dur){_emSeg=_emSegs[_si];break;} _emAcc+=_emSegs[_si].dur; }
+  if(em.length&&!_cdActive&&_emSeg&&_emSeg.type==="em"){
     $("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
     (function(){var esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
-      var langs=[["en","English"],["jp","日本語"],["id","Bahasa Indonesia"]].map(function(L){return{label:L[1],txt:em.map(function(n){return n[L[0]]}).filter(Boolean).join("\n\n")}}).filter(function(x){return x.txt});
-      if(!langs.length)return;
-      var idx=Math.min(langs.length-1,Math.floor(_emCycle/(90/langs.length)));
       var et=$("emergencyText"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack");
       var portrait=window.innerHeight>window.innerWidth;
       var avail=Math.max(36,nc.clientHeight-$("nextTitle").offsetHeight-34);
-      var key=idx+"|"+langs[idx].txt+"|"+nc.clientWidth+"x"+avail+"|"+portrait;
+      var key=_emSeg.item+"|"+_emSeg.lang+"|"+_emSeg.txt+"|"+nc.clientWidth+"x"+avail+"|"+portrait;
       if(window._emgKey===key)return; window._emgKey=key;
       track.classList.remove("scrolling");track.style.transform="none";
       et.style.fontSize=portrait?"3.4vw":"2.2vmin";
-      et.innerHTML='<div class="emgSlide">'+langs[idx].txt.split(/\n\n+/).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("")+"</div>";
+      et.innerHTML='<div class="emgSlide">'+_emSeg.txt.split(/\n\n+/).map(function(t){return '<p class="emgPara">'+esc(t)+"</p>"}).join("")+"</div>";
       view.style.height="auto";
       var fs=portrait?3.4:2.2,unit=portrait?"vw":"vmin",minFs=portrait?2.2:1.4;
       while(et.offsetHeight>avail&&fs>minFs){fs-=0.15;et.style.fontSize=fs+unit}
@@ -1530,12 +1538,12 @@ function render(){applyDesign();drawAnalog();
       view.style.height=avail+"px";
       var html=et.innerHTML;et.innerHTML='<div class="emgCopy">'+html+'</div><div class="emgCopy" aria-hidden="true">'+html+'</div>';
       var dist=et.querySelector(".emgCopy").offsetHeight;
-      var dur=Math.max(6,Math.min(90/langs.length-1,dist/42));
+      var dur=Math.max(6,Math.min(24,dist/42));
       track.style.setProperty("--emgDist",(-dist)+"px");track.style.setProperty("--emgDur",dur+"s");
       void track.offsetWidth;track.classList.add("scrolling");
     })();
   }else{
-    $("emergency").style.display="none";$("nextName").style.display="block";$("nextTitle").textContent="Next Iqamah";
+    $("emergency").style.display="none";$("nextName").style.display="block";$("nextTitle").textContent="Next Iqamah";window._emgKey=null;
   }
   setupCamera();
 }
@@ -1655,7 +1663,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-emergency-dedupe-silent-sign-v24 */
+/* masjid-display-build:2027-01-02-emergency-individual-slides-v25 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1733,7 +1741,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-emergency-dedupe-silent-sign-v24";
+    var runningBuild="2027-01-02-emergency-individual-slides-v25";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
