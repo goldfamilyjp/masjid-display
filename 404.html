@@ -1515,15 +1515,16 @@ function render(){applyDesign();drawAnalog();
   if($("sun"))$("sun").textContent="Sunrise "+PrayerCalc.fmt(t.azan.sunrise)+" • Sunset "+PrayerCalc.fmt(t.azan.maghrib);
   var em=(cfg.news||[]).filter(function(n){return n.emergency;});
   var _cdActive=((cur>=Math.max(az,nxt.at-10/60)&&cur<nxt.at)||window._iqamahFocus);
-  /* v28 Ali: EACH emergency news item individually as slide, never combined.
-     Timeline per item: EN 30s -> JP 30s -> ID 30s -> BN 30s -> TA 30s -> UR 30s = 3 minutes
-     (only languages present), then Next Iqamah 15s, then next item. No language title.
-     Countdown starts 5 minutes before Iqamah and suppresses emergency. */
+  /* v31 Ali: ALL emergency items first, each individually, never combined.
+     Per item: EN 30s -> JP 30s -> ID 30s -> BN 30s -> TA 30s -> UR 30s = 3 minutes
+     (only languages present). NO Iqamah between items. After ALL items finish,
+     Next Iqamah box 15s, then repeat. No language title. Auto-fit preserved (v30).
+     Countdown starts 10 minutes before Iqamah and suppresses emergency. */
   var _emSegs=[];
   em.forEach(function(n,ni){
     ["en","jp","id","bn","ta","ur"].forEach(function(L){ if(n[L]&&String(n[L]).trim()) _emSegs.push({type:"em",item:ni,lang:L,txt:String(n[L]),dur:30}); });
-    if(_emSegs.length&&_emSegs[_emSegs.length-1].type==="em") _emSegs.push({type:"iqamah",item:ni,dur:15});
   });
+  if(_emSegs.length) _emSegs.push({type:"iqamah",dur:15}); /* v31: one Iqamah segment after ALL items */
   var _emTotal=_emSegs.reduce(function(a,x){return a+x.dur},0);
   var _emPos=_emTotal?((now.getTime()/1000)%_emTotal):0;
   var _emSeg=null,_emAcc=0;
@@ -1679,7 +1680,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-emergency-autofit-v30 */
+/* masjid-display-build:2027-01-02-emergency-all-then-iqamah-v31 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1757,7 +1758,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-emergency-autofit-v30";
+    var runningBuild="2027-01-02-emergency-all-then-iqamah-v31";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
