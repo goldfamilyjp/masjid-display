@@ -112,7 +112,7 @@
       "emergency": true
     }
   ],
-  "refreshAt": 1798818120065,
+  "refreshAt": 1798818151882,
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
@@ -146,5 +146,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2027-01-01T15:42:01.175Z"
+  "updatedAt": "2027-01-01T15:42:32.397Z"
 }
