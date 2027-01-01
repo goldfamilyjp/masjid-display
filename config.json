@@ -103,16 +103,16 @@
       "emergency": false
     },
     {
-      "en": "🅿️ Parking Appeal: Please use the masjid parking, or nearby coin parking if full. Strictly no parking on roads or elsewhere. Unsure? Ask a masjid volunteer. Thank you.",
-      "jp": "🅿️ 駐車のお願い：モスク駐車場へ。満車時は近くのコインパーキングへ。道路などへの駐車は絶対禁止。分からなければモスクのボランティアへお声がけください。",
-      "id": "🅿️ Permintaan Parkir: Parkir di masjid, jika penuh di coin parking terdekat. Dilarang keras parkir di jalan atau tempat lain. Bingung? Tanya relawan masjid.",
-      "bn": "🅿️ পার্কিং অনুরোধ: মসজিদের পার্কিংয়ে রাখুন, পূর্ণ হলে কাছের কয়েন পার্কিংয়ে। রাস্তায় বা অন্য কোথাও একদম নয়। না বুঝলে মসজিদ ভলান্টিয়ারকে জিজ্ঞেস করুন।",
-      "ta": "🅿️ பார்க்கிங் கோரிக்கை: மஸ்ஜித் பார்க்கிங்கில் நிறுத்தவும், நிறைந்தால் அருகிலுள்ள காயின் பார்க்கிங்கில். சாலையிலோ வேறு இடத்திலோ கண்டிப்பாக வேண்டாம். தெரியாவிட்டால் மஸ்ஜித் தன்னார்வலரிடம் கேளுங்கள்.",
-      "ur": "🅿️ پارکنگ کی درخواست: مسجد کی پارکنگ میں کھڑی کریں، بھری ہو تو قریبی کوائن پارکنگ میں۔ سڑک پر یا کسی اور جگہ ہرگز نہیں۔ سمجھ نہ آئے تو مسجد کے رضاکار سے پوچھیں۔",
+      "en": "🅿️ Islam teaches the rights of neighbours. In shaa Allah, we will try not to disturb our masjid neighbours. Please use masjid parking, or coin parking if full. If unsure where to park, please ask a masjid volunteer.",
+      "jp": "🅿️ イスラームは隣人の権利を教えています。インシャーアッラー、モスクの隣人に迷惑をかけないよう努めましょう。モスク駐車場へ、満車時はコインパーキングへ。分からなければボランティアへ。",
+      "id": "🅿️ Islam mengajarkan hak tetangga. Insya Allah, kita berusaha tidak mengganggu tetangga masjid. Parkir di masjid, jika penuh di coin parking. Jika bingung, tanya relawan masjid.",
+      "bn": "🅿️ ইসলাম প্রতিবেশীর হক শেখায়। ইনশাআল্লাহ, আমরা আমাদের মসজিদের প্রতিবেশীদের বিরক্তির কারণ না হতে চেষ্টা করবো। মসজিদ পার্কিংয়ে রাখুন, ফুল থাকলে কয়েন পার্কিং ব্যবহার করুন। কোথায় পার্কিং করবেন না বুঝলে মসজিদ ভলান্টিয়ারকে জিজ্ঞেস করুন।",
+      "ta": "🅿️ இஸ்லாம் அண்டை வீட்டாரின் உரிமையைக் கற்பிக்கிறது. இன்ஷா அல்லாஹ், மஸ்ஜித் அண்டை வீட்டாருக்குத் தொந்தரவு செய்யாமல் இருக்க முயற்சிப்போம். மஸ்ஜித் பார்க்கிங்கில், நிறைந்தால் காயின் பார்க்கிங்கில் நிறுத்தவும். தெரியாவிட்டால் தன்னார்வலரிடம் கேளுங்கள்.",
+      "ur": "🅿️ اسلام پڑوسی کے حق کی تعلیم دیتا ہے۔ ان شاء اللہ، ہم مسجد کے پڑوسیوں کو تکلیف نہ دینے کی کوشش کریں گے۔ مسجد کی پارکنگ میں، بھری ہو تو کوائن پارکنگ استعمال کریں۔ سمجھ نہ آئے تو رضاکار سے پوچھیں۔",
       "emergency": true
     }
   ],
-  "refreshAt": 1798818998436,
+  "refreshAt": 1798819684366,
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
@@ -146,5 +146,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2027-01-01T15:56:39.148Z"
+  "updatedAt": "2027-01-01T16:08:05.307Z"
 }
