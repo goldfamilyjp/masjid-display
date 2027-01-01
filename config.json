@@ -70,34 +70,49 @@
       "en": "🕌 Masjid construction is ongoing — please donate for the masjid's development and build your house in Paradise.",
       "jp": "🕌 モスクの工事が進んでいます。モスクの発展のためにご寄付をお願いします。天国に自分の家を建てましょう。",
       "id": "🕌 Pembangunan masjid sedang berjalan — silakan berdonasi untuk pengembangan masjid dan bangun rumah Anda di surga.",
+      "bn": "",
+      "ta": "",
+      "ur": "",
       "emergency": true
     },
     {
       "en": "Please keep mobile phones silent during prayer",
       "jp": "礼拝中は携帯電話をマナーモードにしてください",
       "id": "Mohon matikan suara ponsel selama shalat",
+      "bn": "",
+      "ta": "",
+      "ur": "",
       "emergency": false
     },
     {
       "en": "Jumu'ah Khutbah 12:30, Jumu'ah 1 at 1:00, Jumu'ah 2 at 1:30",
       "jp": "金曜礼拝の説教は12:30、1回目は13:00、2回目は13:30です",
       "id": "Khutbah Jumat 12:30, Jumat 1 pukul 13:00, Jumat 2 pukul 13:30",
+      "bn": "",
+      "ta": "",
+      "ur": "",
       "emergency": false
     },
     {
       "en": "Welcome to Shin-Anjo Masjid",
       "jp": "新安城マスジドへようこそ",
       "id": "Selamat datang di Masjid Shin-Anjo",
+      "bn": "",
+      "ta": "",
+      "ur": "",
       "emergency": false
     },
     {
       "en": "Parking Request: Please park properly in the masjid parking. If it is full, please use a nearby coin parking. Strictly do not park on the road or anywhere else. If you are unsure where to park, please ask the masjid staff. We regularly receive complaints about parking, so please park correctly. Thank you for your cooperation.",
       "jp": "駐車のお願い：モスクの駐車場に正しく駐車してください。満車の場合は、近くのコインパーキングをご利用ください。道路やその他の場所への駐車は絶対にしないでください。駐車場所が分からない場合は、モスクの担当者にお声がけください。駐車に関する苦情がよくありますので、正しい駐車にご協力お願いいたします。",
       "id": "Permintaan Parkir: Silakan parkir dengan benar di area parkir masjid. Jika penuh, silakan gunakan coin parking terdekat. Dilarang keras parkir di jalan atau di tempat lain. Jika bingung, silakan tanya pengurus masjid. Kami sering menerima keluhan soal parkir, mohon parkir dengan tertib. Terima kasih atas kerja samanya.",
+      "bn": "পার্কিং অনুরোধ: অনুগ্রহ করে মসজিদের পার্কিংয়ে ঠিকমতো পার্কিং করুন। পার্কিং পূর্ণ থাকলে কাছের কয়েন পার্কিং ব্যবহার করুন। রাস্তায় বা অন্য কোথাও একদম পার্কিং করবেন না। কোথায় পার্কিং করবেন বুঝতে না পারলে মসজিদের দায়িত্বে থাকা ব্যক্তিদের জিজ্ঞেস করুন। পার্কিং নিয়ে নিয়মিত অভিযোগ আসে, তাই অনুগ্রহ করে সঠিকভাবে পার্কিং করুন। সহযোগিতার জন্য ধন্যবাদ।",
+      "ta": "பார்க்கிங் கோரிக்கை: தயவுசெய்து மஸ்ஜித் பார்க்கிங்கில் சரியாக நிறுத்தவும். நிறைந்திருந்தால், அருகிலுள்ள காயின் பார்க்கிங்கைப் பயன்படுத்தவும். சாலையிலோ வேறு எங்குமோ கண்டிப்பாக நிறுத்தாதீர்கள். எங்கு நிறுத்துவது என்று தெரியாவிட்டால், மஸ்ஜித் பொறுப்பாளர்களிடம் கேளுங்கள். பார்க்கிங் குறித்து தொடர்ந்து புகார்கள் வருகின்றன, எனவே சரியாக நிறுத்தவும். உங்கள் ஒத்துழைப்புக்கு நன்றி.",
+      "ur": "پارکنگ کی درخواست: براہ کرم مسجد کی پارکنگ میں صحیح طریقے سے گاڑی کھڑی کریں۔ اگر پارکنگ بھری ہو تو قریب کی کوائن پارکنگ استعمال کریں۔ سڑک پر یا کسی اور جگہ ہرگز پارکنگ نہ کریں۔ اگر سمجھ نہ آئے کہ کہاں پارک کریں تو مسجد کے ذمہ داروں سے پوچھیں۔ پارکنگ کے بارے میں ہمیں باقاعدہ شکایات ملتی ہیں، اس لیے براہ کرم صحیح طریقے سے پارکنگ کریں۔ آپ کے تعاون کا شکریہ۔",
       "emergency": true
     }
   ],
-  "refreshAt": 1798816865604,
+  "refreshAt": 1798817265326,
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
@@ -131,5 +146,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2027-01-01T15:21:06.685Z"
+  "updatedAt": "2027-01-01T15:27:46.307Z"
 }
