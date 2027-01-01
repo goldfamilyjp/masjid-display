@@ -70,25 +70,25 @@
       "en": "🕌 Masjid construction is ongoing — please donate for the masjid's development and build your house in Paradise.",
       "jp": "🕌 モスクの工事が進んでいます。モスクの発展のためにご寄付をお願いします。天国に自分の家を建てましょう。",
       "id": "🕌 Pembangunan masjid sedang berjalan — silakan berdonasi untuk pengembangan masjid dan bangun rumah Anda di surga.",
-      "emergency": false
+      "emergency": true
     },
     {
       "en": "Please keep mobile phones silent during prayer",
       "jp": "礼拝中は携帯電話をマナーモードにしてください",
       "id": "Mohon matikan suara ponsel selama shalat",
-      "emergency": false
+      "emergency": true
     },
     {
       "en": "Jumu'ah Khutbah 12:30, Jumu'ah 1 at 1:00, Jumu'ah 2 at 1:30",
       "jp": "金曜礼拝の説教は12:30、1回目は13:00、2回目は13:30です",
       "id": "Khutbah Jumat 12:30, Jumat 1 pukul 13:00, Jumat 2 pukul 13:30",
-      "emergency": false
+      "emergency": true
     },
     {
       "en": "Welcome to Shin-Anjo Masjid",
       "jp": "新安城マスジドへようこそ",
       "id": "Selamat datang di Masjid Shin-Anjo",
-      "emergency": false
+      "emergency": true
     },
     {
       "en": "We are happy to see you",
@@ -97,7 +97,7 @@
       "emergency": false
     }
   ],
-  "refreshAt": 1798812628424,
+  "refreshAt": 1798812694716,
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
@@ -131,5 +131,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2027-01-01T14:10:29.296Z"
+  "updatedAt": "2027-01-01T14:11:35.659Z"
 }
