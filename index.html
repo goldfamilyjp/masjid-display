@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-kaaba-photo-top-right-v48 */
+/* masjid-display-build:2027-01-02-kaaba-centre-glass-v49 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-kaaba-photo-top-right-v48";
+    var runningBuild="2027-01-02-kaaba-centre-glass-v49";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1930,4 +1930,8 @@ body.style-modern tbody tr:nth-child(2) td{line-height:.9!important}
 .ishraq-under{position:static!important;transform:none!important;display:block!important;margin-top:.04em!important;font-size:.32em!important;line-height:1!important}</style><style id="kaaba-top-right-v48">/* Kaaba cube is at 68%/68% in source photo: place photo top-right, not full-cover */
 @media (orientation:portrait){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:auto,auto,128% auto!important;background-position:0 0,0 0,right 0 top -2vh!important;background-repeat:no-repeat!important}}
 @media (orientation:landscape){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:auto,auto,76% auto!important;background-position:0 0,0 0,right 0 top -16vh!important;background-repeat:no-repeat!important}}
+</style><style id="kaaba-centre-glass-v49">/* Ali: Kaaba centre screen, whole courtyard visible, Jumuah/Awwal cards glass */
+@media (orientation:portrait){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:auto,auto,145% auto!important;background-position:0 0,0 0,100% 42%!important}}
+@media (orientation:landscape){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:auto,auto,150% auto!important;background-position:0 0,0 0,100% 100%!important}}
+#right>.card,#jumuah .jcard,body.style-modern #right>.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(10,35,50,.16) 55%,rgba(5,20,35,.20))!important;backdrop-filter:blur(5px) saturate(1.2)!important;-webkit-backdrop-filter:blur(5px) saturate(1.2)!important;border:1.5px solid rgba(255,255,255,.38)!important}
 </style></body></html>
