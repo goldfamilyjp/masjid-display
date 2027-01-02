@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-ishraq-fit-v43 */
+/* masjid-display-build:2027-01-02-ishraq-fit-v44 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-ishraq-fit-v43";
+    var runningBuild="2027-01-02-ishraq-fit-v44";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1923,4 +1923,7 @@ body.style-modern tbody tr:nth-child(2) td:first-child{margin-bottom:.15vh!impor
 body.style-modern tbody tr:nth-child(2) td:nth-child(3){position:static!important}
 .ishraq-under{position:absolute!important;left:50%!important;bottom:.35vh!important;transform:translateX(-50%)!important;font-size:2.1vmin!important;line-height:1!important;white-space:nowrap!important;z-index:3!important}
 @media (orientation:portrait){.ishraq-under{font-size:2.6vw!important;bottom:.3vh!important}}
-</style></body></html>
+</style><style id="ishraq-fit-v44">body.style-modern tbody tr:nth-child(2){justify-content:center!important;padding-top:.2vh!important;padding-bottom:1.7vh!important;gap:0!important}
+body.style-modern tbody tr:nth-child(2) td:first-child{margin-top:0!important;margin-bottom:.1vh!important}
+body.style-modern tbody tr:nth-child(2) td{line-height:.9!important}
+.ishraq-under{bottom:.25vh!important}</style></body></html>
