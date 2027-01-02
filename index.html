@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-time-of-day-important-news-v35 */
+/* masjid-display-build:2027-01-02-sunrise-no-labels-v36 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-time-of-day-important-news-v35";
+    var runningBuild="2027-01-02-sunrise-no-labels-v36";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1908,4 +1908,4 @@ body.tod-night #weatherFx{background:radial-gradient(circle at 89% 6%,rgba(240,2
 function phase(){var q=(location.search.match(/[?&]tod=(morning|noon|afternoon|evening|night)/)||[])[1];if(q)return "tod-"+q;var h=new Date().getHours();if(h>=5&&h<11)return "tod-morning";if(h>=11&&h<15)return "tod-noon";if(h>=15&&h<17)return "tod-afternoon";if(h>=17&&h<20)return "tod-evening";return "tod-night"}
 function apply(){var want=phase();names.forEach(function(n){if(n!==want)document.body.classList.remove(n)});if(!document.body.classList.contains(want))document.body.classList.add(want)}
 apply();setInterval(apply,5000);})();
-</script></body></html>
+</script><style id="sunrise-no-azan-iqamah-v36">/* Ali 2027-01-02: Sunrise/Ishraq row has no Azan/Iqamah labels */body.style-modern tbody tr:nth-child(2) td:nth-child(2)::before,body.style-modern tbody tr:nth-child(2) td:nth-child(3)::before{content:none!important;display:none!important}</style></body></html>
