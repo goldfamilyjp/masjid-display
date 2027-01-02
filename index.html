@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-kaaba-up-clock-v40 */
+/* masjid-display-build:2027-01-02-ishraq-fit-v41 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-kaaba-up-clock-v40";
+    var runningBuild="2027-01-02-ishraq-fit-v41";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1912,4 +1912,8 @@ apply();setInterval(apply,1000);})();
 @media (orientation:landscape){body.style-modern tbody tr:nth-child(2) td:nth-child(3){font-size:6.85vmin!important;line-height:.98!important}body.style-modern tbody tr.next:nth-child(2) td:nth-child(3),body.style-modern tbody tr.current:nth-child(2) td:nth-child(3){font-size:7.6vmin!important}}
 @media (orientation:portrait){body.style-modern tbody tr:nth-child(2) td:nth-child(3){font-size:6.25vw!important;line-height:.98!important}body.style-modern tbody tr.next:nth-child(2) td:nth-child(3),body.style-modern tbody tr.current:nth-child(2) td:nth-child(3){font-size:7vw!important}}
 .ishraq-under{font-size:.34em!important;line-height:1.05!important;margin-top:.02em!important}
+</style><style id="ishraq-fit-v41">/* fit Ishraq label inside Sunrise card */
+body.style-modern tbody tr:nth-child(2){gap:.05vh!important;padding-top:.35vh!important;padding-bottom:.35vh!important;overflow:hidden!important}
+body.style-modern tbody tr:nth-child(2) td{line-height:.94!important;margin-top:0!important;margin-bottom:0!important}
+.ishraq-under{font-size:.30em!important;line-height:1!important;margin-top:0!important}
 </style></body></html>
