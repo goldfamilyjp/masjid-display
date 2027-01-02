@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-news-fit-v65 */
+/* masjid-display-build:2027-01-02-news-fit2-v66 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-news-fit-v65";
+    var runningBuild="2027-01-02-news-fit2-v66";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1949,4 +1949,4 @@ body.style-modern tbody tr{overflow:visible!important}
 </style><style id="news-no-overlap-v57">#nextBox{overflow:hidden!important;position:relative!important}#emergency{height:auto!important;max-height:calc(100% - 1vmin)!important;overflow:hidden!important}</style><style id="vertical-view-v58">body.view-vertical,body.view-vertical2{position:fixed!important;width:100vw!important;height:100vh!important;top:50%!important;left:50%!important;overflow:hidden!important}
 body.view-vertical{transform:translate(-50%,-50%) rotate(90deg)!important}
 body.view-vertical2{transform:translate(-50%,-50%) rotate(-90deg)!important}</style>
-<script>if(location.search.indexOf('view=vertical2')>-1)document.body.classList.add('view-vertical2');else if(location.search.indexOf('view=vertical')>-1){document.body.classList.add('view-vertical');setInterval(function(){document.body.classList.add('view-vertical')},1000)}</script><style id="hadith-no-overlap-v62">#awwalBarWrap{overflow:hidden!important;max-height:12vh!important}#awwalHadith{overflow:hidden!important;max-height:10vh!important;line-height:1.25!important}</style><style id="news-bigger-v63">#emergencyText{font-size:3.9vmin!important;line-height:1.3!important;font-weight:900!important}@media(orientation:portrait){#emergencyText{font-size:5.2vw!important}}</style><style id="azan-label-clip-v64">body.style-modern tbody td{overflow:hidden!important;position:relative!important}header,#clock{overflow:hidden!important}</style></body></html>
+<script>if(location.search.indexOf('view=vertical2')>-1)document.body.classList.add('view-vertical2');else if(location.search.indexOf('view=vertical')>-1){document.body.classList.add('view-vertical');setInterval(function(){document.body.classList.add('view-vertical')},1000)}</script><style id="hadith-no-overlap-v62">#awwalBarWrap{overflow:hidden!important;max-height:12vh!important}#awwalHadith{overflow:hidden!important;max-height:10vh!important;line-height:1.25!important}</style><style id="news-bigger-v63">#emergencyText{font-size:3.3vmin!important;line-height:1.3!important;font-weight:900!important}@media(orientation:portrait){#emergencyText{font-size:5.2vw!important}}</style><style id="azan-label-clip-v64">body.style-modern tbody td{overflow:hidden!important;position:relative!important}header,#clock{overflow:hidden!important}</style></body></html>
