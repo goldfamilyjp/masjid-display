@@ -1420,7 +1420,7 @@ function applyWeather(w){
   var el=$("weather");if(!el)return;
   var info=wxInfo(w&&w.code!=null?w.code:-1,w?w.isDay:(new Date().getHours()>=6&&new Date().getHours()<18));
   var row=el.querySelector(".wrow");
-  var _loc=(cfg&&cfg.location?String(cfg.location).split(',')[0].trim():"Anjo")||"Anjo";if(row)row.innerHTML='<span class="wloc">'+wxPin()+' '+_loc+'</span><span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>';
+  var _loc=(cfg&&cfg.location?String(cfg.location).split(',')[0].trim():"Anjo")||"Anjo";if(row)row.innerHTML='<span class="wloc">'+wxPin()+' '+_loc+'</span><span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>'+(w&&w.wind!=null?'<span class="wwind">💨 '+Math.round(w.wind)+' km/h</span>':'');
   if(w&&w.daily)renderForecast(w.daily);
   document.body.classList.remove("wx-day","wx-evening","wx-night","wx-cloud","wx-rain","wx-snow");
   document.body.classList.add(info.fx);
@@ -1430,16 +1430,16 @@ function maybeLoadWeather(){
   var lat=(cfg.lat!=null?cfg.lat:34.9595),lng=(cfg.lng!=null?cfg.lng:137.096);
   var key=lat.toFixed(3)+","+lng.toFixed(3),cached=null;
   try{cached=JSON.parse(localStorage.getItem("masjidWeather"));}catch(e){}
-  if(cached&&cached.key===key){applyWeather(cached);if(cached.daily&&Date.now()-cached.at<30*60*1000){_wxNext=cached.at+30*60*1000;return;}}
+  if(cached&&cached.key===key&&cached.wind!=null){applyWeather(cached);if(cached.daily&&Date.now()-cached.at<30*60*1000){_wxNext=cached.at+30*60*1000;return;}}
   else if(_wxKey!==key){applyWeather(null);}
   _wxKey=key;_wxNext=Date.now()+10*60*1000;
   if(!window.fetch)return;
-  var url="https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lng)+"&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4&timezone=auto";
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lng)+"&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4&timezone=auto";
   var opts={};try{var ctl=new AbortController();opts.signal=ctl.signal;setTimeout(function(){ctl.abort();},8000);}catch(e){}
   fetch(url,opts).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
     var c=j&&j.current;if(!c)throw new Error("no current");
     var daily=[];try{var dd=j.daily||{};(dd.time||[]).slice(0,4).forEach(function(t,i){daily.push({d:t,code:(dd.weather_code||[])[i],max:(dd.temperature_2m_max||[])[i],min:(dd.temperature_2m_min||[])[i]});});}catch(e){}
-    var w={temp:c.temperature_2m,code:c.weather_code,isDay:!!c.is_day,daily:daily,at:Date.now(),key:key};
+    var w={temp:c.temperature_2m,code:c.weather_code,isDay:!!c.is_day,wind:c.wind_speed_10m,daily:daily,at:Date.now(),key:key};
     try{localStorage.setItem("masjidWeather",JSON.stringify(w));}catch(e){}
     _wxNext=Date.now()+30*60*1000;applyWeather(w);
   }).catch(function(){/* offline: keep cached weather/effect */});
@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-kaaba-centre-glass-v49 */
+/* masjid-display-build:2027-01-02-wind-speed-v50 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-kaaba-centre-glass-v49";
+    var runningBuild="2027-01-02-wind-speed-v50";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
