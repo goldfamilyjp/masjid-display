@@ -1538,7 +1538,7 @@ function render(){applyDesign();drawAnalog();
   var _emSeg=null,_emAcc=0;
   for(var _si=0;_si<_emSegs.length;_si++){ if(_emPos<_emAcc+_emSegs[_si].dur){_emSeg=_emSegs[_si];break;} _emAcc+=_emSegs[_si].dur; }
   if(em.length&&!_cdActive&&_emSeg&&_emSeg.type==="em"){
-    document.body.classList.add("emg-on");$("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Emergency News";
+    document.body.classList.add("emg-on");$("emergency").style.display="block";$("nextName").style.display="none";$("countdown").style.display="none";$("nextTitle").textContent="Important News";
     (function(){var esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
       var et=$("emergencyText"),nc=$("nextCard"),view=$("emgView"),track=$("emgTrack"),emg=$("emergency");
       var portrait=window.innerHeight>window.innerWidth;
@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-time-of-day-bg-v34 */
+/* masjid-display-build:2027-01-02-time-of-day-important-news-v35 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-time-of-day-bg-v34";
+    var runningBuild="2027-01-02-time-of-day-important-news-v35";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
