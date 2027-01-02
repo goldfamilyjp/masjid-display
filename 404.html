@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-ishraq-fit-v44 */
+/* masjid-display-build:2027-01-02-kaaba-zoom-ishraq-close-v45 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-ishraq-fit-v44";
+    var runningBuild="2027-01-02-kaaba-zoom-ishraq-close-v45";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1893,11 +1893,11 @@ setInterval(loadConfig,20000);
 setInterval(rotateSlide,20000);
 setInterval(rotateNews,1000);
 </script><div id="iqamahAlert" style="display:none;position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 35%,#14532d,#04101f 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;box-sizing:border-box"><div style="font-size:16vmin;line-height:1">🕌</div><div id="iqamahAlertEn" style="font-size:9vmin;font-weight:900;line-height:1.1;color:#ffe9a8"></div><div id="iqamahAlertJp" style="font-size:6vmin;font-weight:800;line-height:1.25"></div><div id="iqamahAlertId" style="font-size:6vmin;font-weight:800;line-height:1.25;color:#8ff5c8"></div></div><div id="silent" style="display:none;position:fixed;inset:0;z-index:95;padding:4vmin;box-sizing:border-box;background:#04101f;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center"><div style="animation:shake 1s infinite;line-height:0"><svg viewBox="0 0 100 100" style="height:26vmin;width:26vmin" role="img" aria-label="Mobile silent"><rect x="34" y="14" width="32" height="72" rx="7" fill="#fff"/><rect x="40" y="24" width="20" height="44" fill="#0a2150"/><circle cx="50" cy="78" r="3.5" fill="#0a2150"/><circle cx="50" cy="50" r="44" fill="none" stroke="#ef4444" stroke-width="10"/><line x1="19" y1="81" x2="81" y2="19" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/></svg><div style="font-size:10vmin;line-height:1.2">📵🔕</div></div><div style="font-size:8vmin;font-weight:900">📵🔕 Please Silent Your Mobile 🔕📵</div><div style="font-size:5vmin;color:#ffe9a8">📵 携帯電話をマナーモードにしてください 🔕<br>📵 Mohon matikan suara ponsel 🔕</div></div><style>@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><style>#hadithBar,footer{animation:none!important}</style><script>/* Ali 2026-12-23 match IslamicFinder Maghrib ceil +1min */(function(){if(window.PrayerCalc&&!PrayerCalc._magPlus){var o=PrayerCalc.compute;PrayerCalc.compute=function(){var r=o.apply(this,arguments);if(r){if(r.dhuhr!=null)r.dhuhr+=2/60;if(r.maghrib!=null)r.maghrib+=1/60;if(r.isha!=null)r.isha+=1/60}return r};PrayerCalc._magPlus=1}})();</script><style id="time-of-day-bg-v34">/* Ali 2027-01-02 v34: morning/noon/afternoon/evening/night views, Kaaba up-centre */
-body.tod-morning{background:linear-gradient(100deg,rgba(20,40,70,.55),rgba(70,90,110,.34) 48%,rgba(120,90,50,.26)),radial-gradient(75vmax 48vmax at 14% 10%,rgba(255,205,130,.45),rgba(255,170,110,.16) 38%,transparent 62%),linear-gradient(180deg,rgba(150,195,235,.28),transparent 48%),url('kaaba.jpg') center 62%/cover no-repeat!important}
-body.tod-noon{background:linear-gradient(100deg,rgba(2,55,80,.50),rgba(0,105,110,.30) 48%,rgba(0,90,90,.22)),radial-gradient(80vmax 50vmax at 50% -12%,rgba(255,240,170,.50),rgba(255,220,120,.16) 40%,transparent 64%),linear-gradient(180deg,rgba(125,211,252,.30),transparent 50%),url('kaaba.jpg') center 62%/cover no-repeat!important}
-body.tod-afternoon{background:linear-gradient(100deg,rgba(35,50,60,.54),rgba(90,80,45,.34) 50%,rgba(130,80,35,.26)),radial-gradient(78vmax 48vmax at 86% 8%,rgba(255,205,110,.46),rgba(255,160,80,.15) 40%,transparent 62%),linear-gradient(180deg,rgba(180,210,235,.20),transparent 48%),url('kaaba.jpg') center 62%/cover no-repeat!important}
-body.tod-evening{background:linear-gradient(100deg,rgba(24,10,42,.60),rgba(85,28,55,.42) 50%,rgba(140,55,28,.30)),radial-gradient(78vmax 48vmax at 86% 22%,rgba(255,165,85,.52),rgba(225,80,90,.18) 42%,transparent 66%),linear-gradient(180deg,rgba(90,50,110,.24),transparent 55%),url('kaaba.jpg') center 62%/cover no-repeat!important}
-body.tod-night{background:linear-gradient(100deg,rgba(1,10,30,.66),rgba(3,24,55,.48) 50%,rgba(1,12,32,.36)),radial-gradient(70vmax 45vmax at 86% -4%,rgba(195,215,255,.22),transparent 54%),url('kaaba.jpg') center 62%/cover no-repeat!important}
+body.tod-morning{background:linear-gradient(100deg,rgba(20,40,70,.55),rgba(70,90,110,.34) 48%,rgba(120,90,50,.26)),radial-gradient(75vmax 48vmax at 14% 10%,rgba(255,205,130,.45),rgba(255,170,110,.16) 38%,transparent 62%),linear-gradient(180deg,rgba(150,195,235,.28),transparent 48%),url('kaaba.jpg') center 68%/auto 138% no-repeat!important}
+body.tod-noon{background:linear-gradient(100deg,rgba(2,55,80,.50),rgba(0,105,110,.30) 48%,rgba(0,90,90,.22)),radial-gradient(80vmax 50vmax at 50% -12%,rgba(255,240,170,.50),rgba(255,220,120,.16) 40%,transparent 64%),linear-gradient(180deg,rgba(125,211,252,.30),transparent 50%),url('kaaba.jpg') center 68%/auto 138% no-repeat!important}
+body.tod-afternoon{background:linear-gradient(100deg,rgba(35,50,60,.54),rgba(90,80,45,.34) 50%,rgba(130,80,35,.26)),radial-gradient(78vmax 48vmax at 86% 8%,rgba(255,205,110,.46),rgba(255,160,80,.15) 40%,transparent 62%),linear-gradient(180deg,rgba(180,210,235,.20),transparent 48%),url('kaaba.jpg') center 68%/auto 138% no-repeat!important}
+body.tod-evening{background:linear-gradient(100deg,rgba(24,10,42,.60),rgba(85,28,55,.42) 50%,rgba(140,55,28,.30)),radial-gradient(78vmax 48vmax at 86% 22%,rgba(255,165,85,.52),rgba(225,80,90,.18) 42%,transparent 66%),linear-gradient(180deg,rgba(90,50,110,.24),transparent 55%),url('kaaba.jpg') center 68%/auto 138% no-repeat!important}
+body.tod-night{background:linear-gradient(100deg,rgba(1,10,30,.66),rgba(3,24,55,.48) 50%,rgba(1,12,32,.36)),radial-gradient(70vmax 45vmax at 86% -4%,rgba(195,215,255,.22),transparent 54%),url('kaaba.jpg') center 68%/auto 138% no-repeat!important}
 body.tod-morning #weatherFx{background:radial-gradient(circle at 13% 12%,rgba(255,225,165,.55),rgba(255,190,120,.16) 20%,transparent 44%)!important}
 body.tod-noon #weatherFx{background:radial-gradient(circle at 50% 2%,rgba(255,245,190,.60),rgba(255,225,130,.18) 22%,transparent 46%)!important}
 body.tod-afternoon #weatherFx{background:radial-gradient(circle at 87% 9%,rgba(255,225,160,.55),rgba(255,190,105,.16) 20%,transparent 44%)!important}
@@ -1926,4 +1926,4 @@ body.style-modern tbody tr:nth-child(2) td:nth-child(3){position:static!importan
 </style><style id="ishraq-fit-v44">body.style-modern tbody tr:nth-child(2){justify-content:center!important;padding-top:.2vh!important;padding-bottom:1.7vh!important;gap:0!important}
 body.style-modern tbody tr:nth-child(2) td:first-child{margin-top:0!important;margin-bottom:.1vh!important}
 body.style-modern tbody tr:nth-child(2) td{line-height:.9!important}
-.ishraq-under{bottom:.25vh!important}</style></body></html>
+.ishraq-under{bottom:.25vh!important}</style><style id="ishraq-close-v45">.ishraq-under{bottom:.9vh!important}</style></body></html>
