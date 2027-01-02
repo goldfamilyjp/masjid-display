@@ -1482,7 +1482,7 @@ function nextIqamah(t){
   return{key:"fajr",name:"Fajr",at:iq+24,azanAt:az+24,tomorrow:true};
 }
 
-function applyDesign(){if(!cfg)return;var st=cfg.settings||{};document.documentElement.classList.add("design-ready");try{localStorage.setItem("masjidDesign",JSON.stringify({layoutStyle:st.layoutStyle||"current",theme:st.theme||"haramain",orientation:st.orientation||"auto"}));}catch(e){}var _wx=(document.body.className.match(/wx-[a-z]+/)||[""])[0];var _tod=(document.body.className.match(/tod-[a-z]+/)||[""])[0];document.body.className="style-"+(st.layoutStyle||"current")+" theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"")+(window._iqamahFocus?" iqamah-focus":"")+(_wx?" "+_wx:"")+(_tod?" "+_tod:"");
+function applyDesign(){if(!cfg)return;var st=cfg.settings||{};document.documentElement.classList.add("design-ready");try{localStorage.setItem("masjidDesign",JSON.stringify({layoutStyle:st.layoutStyle||"current",theme:st.theme||"haramain",orientation:st.orientation||"auto"}));}catch(e){}var _wx=(document.body.className.match(/wx-[a-z]+/)||[""])[0];var _tod=(document.body.className.match(/tod-[a-z]+/)||[""])[0];document.body.className="style-"+(st.layoutStyle||"current")+" theme-"+(st.theme||"haramain")+" orient-"+(st.orientation||"auto")+(new Date().getDay()===5?" friday":"")+(window._jumuahActive?" jumuah-active":"")+(window._iqamahFocus?" iqamah-focus":"")+(_wx?" "+_wx:"")+(_tod?" "+_tod:"")+(location.search.indexOf("view=vertical")>-1?" view-vertical":"");
  var ct=st.clockType||"both";$("analog").style.display=(ct==="digital")?"none":"block";
  $("clock").style.display=(ct==="analog")?"none":"block";
  if(!$("ticks").innerHTML){var t="";for(var i=0;i<12;i++){var a=i*Math.PI/6,x1=50+40*Math.sin(a),y1=50-40*Math.cos(a),x2=50+45*Math.sin(a),y2=50-45*Math.cos(a);
@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-vertical-fit-v60 */
+/* masjid-display-build:2027-01-02-vertical-stable-v61 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-vertical-fit-v60";
+    var runningBuild="2027-01-02-vertical-stable-v61";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
