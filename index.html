@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-ishraq-fit-v42 */
+/* masjid-display-build:2027-01-02-ishraq-fit-v43 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-ishraq-fit-v42";
+    var runningBuild="2027-01-02-ishraq-fit-v43";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1919,4 +1919,8 @@ body.style-modern tbody tr:nth-child(2) td{line-height:.94!important;margin-top:
 </style><style id="ishraq-fit-v42">body.style-modern tbody tr:nth-child(2){justify-content:center!important;gap:0!important;padding:.15vh .5vw!important}
 body.style-modern tbody tr:nth-child(2) td{line-height:.86!important;padding-top:0!important;padding-bottom:0!important}
 body.style-modern tbody tr:nth-child(2) td:first-child{margin-bottom:.15vh!important;line-height:.95!important}
-.ishraq-under{font-size:.30em!important;line-height:.95!important}</style></body></html>
+.ishraq-under{font-size:.30em!important;line-height:.95!important}</style><style id="ishraq-fit-v43">body.style-modern tbody tr:nth-child(2){position:relative!important;justify-content:flex-start!important;padding-top:.6vh!important}
+body.style-modern tbody tr:nth-child(2) td:nth-child(3){position:static!important}
+.ishraq-under{position:absolute!important;left:50%!important;bottom:.35vh!important;transform:translateX(-50%)!important;font-size:2.1vmin!important;line-height:1!important;white-space:nowrap!important;z-index:3!important}
+@media (orientation:portrait){.ishraq-under{font-size:2.6vw!important;bottom:.3vh!important}}
+</style></body></html>
