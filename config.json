@@ -50,7 +50,7 @@
   "jumuah": {
     "jamaats": [
       {
-        "azan": "11:56",
+        "azan": "11:57",
         "khutbah": "12:10",
         "iqamah": "12:25"
       },
@@ -112,7 +112,7 @@
       "emergency": true
     }
   ],
-  "refreshAt": 1798819764279,
+  "refreshAt": 1798851671100,
   "settings": {
     "slideSeconds": 12,
     "slidesEnabled": true,
@@ -146,5 +146,5 @@
     }
   ],
   "timezone": "Asia/Tokyo",
-  "updatedAt": "2027-01-01T16:09:25.190Z"
+  "updatedAt": "2027-01-02T01:01:11.854Z"
 }
