@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-kaaba-top-right-v47 */
+/* masjid-display-build:2027-01-02-kaaba-photo-top-right-v48 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-kaaba-top-right-v47";
+    var runningBuild="2027-01-02-kaaba-photo-top-right-v48";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1927,4 +1927,7 @@ body.style-modern tbody tr:nth-child(2) td:nth-child(3){position:static!importan
 body.style-modern tbody tr:nth-child(2) td:first-child{margin-top:0!important;margin-bottom:.1vh!important}
 body.style-modern tbody tr:nth-child(2) td{line-height:.9!important}
 .ishraq-under{bottom:.25vh!important}</style><style id="ishraq-close-v45">.ishraq-under{bottom:.9vh!important}</style><style id="ishraq-with-time-v47">body.style-modern tbody tr:nth-child(2){padding-bottom:.35vh!important;justify-content:center!important}
-.ishraq-under{position:static!important;transform:none!important;display:block!important;margin-top:.04em!important;font-size:.32em!important;line-height:1!important}</style></body></html>
+.ishraq-under{position:static!important;transform:none!important;display:block!important;margin-top:.04em!important;font-size:.32em!important;line-height:1!important}</style><style id="kaaba-top-right-v48">/* Kaaba cube is at 68%/68% in source photo: place photo top-right, not full-cover */
+@media (orientation:portrait){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:auto,auto,128% auto!important;background-position:0 0,0 0,right 0 top -2vh!important;background-repeat:no-repeat!important}}
+@media (orientation:landscape){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:auto,auto,76% auto!important;background-position:0 0,0 0,right 0 top -16vh!important;background-repeat:no-repeat!important}}
+</style></body></html>
