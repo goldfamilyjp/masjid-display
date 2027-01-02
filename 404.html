@@ -1420,7 +1420,7 @@ function applyWeather(w){
   var el=$("weather");if(!el)return;
   var info=wxInfo(w&&w.code!=null?w.code:-1,w?w.isDay:(new Date().getHours()>=6&&new Date().getHours()<18));
   var row=el.querySelector(".wrow");
-  var _loc=(cfg&&cfg.location?String(cfg.location).split(',')[0].trim():"Anjo")||"Anjo";if(row)row.innerHTML='<span class="wloc">'+wxPin()+' '+_loc+'</span><span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>'+(w&&w.wind!=null?'<span class="wwind">💨 '+Math.round(w.wind/3.6)+' m/s</span>':'');
+  var _loc=(cfg&&cfg.location?String(cfg.location).split(',')[0].trim():"Anjo")||"Anjo";if(row)row.innerHTML='<span class="wloc">'+wxPin()+' '+_loc+'</span><span class="wicon">'+info.icon+'</span><span class="wtemp">'+(w&&w.temp!=null?Math.round(w.temp)+"°C":"--°C")+'</span><span class="wlabel">'+info.label+'</span>'+(w&&w.wind!=null?'<span class="wwind">💨 Wind '+Math.round(w.wind/3.6)+' m/s</span>':'');
   if(w&&w.daily)renderForecast(w.daily);
   document.body.classList.remove("wx-day","wx-evening","wx-night","wx-cloud","wx-rain","wx-snow");
   document.body.classList.add(info.fx);
@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-wind-ms-v51 */
+/* masjid-display-build:2027-01-02-wind-label-stable-v52 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-wind-ms-v51";
+    var runningBuild="2027-01-02-wind-label-stable-v52";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1934,4 +1934,4 @@ body.style-modern tbody tr:nth-child(2) td{line-height:.9!important}
 @media (orientation:portrait){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:auto,auto,145% auto!important;background-position:0 0,0 0,100% 42%!important}}
 @media (orientation:landscape){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:auto,auto,150% auto!important;background-position:0 0,0 0,100% 100%!important}}
 #right>.card,#jumuah .jcard,body.style-modern #right>.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(10,35,50,.16) 55%,rgba(5,20,35,.20))!important;backdrop-filter:blur(5px) saturate(1.2)!important;-webkit-backdrop-filter:blur(5px) saturate(1.2)!important;border:1.5px solid rgba(255,255,255,.38)!important}
-</style></body></html>
+</style><style id="kaaba-stable-v52">body{transition:none!important}</style></body></html>
