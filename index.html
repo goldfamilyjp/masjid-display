@@ -1686,7 +1686,7 @@ function loadConfig(){
   });
 }
 
-/* masjid-display-build:2027-01-02-kaaba-stay-clear-v54 */
+/* masjid-display-build:2027-01-02-wind-bold-v55 */
 /* Auto-fullscreen (Ali, 2026-12-23): attempt on load/pageshow/focus/visibility return,
    enter on ANY interaction (tap/click/any key incl. TV remote), wake lock re-requested.
    Normal browsers reject fullscreen without a user gesture: failures are caught silently,
@@ -1764,7 +1764,7 @@ function checkForNewCode(){
     _codeCheckBusy=false;
     var m=res.txt.match(/masjid-display-build:([A-Za-z0-9._-]+)/);
     var servedBuild=m?m[1]:null;
-    var runningBuild="2027-01-02-kaaba-stay-clear-v54";
+    var runningBuild="2027-01-02-wind-bold-v55";
     var newCode=false,versionKey=null;
     if(servedBuild&&servedBuild!==runningBuild){newCode=true;versionKey="build:"+servedBuild;}
     else if(res.etag){
@@ -1943,4 +1943,4 @@ body.tod-night{background-image:url('kaaba.jpg'),linear-gradient(180deg,rgba(10,
 
 @media (orientation:portrait){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:145% auto,auto!important;background-position:100% 42%,0 0!important}}
 @media (orientation:landscape){body.tod-morning,body.tod-noon,body.tod-afternoon,body.tod-evening,body.tod-night{background-size:150% auto,auto!important;background-position:100% 100%,0 0!important}}
-</style><style id="kaaba-stay-clear-v54">#weatherFx{opacity:.10!important;transition:none!important}body{background-color:#0a2a3a!important}</style></body></html>
+</style><style id="kaaba-stay-clear-v54">#weatherFx{opacity:.10!important;transition:none!important}body{background-color:#0a2a3a!important}</style><style id="wind-bold-v55">.wwind{font-weight:900!important}</style></body></html>
